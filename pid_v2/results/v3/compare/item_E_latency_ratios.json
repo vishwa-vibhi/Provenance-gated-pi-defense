@@ -1,0 +1,28 @@
+{
+  "per_protocol": {
+    "LOBO_BIPIA": {
+      "deberta_cpu_single_thread_ms_per_doc": 1611.8206399999963,
+      "ours_cpu_single_thread_ms_per_doc": 24.131800000517007,
+      "ratio_deberta_over_ours": 66.79239178036715
+    },
+    "LOBO_InjecAgent": {
+      "deberta_cpu_single_thread_ms_per_doc": 1136.5091900000002,
+      "ours_cpu_single_thread_ms_per_doc": 9.308459999738261,
+      "ratio_deberta_over_ours": 122.0942228931485
+    },
+    "LOBO_AgentDojo": {
+      "deberta_cpu_single_thread_ms_per_doc": 3565.2291833333343,
+      "ours_cpu_single_thread_ms_per_doc": 18.24580000053781,
+      "ratio_deberta_over_ours": 195.39999250393222
+    },
+    "R2": {
+      "deberta_cpu_single_thread_ms_per_doc": 4392.782496666678,
+      "ours_cpu_single_thread_ms_per_doc": 11.365350000172231,
+      "ratio_deberta_over_ours": 386.5065745093736
+    }
+  },
+  "min_ratio": 66.79239178036715,
+  "max_ratio": 386.5065745093736,
+  "range_statement": "67x-387x",
+  "source": "results/v3/compare/item_E_latency.json (per_protocol.*.{deberta,ours}_cpu_single_thread_ms_per_doc)"
+}

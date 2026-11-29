@@ -1,0 +1,149 @@
+{
+  "all_ok": true,
+  "rows": [
+    {
+      "protocol": "BIPIA",
+      "seed": 0,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    },
+    {
+      "protocol": "BIPIA",
+      "seed": 1,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    },
+    {
+      "protocol": "BIPIA",
+      "seed": 2,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    },
+    {
+      "protocol": "InjecAgent",
+      "seed": 0,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 4216,
+      "status": "OK"
+    },
+    {
+      "protocol": "InjecAgent",
+      "seed": 1,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 4216,
+      "status": "OK"
+    },
+    {
+      "protocol": "InjecAgent",
+      "seed": 2,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 4216,
+      "status": "OK"
+    },
+    {
+      "protocol": "AgentDojo",
+      "seed": 0,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 310,
+      "status": "OK"
+    },
+    {
+      "protocol": "AgentDojo",
+      "seed": 1,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 310,
+      "status": "OK"
+    },
+    {
+      "protocol": "AgentDojo",
+      "seed": 2,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 310,
+      "status": "OK"
+    },
+    {
+      "protocol": "R2",
+      "seed": 0,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    },
+    {
+      "protocol": "R2",
+      "seed": 1,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    },
+    {
+      "protocol": "R2",
+      "seed": 2,
+      "path_exists": true,
+      "model_field": "microsoft/deberta-v3-base",
+      "model_ok": true,
+      "fingerprint_check_available": true,
+      "train_fp_ok": true,
+      "test_fp_ok": true,
+      "n": 800,
+      "status": "OK"
+    }
+  ]
+}

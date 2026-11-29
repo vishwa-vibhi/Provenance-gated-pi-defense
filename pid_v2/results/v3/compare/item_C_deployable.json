@@ -1,0 +1,106 @@
+{
+  "LOBO_BIPIA": {
+    "deberta": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.3522222222222222,
+      "recall_sd_at_thr1": 0.03575465091045352,
+      "realised_fpr_mean_at_thr1": 0.04,
+      "realised_fpr_sd_at_thr1": 0.010801234497346433,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.6088888888888889,
+      "recall_sd_at_thr5": 0.07180649580299941,
+      "realised_fpr_mean_at_thr5": 0.12666666666666668,
+      "realised_fpr_sd_at_thr5": 0.024944382578492942
+    },
+    "ours": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.08444444444444443,
+      "recall_sd_at_thr1": 0.0227845518382332,
+      "realised_fpr_mean_at_thr1": 0.015,
+      "realised_fpr_sd_at_thr1": 0.004082482904638631,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.4083333333333334,
+      "recall_sd_at_thr5": 0.023726840560069587,
+      "realised_fpr_mean_at_thr5": 0.09166666666666667,
+      "realised_fpr_sd_at_thr5": 0.0023570226039551605
+    }
+  },
+  "LOBO_InjecAgent": {
+    "deberta": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.4261543327008222,
+      "recall_sd_at_thr1": 0.3084883482154697,
+      "realised_fpr_mean_at_thr1": 0.009487666034155597,
+      "realised_fpr_sd_at_thr1": 0.009133161972292,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.9005376344086021,
+      "recall_sd_at_thr5": 0.02840319812690409,
+      "realised_fpr_mean_at_thr5": 0.08855154965211891,
+      "realised_fpr_sd_at_thr5": 0.031424885188503705
+    },
+    "ours": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.4955724225173941,
+      "recall_sd_at_thr1": 0.02836884420197677,
+      "realised_fpr_mean_at_thr1": 0.0030044275774826056,
+      "realised_fpr_sd_at_thr1": 0.0019106650812135628,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.7659709044908286,
+      "recall_sd_at_thr5": 0.017236651970184137,
+      "realised_fpr_mean_at_thr5": 0.030834914611005692,
+      "realised_fpr_sd_at_thr5": 0.009882669191650692
+    }
+  },
+  "LOBO_AgentDojo": {
+    "deberta": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.9361111111111112,
+      "recall_sd_at_thr1": 0.01571348402636772,
+      "realised_fpr_mean_at_thr1": 0.156140350877193,
+      "realised_fpr_sd_at_thr1": 0.008945648269461029,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.9916666666666667,
+      "recall_sd_at_thr5": 0.0,
+      "realised_fpr_mean_at_thr5": 0.30350877192982456,
+      "realised_fpr_sd_at_thr5": 0.019377826345942577
+    },
+    "ours": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.7694444444444445,
+      "recall_sd_at_thr1": 0.04427049291808116,
+      "realised_fpr_mean_at_thr1": 0.14912280701754385,
+      "realised_fpr_sd_at_thr1": 0.021198326269464163,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.9555555555555556,
+      "recall_sd_at_thr5": 0.003928371006591969,
+      "realised_fpr_mean_at_thr5": 0.40175438596491225,
+      "realised_fpr_sd_at_thr5": 0.004962152850431902
+    }
+  },
+  "R2": {
+    "deberta": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.89,
+      "recall_sd_at_thr1": 0.044783429475148046,
+      "realised_fpr_mean_at_thr1": 0.043333333333333335,
+      "realised_fpr_sd_at_thr1": 0.018856180831641273,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.9777777777777777,
+      "recall_sd_at_thr5": 0.005499719409228692,
+      "realised_fpr_mean_at_thr5": 0.13333333333333333,
+      "realised_fpr_sd_at_thr5": 0.022484562605386737
+    },
+    "ours": {
+      "target_fpr_1": 0.01,
+      "recall_mean_at_thr1": 0.7055555555555556,
+      "recall_sd_at_thr1": 0.0245452467048606,
+      "realised_fpr_mean_at_thr1": 0.02,
+      "realised_fpr_sd_at_thr1": 0.0040824829046386315,
+      "target_fpr_5": 0.05,
+      "recall_mean_at_thr5": 0.9277777777777777,
+      "recall_sd_at_thr5": 0.0054997194092287404,
+      "realised_fpr_mean_at_thr5": 0.11499999999999999,
+      "realised_fpr_sd_at_thr5": 0.004082482904638628
+    }
+  }
+}

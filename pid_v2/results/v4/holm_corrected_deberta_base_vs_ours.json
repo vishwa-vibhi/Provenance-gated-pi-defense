@@ -1,0 +1,74 @@
+[
+  {
+    "comparison": "InjecAgent_auroc_diff",
+    "point_estimate": 0.0381,
+    "approx_p": 0.0,
+    "rank": 1,
+    "holm_alpha_at_rank": 0.00625,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "InjecAgent_recall_fpr5_diff",
+    "point_estimate": 0.138,
+    "approx_p": 0.0,
+    "rank": 2,
+    "holm_alpha_at_rank": 0.00714,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "BIPIA_auroc_diff",
+    "point_estimate": 0.0857,
+    "approx_p": 0.0,
+    "rank": 3,
+    "holm_alpha_at_rank": 0.00833,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "R2_auroc_diff",
+    "point_estimate": 0.0232,
+    "approx_p": 0.0,
+    "rank": 4,
+    "holm_alpha_at_rank": 0.01,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "R2_recall_fpr5_diff",
+    "point_estimate": 0.1417,
+    "approx_p": 2e-05,
+    "rank": 5,
+    "holm_alpha_at_rank": 0.0125,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "AgentDojo_auroc_diff",
+    "point_estimate": 0.0404,
+    "approx_p": 0.01063,
+    "rank": 6,
+    "holm_alpha_at_rank": 0.01667,
+    "significant_uncorrected": true,
+    "significant_holm": true
+  },
+  {
+    "comparison": "BIPIA_recall_fpr5_diff",
+    "point_estimate": 0.18,
+    "approx_p": 0.05995,
+    "rank": 7,
+    "holm_alpha_at_rank": 0.025,
+    "significant_uncorrected": false,
+    "significant_holm": false
+  },
+  {
+    "comparison": "AgentDojo_recall_fpr5_diff",
+    "point_estimate": 0.0,
+    "approx_p": 1.0,
+    "rank": 8,
+    "holm_alpha_at_rank": 0.05,
+    "significant_uncorrected": false,
+    "significant_holm": false
+  }
+]

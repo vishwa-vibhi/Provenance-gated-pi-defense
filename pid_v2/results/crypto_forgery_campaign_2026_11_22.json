@@ -1,0 +1,39 @@
+{
+  "note": "rerun of e2e_sim.py's forgery campaign (read-only reference, not modified) against the Phase 3-fixed crypto_v2/provenance.py; same 6 attack types, same 500 attempts each as the original results/e2e_summary.json (2026-10-01). New file -- the original is untouched.",
+  "date": "2026-11-22",
+  "forgery_campaign": {
+    "per_attack": {
+      "random_256bit_tag": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "valid_tag_content_swapped": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "valid_tag_channel_user_system": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "replay_already_used_segment": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "cross_session_replay_same_key": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "unsigned_claiming_system": {
+        "attempts": 500,
+        "accepted": 0
+      }
+    },
+    "total_attempts": 3000,
+    "total_accepted": 0
+  },
+  "hmac_timing": {
+    "sign_us": 22.5,
+    "verify_us": 103.0,
+    "hardware": "this machine, CPU, single process"
+  }
+}

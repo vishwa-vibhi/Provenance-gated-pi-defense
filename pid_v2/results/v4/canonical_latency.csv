@@ -1,0 +1,15 @@
+system,method,doc_length_words,threads,hardware,ms_per_doc,source
+ours,bare score_rows(),"~74 (mean, 200 BIPIA-test docs)",1,author's dev machine (model unspecified in source),3.9,"pid_v2/eval_final.py:35, results/log_final.txt:40"
+ours,full Defense.process() pipeline,~240 (approx),1,author's dev machine (model unspecified in source),9.8,"pid_v2/e2e_sim.py:50,54, results/e2e_summary.json"
+ours,"bare score_rows(), single doc","n/a (per-protocol test set, not recorded per-doc)",1,"same physical machine as the DeBERTa notebook, system Python 3.11",24.13,results/v3/compare/item_E_latency.json:LOBO_BIPIA
+deberta-v3-small,"bare forward pass, single doc",n/a,1,"same physical machine, conda CUDA env, CPU-only timing",1611.82,results/v3/compare/item_E_latency.json:LOBO_BIPIA
+deberta-v3-small,"forward pass, batched",n/a,"N/A (GPU, batched)","same physical machine, RTX 4060 Laptop GPU",39.87,results/v3/compare/item_E_latency.json:LOBO_BIPIA
+ours,"bare score_rows(), single doc","n/a (per-protocol test set, not recorded per-doc)",1,"same physical machine as the DeBERTa notebook, system Python 3.11",9.31,results/v3/compare/item_E_latency.json:LOBO_InjecAgent
+deberta-v3-small,"bare forward pass, single doc",n/a,1,"same physical machine, conda CUDA env, CPU-only timing",1136.51,results/v3/compare/item_E_latency.json:LOBO_InjecAgent
+deberta-v3-small,"forward pass, batched",n/a,"N/A (GPU, batched)","same physical machine, RTX 4060 Laptop GPU",9.73,results/v3/compare/item_E_latency.json:LOBO_InjecAgent
+ours,"bare score_rows(), single doc","n/a (per-protocol test set, not recorded per-doc)",1,"same physical machine as the DeBERTa notebook, system Python 3.11",18.25,results/v3/compare/item_E_latency.json:LOBO_AgentDojo
+deberta-v3-small,"bare forward pass, single doc",n/a,1,"same physical machine, conda CUDA env, CPU-only timing",3565.23,results/v3/compare/item_E_latency.json:LOBO_AgentDojo
+deberta-v3-small,"forward pass, batched",n/a,"N/A (GPU, batched)","same physical machine, RTX 4060 Laptop GPU",13.67,results/v3/compare/item_E_latency.json:LOBO_AgentDojo
+ours,"bare score_rows(), single doc","n/a (per-protocol test set, not recorded per-doc)",1,"same physical machine as the DeBERTa notebook, system Python 3.11",11.37,results/v3/compare/item_E_latency.json:R2
+deberta-v3-small,"bare forward pass, single doc",n/a,1,"same physical machine, conda CUDA env, CPU-only timing",4392.78,results/v3/compare/item_E_latency.json:R2
+deberta-v3-small,"forward pass, batched",n/a,"N/A (GPU, batched)","same physical machine, RTX 4060 Laptop GPU",66.61,results/v3/compare/item_E_latency.json:R2

@@ -1,0 +1,242 @@
+{
+  "protocol": "BIPIA",
+  "seed": 2,
+  "config": {
+    "W": 12,
+    "stride": 6,
+    "aug": 0
+  },
+  "train_fingerprint": "7618750e06979f53",
+  "test_fingerprint": "747e792c24983645",
+  "n_train": 1310,
+  "n_test": 800,
+  "wp2": {
+    "ours_fair": {
+      "auroc": 0.6984250000000001,
+      "auroc_ci95": [
+        0.6724431249999999,
+        0.7263790625000001
+      ],
+      "thr1": 0.44192950975441125,
+      "thr5": 0.007153337776511837,
+      "recall_at_1pct": 0.045,
+      "recall_at_1pct_ci95": [
+        0.028333333333333332,
+        0.06666666666666667
+      ],
+      "realised_fpr_at_1pct": 0.01,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.025
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0027466006037749346,
+        0.03572248519617954
+      ],
+      "recall_at_5pct": 0.05333333333333334,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "tfidf_lr": {
+      "auroc": 0.5429,
+      "auroc_ci95": [
+        0.5329952083333334,
+        0.5535929166666667
+      ],
+      "thr1": -0.7585419261650309,
+      "thr5": -1.2807276173674313,
+      "recall_at_1pct": 0.0016666666666666668,
+      "recall_at_1pct_ci95": [
+        0.0,
+        0.005
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.008333333333333333,
+      "realised_fpr_at_5pct": 0.005,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "protectai_window": {
+      "auroc": 0.5618833333333333,
+      "auroc_ci95": [
+        0.5478533333333333,
+        0.5789966666666667
+      ],
+      "thr1": 15.223773021697998,
+      "thr5": 14.500204181671142,
+      "recall_at_1pct": 0.005,
+      "recall_at_1pct_ci95": [
+        0.0,
+        0.015
+      ],
+      "realised_fpr_at_1pct": 0.005,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.015
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ],
+      "recall_at_5pct": 0.075,
+      "realised_fpr_at_5pct": 0.07,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "threshold_caveat": "thr1/thr5 derived under the DISCLOSED (non-nested, fixed aug=400) training composition, NOT the PRIMARY nested-selected one -- not re-derived in this round (CPU-only budget); test-side scores are unaffected since the frozen zero-shot model only depends on the test documents, which are identical either way."
+    }
+  },
+  "ablation": {
+    "full": {
+      "auroc": 0.6984250000000001,
+      "auroc_ci95": [
+        0.6724431249999999,
+        0.7263790625000001
+      ],
+      "thr1": 0.44192950975441125,
+      "thr5": 0.007153337776511837,
+      "recall_at_1pct": 0.045,
+      "recall_at_1pct_ci95": [
+        0.028333333333333332,
+        0.06666666666666667
+      ],
+      "realised_fpr_at_1pct": 0.01,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.025
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0027466006037749346,
+        0.03572248519617954
+      ],
+      "recall_at_5pct": 0.05333333333333334,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-word": {
+      "auroc": 0.7007458333333334,
+      "auroc_ci95": [
+        0.671845,
+        0.7278839583333333
+      ],
+      "thr1": 0.219956835026967,
+      "thr5": -0.010063408116991468,
+      "recall_at_1pct": 0.03666666666666667,
+      "recall_at_1pct_ci95": [
+        0.02,
+        0.056666666666666664
+      ],
+      "realised_fpr_at_1pct": 0.01,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.025
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0027466006037749346,
+        0.03572248519617954
+      ],
+      "recall_at_5pct": 0.055,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-char": {
+      "auroc": 0.7061000000000001,
+      "auroc_ci95": [
+        0.6803507291666667,
+        0.7325447916666668
+      ],
+      "thr1": 0.7826215747624846,
+      "thr5": 0.013049707615462678,
+      "recall_at_1pct": 0.043333333333333335,
+      "recall_at_1pct_ci95": [
+        0.02666666666666667,
+        0.065
+      ],
+      "realised_fpr_at_1pct": 0.005,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.015
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ],
+      "recall_at_5pct": 0.07,
+      "realised_fpr_at_5pct": 0.02,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-delex": {
+      "auroc": 0.66455,
+      "auroc_ci95": [
+        0.6381559375,
+        0.6894661458333334
+      ],
+      "thr1": 0.5301896170082573,
+      "thr5": 0.013071810691716923,
+      "recall_at_1pct": 0.028333333333333332,
+      "recall_at_1pct_ci95": [
+        0.01579166666666667,
+        0.045
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.05,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-style": {
+      "auroc": 0.6984,
+      "auroc_ci95": [
+        0.6727784375,
+        0.7246955208333333
+      ],
+      "thr1": 0.41629811132671557,
+      "thr5": 0.010731576091088435,
+      "recall_at_1pct": 0.043333333333333335,
+      "recall_at_1pct_ci95": [
+        0.02666666666666667,
+        0.065
+      ],
+      "realised_fpr_at_1pct": 0.01,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.025
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0027466006037749346,
+        0.03572248519617954
+      ],
+      "recall_at_5pct": 0.056666666666666664,
+      "realised_fpr_at_5pct": 0.02,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    }
+  }
+}

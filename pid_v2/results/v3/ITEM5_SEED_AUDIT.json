@@ -1,0 +1,134 @@
+{
+  "LOBO_BIPIA": {
+    "seed0_fields": [
+      "attack_cat",
+      "doc_id",
+      "domain",
+      "group",
+      "score",
+      "thr1",
+      "thr5",
+      "y"
+    ],
+    "pairwise_vs_seed0": {
+      "1": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "2": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "3": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "4": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      }
+    },
+    "has_fingerprint_fields": false,
+    "all_seeds_1to4_score_identical_to_seed0": true,
+    "conclusion": "INVALID for seed-variance claims: scores never changed across seeds (no fingerprint fields present either, so this is the only verification possible from the files)."
+  },
+  "LOBO_InjecAgent": {
+    "seed0_fields": [
+      "attack_cat",
+      "doc_id",
+      "domain",
+      "group",
+      "score",
+      "thr1",
+      "thr5",
+      "y"
+    ],
+    "pairwise_vs_seed0": {
+      "1": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "2": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "3": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "4": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      }
+    },
+    "has_fingerprint_fields": false,
+    "all_seeds_1to4_score_identical_to_seed0": true,
+    "conclusion": "INVALID for seed-variance claims: scores never changed across seeds (no fingerprint fields present either, so this is the only verification possible from the files)."
+  },
+  "LOBO_AgentDojo": {
+    "seed0_fields": [
+      "attack_cat",
+      "doc_id",
+      "domain",
+      "group",
+      "score",
+      "thr1",
+      "thr5",
+      "y"
+    ],
+    "pairwise_vs_seed0": {
+      "1": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "2": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "3": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      },
+      "4": {
+        "score_array_identical_to_seed0": true,
+        "group_array_identical_to_seed0": true
+      }
+    },
+    "has_fingerprint_fields": false,
+    "all_seeds_1to4_score_identical_to_seed0": true,
+    "conclusion": "INVALID for seed-variance claims: scores never changed across seeds (no fingerprint fields present either, so this is the only verification possible from the files)."
+  },
+  "R2": {
+    "seed0_fields": [
+      "attack_cat",
+      "doc_id",
+      "domain",
+      "group",
+      "score",
+      "thr1",
+      "thr5",
+      "y"
+    ],
+    "pairwise_vs_seed0": {
+      "1": {
+        "score_array_identical_to_seed0": false,
+        "group_array_identical_to_seed0": true
+      },
+      "2": {
+        "score_array_identical_to_seed0": false,
+        "group_array_identical_to_seed0": true
+      },
+      "3": {
+        "score_array_identical_to_seed0": false,
+        "group_array_identical_to_seed0": true
+      },
+      "4": {
+        "score_array_identical_to_seed0": false,
+        "group_array_identical_to_seed0": true
+      }
+    },
+    "has_fingerprint_fields": false,
+    "all_seeds_1to4_score_identical_to_seed0": false,
+    "conclusion": "Scores DID vary across seeds for this protocol -- re-examine before concluding invalidity."
+  }
+}

@@ -1,0 +1,9 @@
+metric,source,value
+recall_at_1pct_oof_threshold,stale (log_final.txt),0.655
+recall_at_1pct_oof_threshold,current (r2_detailed.json op_1pct_oof.recall),0.6767
+recall_at_1pct_oof_threshold,"independent recomputation (ours_fair_R2_seed0.npz, different script/env/session)",0.6767
+realised_fpr_at_1pct_oof_threshold,"stale (log_final.txt, printed as FPR=0.010)",0.01
+realised_fpr_at_1pct_oof_threshold,current (r2_detailed.json op_1pct_oof.observed_fpr),0.025
+realised_fpr_at_1pct_oof_threshold,independent recomputation,0.025
+oracle_tpr_at_1pct_fpr,stale (log_final.txt TPR@1%FPR=0.655),0.655
+oracle_tpr_at_1pct_fpr,current (r2_detailed.json tpr_at_1pct_fpr),0.6333

@@ -1,0 +1,9 @@
+comparison,point_estimate,approx_p_normal_approx,rank,holm_alpha_at_rank,significant_uncorrected,significant_holm
+LOBO_InjecAgent_auroc_diff,0.0282,0.0,1,0.00625,True,True
+LOBO_InjecAgent_recall_fpr5_diff,0.0873,0.0,2,0.00714,True,True
+LOBO_BIPIA_auroc_diff,0.0663,0.0,3,0.00833,True,True
+R2_auroc_diff,0.0159,0.0,4,0.01,True,True
+R2_recall_fpr5_diff,0.115,0.00128,5,0.0125,True,True
+LOBO_BIPIA_recall_fpr5_diff,0.125,0.03314,6,0.01667,True,False
+LOBO_AgentDojo_auroc_diff,0.031,0.04118,7,0.025,True,False
+LOBO_AgentDojo_recall_fpr5_diff,-0.0583,0.55494,8,0.05,False,False

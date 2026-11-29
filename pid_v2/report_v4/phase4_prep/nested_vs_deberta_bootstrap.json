@@ -1,0 +1,86 @@
+{
+  "BIPIA__deberta_small": {
+    "auroc_deberta_minus_nested_point": 0.1719666666666667,
+    "auroc_ci95": [
+      0.1465717708333334,
+      0.19549562500000006
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.24,
+    "recall_ci95": [
+      0.13829166666666667,
+      0.3317916666666666
+    ],
+    "recall_ci_excludes_zero": true
+  },
+  "BIPIA__deberta_base": {
+    "auroc_deberta_minus_nested_point": 0.19134583333333333,
+    "auroc_ci95": [
+      0.16599593749999997,
+      0.21618854166666698
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.295,
+    "recall_ci95": [
+      0.11666666666666667,
+      0.4467499999999999
+    ],
+    "recall_ci_excludes_zero": true
+  },
+  "InjecAgent__deberta_small": {
+    "auroc_deberta_minus_nested_point": 0.015563732991513257,
+    "auroc_ci95": [
+      0.010550347641045713,
+      0.02085172843851376
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.055977229601518075,
+    "recall_ci95": [
+      0.03272058823529421,
+      0.07163187855787478
+    ],
+    "recall_ci_excludes_zero": true
+  },
+  "InjecAgent__deberta_base": {
+    "auroc_deberta_minus_nested_point": 0.02550912940312322,
+    "auroc_ci95": [
+      0.020438499625534158,
+      0.030325607989262753
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.10673624288425043,
+    "recall_ci95": [
+      0.07826138519924096,
+      0.12618595825426948
+    ],
+    "recall_ci_excludes_zero": true
+  },
+  "AgentDojo__deberta_small": {
+    "auroc_deberta_minus_nested_point": 0.04701754385964907,
+    "auroc_ci95": [
+      0.015223997493734268,
+      0.0783362781954886
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.07500000000000001,
+    "recall_ci95": [
+      -0.14914473684210527,
+      0.26671296296296293
+    ],
+    "recall_ci_excludes_zero": false
+  },
+  "AgentDojo__deberta_base": {
+    "auroc_deberta_minus_nested_point": 0.056469298245613975,
+    "auroc_ci95": [
+      0.02528163699690416,
+      0.09112938596491219
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_nested_point": 0.13333333333333336,
+    "recall_ci95": [
+      -0.03628762541806014,
+      0.3494761904761903
+    ],
+    "recall_ci_excludes_zero": false
+  }
+}

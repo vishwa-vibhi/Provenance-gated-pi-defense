@@ -1,0 +1,27 @@
+{
+  "protocol": "AgentDojo",
+  "n_boot": 1000,
+  "note": "3 seeds pooled per document by averaging scores",
+  "ours_vs_tfidf": {
+    "point_a": 0.8928289473684211,
+    "point_b": 0.9157456140350877,
+    "diff_a_minus_b": -0.022916666666666585,
+    "ci95": [
+      -0.054934457855164154,
+      0.006545193713450225
+    ],
+    "p_approx": 0.12,
+    "excludes_zero": false
+  },
+  "ours_vs_protectai": {
+    "point_a": 0.8928289473684211,
+    "point_b": 0.9493421052631579,
+    "diff_a_minus_b": -0.056513157894736765,
+    "ci95": [
+      -0.0932933935079245,
+      -0.023568622076023456
+    ],
+    "p_approx": 0.002,
+    "excludes_zero": true
+  }
+}

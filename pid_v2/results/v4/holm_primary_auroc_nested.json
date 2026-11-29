@@ -1,0 +1,66 @@
+[
+  {
+    "comparison": "SMALL_BIPIA_auroc_NESTED",
+    "point_estimate": 0.172,
+    "approx_p": 0.0,
+    "rank": 1,
+    "holm_alpha": 0.00625,
+    "holm_sig": true
+  },
+  {
+    "comparison": "BASE_BIPIA_auroc_NESTED",
+    "point_estimate": 0.1913,
+    "approx_p": 0.0,
+    "rank": 2,
+    "holm_alpha": 0.00714,
+    "holm_sig": true
+  },
+  {
+    "comparison": "BASE_InjecAgent_auroc_NESTED",
+    "point_estimate": 0.0255,
+    "approx_p": 0.0,
+    "rank": 3,
+    "holm_alpha": 0.00833,
+    "holm_sig": true
+  },
+  {
+    "comparison": "SMALL_InjecAgent_auroc_NESTED",
+    "point_estimate": 0.0156,
+    "approx_p": 0.0,
+    "rank": 4,
+    "holm_alpha": 0.01,
+    "holm_sig": true
+  },
+  {
+    "comparison": "BASE_R2_auroc",
+    "point_estimate": 0.0232,
+    "approx_p": 0.0,
+    "rank": 5,
+    "holm_alpha": 0.0125,
+    "holm_sig": true
+  },
+  {
+    "comparison": "SMALL_R2_auroc",
+    "point_estimate": 0.0159,
+    "approx_p": 2e-06,
+    "rank": 6,
+    "holm_alpha": 0.01667,
+    "holm_sig": true
+  },
+  {
+    "comparison": "BASE_AgentDojo_auroc_NESTED",
+    "point_estimate": 0.0565,
+    "approx_p": 0.000775,
+    "rank": 7,
+    "holm_alpha": 0.025,
+    "holm_sig": true
+  },
+  {
+    "comparison": "SMALL_AgentDojo_auroc_NESTED",
+    "point_estimate": 0.047,
+    "approx_p": 0.003497,
+    "rank": 8,
+    "holm_alpha": 0.05,
+    "holm_sig": true
+  }
+]

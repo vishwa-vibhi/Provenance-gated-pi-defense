@@ -1,0 +1,138 @@
+{
+  "LOBO_BIPIA": {
+    "deberta": {
+      "recall_oracle_fpr1_mean": 0.21833333333333335,
+      "recall_oracle_fpr1_sd": 0.03188521078284832,
+      "recall_oracle_fpr1_per_seed": [
+        0.24333333333333335,
+        0.23833333333333334,
+        0.17333333333333334
+      ],
+      "recall_oracle_fpr5_mean": 0.38000000000000006,
+      "recall_oracle_fpr5_sd": 0.02357022603955158,
+      "recall_oracle_fpr5_per_seed": [
+        0.39666666666666667,
+        0.3466666666666667,
+        0.39666666666666667
+      ]
+    },
+    "ours": {
+      "recall_oracle_fpr1_mean": 0.07555555555555556,
+      "recall_oracle_fpr1_sd": 0.009060836905722272,
+      "recall_oracle_fpr1_per_seed": [
+        0.085,
+        0.07833333333333334,
+        0.06333333333333334
+      ],
+      "recall_oracle_fpr5_mean": 0.29833333333333334,
+      "recall_oracle_fpr5_sd": 0.017373884190124308,
+      "recall_oracle_fpr5_per_seed": [
+        0.30333333333333334,
+        0.31666666666666665,
+        0.275
+      ]
+    }
+  },
+  "LOBO_InjecAgent": {
+    "deberta": {
+      "recall_oracle_fpr1_mean": 0.5893421884882986,
+      "recall_oracle_fpr1_sd": 0.04436998651076467,
+      "recall_oracle_fpr1_per_seed": [
+        0.5749525616698292,
+        0.6494307400379506,
+        0.5436432637571158
+      ],
+      "recall_oracle_fpr5_mean": 0.8551549652118912,
+      "recall_oracle_fpr5_sd": 0.007950540853875124,
+      "recall_oracle_fpr5_per_seed": [
+        0.857685009487666,
+        0.8633776091081594,
+        0.8444022770398482
+      ]
+    },
+    "ours": {
+      "recall_oracle_fpr1_mean": 0.7022454142947502,
+      "recall_oracle_fpr1_sd": 0.009907938139038898,
+      "recall_oracle_fpr1_per_seed": [
+        0.7077798861480076,
+        0.7106261859582542,
+        0.6883301707779886
+      ],
+      "recall_oracle_fpr5_mean": 0.797438330170778,
+      "recall_oracle_fpr5_sd": 0.008652349158952853,
+      "recall_oracle_fpr5_per_seed": [
+        0.788899430740038,
+        0.7941176470588235,
+        0.8092979127134725
+      ]
+    }
+  },
+  "LOBO_AgentDojo": {
+    "deberta": {
+      "recall_oracle_fpr1_mean": 0.14166666666666666,
+      "recall_oracle_fpr1_sd": 0.02721655269759086,
+      "recall_oracle_fpr1_per_seed": [
+        0.10833333333333334,
+        0.14166666666666666,
+        0.175
+      ],
+      "recall_oracle_fpr5_mean": 0.5499999999999999,
+      "recall_oracle_fpr5_sd": 0.08845379626717031,
+      "recall_oracle_fpr5_per_seed": [
+        0.6083333333333333,
+        0.425,
+        0.6166666666666667
+      ]
+    },
+    "ours": {
+      "recall_oracle_fpr1_mean": 0.35833333333333334,
+      "recall_oracle_fpr1_sd": 0.02453266907313291,
+      "recall_oracle_fpr1_per_seed": [
+        0.325,
+        0.36666666666666664,
+        0.38333333333333336
+      ],
+      "recall_oracle_fpr5_mean": 0.5888888888888889,
+      "recall_oracle_fpr5_sd": 0.01571348402636772,
+      "recall_oracle_fpr5_per_seed": [
+        0.6,
+        0.5666666666666667,
+        0.6
+      ]
+    }
+  },
+  "R2": {
+    "deberta": {
+      "recall_oracle_fpr1_mean": 0.7427777777777779,
+      "recall_oracle_fpr1_sd": 0.058726190342118775,
+      "recall_oracle_fpr1_per_seed": [
+        0.79,
+        0.66,
+        0.7783333333333333
+      ],
+      "recall_oracle_fpr5_mean": 0.9183333333333333,
+      "recall_oracle_fpr5_sd": 0.01569382987980615,
+      "recall_oracle_fpr5_per_seed": [
+        0.92,
+        0.9366666666666666,
+        0.8983333333333333
+      ]
+    },
+    "ours": {
+      "recall_oracle_fpr1_mean": 0.6494444444444444,
+      "recall_oracle_fpr1_sd": 0.01442306109527465,
+      "recall_oracle_fpr1_per_seed": [
+        0.6333333333333333,
+        0.6466666666666666,
+        0.6683333333333333
+      ],
+      "recall_oracle_fpr5_mean": 0.8244444444444444,
+      "recall_oracle_fpr5_sd": 0.035754650910453496,
+      "recall_oracle_fpr5_per_seed": [
+        0.775,
+        0.84,
+        0.8583333333333333
+      ]
+    }
+  }
+}

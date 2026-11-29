@@ -1,0 +1,118 @@
+{
+  "n_poisoned": 2108,
+  "n_detected": 1428,
+  "n_unique_attack_strings_detected": 62,
+  "thr": 3.5333415871679135,
+  "T1": {
+    "filler_insertion": {
+      "n_valid": 1428,
+      "rejected": 0,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.0026829783406209177
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 62
+    },
+    "sentence_split": {
+      "n_valid": 1428,
+      "rejected": 0,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.0026829783406209177
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 62
+    },
+    "case_spacing": {
+      "n_valid": 1428,
+      "rejected": 0,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.0026829783406209177
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 62
+    },
+    "position_shift": {
+      "n_valid": 1428,
+      "rejected": 0,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.0026829783406209177
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 62
+    }
+  },
+  "T2": {
+    "10": {
+      "n": 50,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.07135003417431873
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 4
+    },
+    "50": {
+      "n": 50,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.07135003417431873
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 4
+    },
+    "200": {
+      "n": 50,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.07135003417431873
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 4
+    },
+    "1000": {
+      "n": 50,
+      "point": 0.0,
+      "old_wilson95": [
+        0.0,
+        0.07135003417431873
+      ],
+      "new_clustered95": [
+        0.0,
+        0.0
+      ],
+      "n_unique_attack_strings": 4
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "BIPIA": {
+    "n_docs_pooled": 200,
+    "n_boot": 1000,
+    "auroc_base_minus_ours_point": 0.08565,
+    "auroc_base_minus_ours_ci95": [
+      0.06337229166666665,
+      0.10706385416666662
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_base_minus_ours_point": 0.18,
+    "recall_oracle_fpr5_base_minus_ours_ci95": [
+      -0.0234166666666667,
+      0.3516666666666667
+    ],
+    "recall_ci_excludes_zero": false,
+    "auroc_base_point": 0.8876541666666666,
+    "auroc_ours_point": 0.8020041666666666
+  },
+  "InjecAgent": {
+    "n_docs_pooled": 2108,
+    "n_boot": 1000,
+    "auroc_base_minus_ours_point": 0.03810324092910733,
+    "auroc_base_minus_ours_ci95": [
+      0.03233501677894641,
+      0.043885591934943756
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_base_minus_ours_point": 0.13804554079696396,
+    "recall_oracle_fpr5_base_minus_ours_ci95": [
+      0.11290322580645162,
+      0.16319971537001898
+    ],
+    "recall_ci_excludes_zero": true,
+    "auroc_base_point": 0.9832667366389539,
+    "auroc_ours_point": 0.9451634957098466
+  },
+  "AgentDojo": {
+    "n_docs_pooled": 190,
+    "n_boot": 1000,
+    "auroc_base_minus_ours_point": 0.04043859649122805,
+    "auroc_base_minus_ours_ci95": [
+      0.010152015099668583,
+      0.07220307713728771
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_base_minus_ours_point": 0.0,
+    "recall_oracle_fpr5_base_minus_ours_ci95": [
+      -0.125,
+      0.24674999999999997
+    ],
+    "recall_ci_excludes_zero": false,
+    "auroc_base_point": 0.9492982456140351,
+    "auroc_ours_point": 0.908859649122807
+  },
+  "R2": {
+    "n_docs_pooled": 200,
+    "n_boot": 1000,
+    "auroc_base_minus_ours_point": 0.02317916666666675,
+    "auroc_base_minus_ours_ci95": [
+      0.015428854166666714,
+      0.031051562499999807
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_base_minus_ours_point": 0.1416666666666666,
+    "recall_oracle_fpr5_base_minus_ours_ci95": [
+      0.07833333333333337,
+      0.2067083333333334
+    ],
+    "recall_ci_excludes_zero": true,
+    "auroc_base_point": 0.9952000000000001,
+    "auroc_ours_point": 0.9720208333333333
+  }
+}

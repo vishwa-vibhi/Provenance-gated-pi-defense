@@ -1,0 +1,293 @@
+{
+  "n_unique_attack_strings": 62,
+  "per_variant": {
+    "-word": {
+      "old_doc_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9540354536256567,
+        "diff": 0.0037221536101740282,
+        "ci95": [
+          0.0021520922824047745,
+          0.005218452610278309
+        ],
+        "p_approx": 0.001
+      },
+      "new_attack_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9540354536256567,
+        "diff": 0.0037221536101740282,
+        "ci95": [
+          -0.000253650396328664,
+          0.008614783113300682
+        ],
+        "p_approx": 0.068
+      }
+    },
+    "-char": {
+      "old_doc_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9599776220704356,
+        "diff": -0.0022200148346048776,
+        "ci95": [
+          -0.003887197591897118,
+          -0.0005081167252967788
+        ],
+        "p_approx": 0.008
+      },
+      "new_attack_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9599776220704356,
+        "diff": -0.0022200148346048776,
+        "ci95": [
+          -0.0067403868545026,
+          0.0015267000159185666
+        ],
+        "p_approx": 0.292
+      }
+    },
+    "-delex": {
+      "old_doc_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9454083387042763,
+        "diff": 0.01234926853155438,
+        "ci95": [
+          0.009862463723629828,
+          0.015015778645730112
+        ],
+        "p_approx": 0.001
+      },
+      "new_attack_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9454083387042763,
+        "diff": 0.01234926853155438,
+        "ci95": [
+          0.006134242954757879,
+          0.019351534517460817
+        ],
+        "p_approx": 0.001
+      }
+    },
+    "-style": {
+      "old_doc_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9531166172779941,
+        "diff": 0.004640989957836572,
+        "ci95": [
+          0.003930073245861957,
+          0.005392346271005313
+        ],
+        "p_approx": 0.001
+      },
+      "new_attack_grouped": {
+        "point_full": 0.9577576072358307,
+        "point_variant": 0.9531166172779941,
+        "diff": 0.004640989957836572,
+        "ci95": [
+          0.0027163571759251048,
+          0.006590904028748059
+        ],
+        "p_approx": 0.001
+      }
+    }
+  },
+  "reranked_family": [
+    {
+      "point_full": 0.6963083333333333,
+      "point_variant": 0.6625958333333333,
+      "diff_full_minus_variant": 0.033712500000000034,
+      "ci95": [
+        0.0228364583333334,
+        0.044217395833333235
+      ],
+      "p_approx": 0.001,
+      "n_boot_valid": 1000,
+      "protocol": "BIPIA",
+      "variant": "-delex",
+      "rank": 1,
+      "holm_alpha_at_rank": 0.004166666666666667,
+      "survives_holm": true
+    },
+    {
+      "point_full": 0.9577576072358307,
+      "point_variant": 0.9454083387042763,
+      "diff_full_minus_variant": 0.01234926853155438,
+      "ci95": [
+        0.009862463723629828,
+        0.015015778645730112
+      ],
+      "p_approx": 0.001,
+      "n_boot_valid": 1000,
+      "protocol": "InjecAgent",
+      "variant": "-delex",
+      "rank": 3,
+      "holm_alpha_at_rank": 0.005,
+      "survives_holm": true,
+      "_regrouped": true
+    },
+    {
+      "point_full": 0.9577576072358307,
+      "point_variant": 0.9531166172779941,
+      "diff_full_minus_variant": 0.004640989957836572,
+      "ci95": [
+        0.003930073245861957,
+        0.005392346271005313
+      ],
+      "p_approx": 0.001,
+      "n_boot_valid": 1000,
+      "protocol": "InjecAgent",
+      "variant": "-style",
+      "rank": 4,
+      "holm_alpha_at_rank": 0.005555555555555556,
+      "survives_holm": true,
+      "_regrouped": true
+    },
+    {
+      "point_full": 0.8928289473684211,
+      "point_variant": 0.8763157894736844,
+      "diff_full_minus_variant": 0.01651315789473673,
+      "ci95": [
+        0.008097165991903016,
+        0.02590200831024938
+      ],
+      "p_approx": 0.001,
+      "n_boot_valid": 1000,
+      "protocol": "AgentDojo",
+      "variant": "-word",
+      "rank": 5,
+      "holm_alpha_at_rank": 0.00625,
+      "survives_holm": true
+    },
+    {
+      "point_full": 0.6963083333333333,
+      "point_variant": 0.7042916666666666,
+      "diff_full_minus_variant": -0.007983333333333342,
+      "ci95": [
+        -0.01718093749999986,
+        -0.00031583333333333084
+      ],
+      "p_approx": 0.042,
+      "n_boot_valid": 1000,
+      "protocol": "BIPIA",
+      "variant": "-char",
+      "rank": 7,
+      "holm_alpha_at_rank": 0.008333333333333333,
+      "survives_holm": false
+    },
+    {
+      "point_full": 0.9577576072358307,
+      "point_variant": 0.9540354536256567,
+      "diff_full_minus_variant": 0.0037221536101740282,
+      "ci95": [
+        0.0021520922824047745,
+        0.005218452610278309
+      ],
+      "p_approx": 0.068,
+      "n_boot_valid": 1000,
+      "protocol": "InjecAgent",
+      "variant": "-word",
+      "rank": 2,
+      "holm_alpha_at_rank": 0.004545454545454546,
+      "survives_holm": true,
+      "_regrouped": true
+    },
+    {
+      "point_full": 0.8928289473684211,
+      "point_variant": 0.9069956140350877,
+      "diff_full_minus_variant": -0.01416666666666655,
+      "ci95": [
+        -0.031435694014447936,
+        0.003429085749132186
+      ],
+      "p_approx": 0.092,
+      "n_boot_valid": 1000,
+      "protocol": "AgentDojo",
+      "variant": "-delex",
+      "rank": 8,
+      "holm_alpha_at_rank": 0.01,
+      "survives_holm": false
+    },
+    {
+      "point_full": 0.9577576072358307,
+      "point_variant": 0.9599776220704356,
+      "diff_full_minus_variant": -0.0022200148346048776,
+      "ci95": [
+        -0.003887197591897118,
+        -0.0005081167252967788
+      ],
+      "p_approx": 0.292,
+      "n_boot_valid": 1000,
+      "protocol": "InjecAgent",
+      "variant": "-char",
+      "rank": 6,
+      "holm_alpha_at_rank": 0.0071428571428571435,
+      "survives_holm": false,
+      "_regrouped": true
+    },
+    {
+      "point_full": 0.6963083333333333,
+      "point_variant": 0.6983208333333334,
+      "diff_full_minus_variant": -0.0020125000000000837,
+      "ci95": [
+        -0.01004395833333339,
+        0.006252395833333308
+      ],
+      "p_approx": 0.67,
+      "n_boot_valid": 1000,
+      "protocol": "BIPIA",
+      "variant": "-word",
+      "rank": 9,
+      "holm_alpha_at_rank": 0.0125,
+      "survives_holm": false
+    },
+    {
+      "point_full": 0.8928289473684211,
+      "point_variant": 0.8910087719298245,
+      "diff_full_minus_variant": 0.001820175438596583,
+      "ci95": [
+        -0.00857593201754392,
+        0.012841084998592746
+      ],
+      "p_approx": 0.792,
+      "n_boot_valid": 1000,
+      "protocol": "AgentDojo",
+      "variant": "-char",
+      "rank": 10,
+      "holm_alpha_at_rank": 0.016666666666666666,
+      "survives_holm": false
+    },
+    {
+      "point_full": 0.8928289473684211,
+      "point_variant": 0.8931140350877192,
+      "diff_full_minus_variant": -0.00028508771929813825,
+      "ci95": [
+        -0.005345918795149571,
+        0.00456566764132554
+      ],
+      "p_approx": 0.942,
+      "n_boot_valid": 1000,
+      "protocol": "AgentDojo",
+      "variant": "-style",
+      "rank": 11,
+      "holm_alpha_at_rank": 0.025,
+      "survives_holm": false
+    },
+    {
+      "point_full": 0.6963083333333333,
+      "point_variant": 0.6963416666666666,
+      "diff_full_minus_variant": -3.333333333332966e-05,
+      "ci95": [
+        -0.004413020833333484,
+        0.00437958333333327
+      ],
+      "p_approx": 0.99,
+      "n_boot_valid": 1000,
+      "protocol": "BIPIA",
+      "variant": "-style",
+      "rank": 12,
+      "holm_alpha_at_rank": 0.05,
+      "survives_holm": false
+    }
+  ],
+  "n_survive": 4,
+  "n_tests": 12
+}

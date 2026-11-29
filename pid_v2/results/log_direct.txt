@@ -1,0 +1,4 @@
+1542 prompts -> 1428 near-duplicate clusters (largest=13, prompts in clusters>1: 177)
+window-max detector (v2)         AUROC=0.877[0.857,0.894] AUPRC=0.887 TPR@1%FPR=0.271 TPR@5%FPR=0.607  (109s)
+whole-prompt TF-IDF LR           AUROC=0.914[0.901,0.929] AUPRC=0.913 TPR@1%FPR=0.243 TPR@5%FPR=0.646  (5s)
+window-max, delex+style only     AUROC=0.836[0.815,0.855] AUPRC=0.851 TPR@1%FPR=0.250 TPR@5%FPR=0.480  (21s)

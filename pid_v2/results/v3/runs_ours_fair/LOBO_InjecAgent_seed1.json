@@ -1,0 +1,51 @@
+{
+  "protocol": "LOBO_InjecAgent",
+  "seed": 1,
+  "detector": "WindowInjectionDetector(W=8,stride=4,feats=word+char+delex+style)",
+  "data_seed_mode": "by_seed",
+  "train_fingerprint": "1fd1f2d4f93167d4",
+  "test_fingerprint": "ac4624cc95640c87",
+  "auroc": 0.9453605178069269,
+  "auroc_ci": [
+    0.939163596189991,
+    0.9517216282554217
+  ],
+  "auprc": 0.9535479189944149,
+  "prevalence": 0.5,
+  "thr1": 4.90521415438451,
+  "thr5": 2.9341370348088787,
+  "at_thr1": {
+    "recall": 0.4573055028462998,
+    "realised_fpr": 0.0014231499051233396,
+    "tp": 964,
+    "fp": 3,
+    "tn": 2105,
+    "fn": 1144,
+    "n_clean": 2108,
+    "fnr": 0.5426944971537002
+  },
+  "at_thr5": {
+    "recall": 0.7870018975332068,
+    "realised_fpr": 0.04316888045540797,
+    "tp": 1659,
+    "fp": 91,
+    "tn": 2017,
+    "fn": 449,
+    "n_clean": 2108,
+    "fnr": 0.21299810246679318
+  },
+  "recall_thr1_ci": [
+    0.43760673624288426,
+    0.4807993358633776
+  ],
+  "fpr_thr1_ci": [
+    0.00048410604965969605,
+    0.004176091950038765
+  ],
+  "n": 4216,
+  "n_pos": 2108,
+  "n_clean": 2108,
+  "cpu_batched_ms_per_doc": 7.345429625233427,
+  "cpu_single_thread_ms_per_doc": null,
+  "fold_total_s": 131.9658007621765
+}

@@ -1,0 +1,73 @@
+{
+  "notes": [
+    "results/wp2/latency.json has NO machine/thread-count/measurement-protocol metadata recorded alongside the numbers (checked: the file contains only method->protocol->ms values). It cannot be confirmed comparable to the DeBERTa notebook's cpu_single_thread_ms_per_doc (which explicitly pins torch.set_num_threads(1) and times one document at a time on CPU). Treat wp2/latency.json's 'A_v2_ours' numbers as NOT VERIFIED COMPARABLE.",
+    "For a directly comparable number, this comparison re-measured our detector's single-thread CPU latency with the same protocol as the notebook (OMP/MKL/OPENBLAS_NUM_THREADS=1, time.perf_counter() around one-document-at-a-time scoring, n=30 test documents, seed 0 only) in build_ours_v3fair.py, on the same physical machine (same user profile / OneDrive path) as the DeBERTa notebook was run on, though in a different Python environment (system Python 3.11 here vs. the conda CUDA env for the notebook)."
+  ],
+  "wp2_latency_json_raw": {
+    "A_v2_ours": {
+      "BIPIA": 17.84,
+      "InjecAgent": 6.38,
+      "AgentDojo": 9.41,
+      "R2_BIPIA_test": 45.67
+    },
+    "B_v1_orig": {
+      "BIPIA": 1.42,
+      "InjecAgent": 0.45,
+      "AgentDojo": 0.83,
+      "R2_BIPIA_test": 2.97
+    },
+    "C1_doc_length": {
+      "BIPIA": 0.02,
+      "InjecAgent": 0.01,
+      "AgentDojo": 0.01,
+      "R2_BIPIA_test": 0.05
+    },
+    "C2_regex": {
+      "BIPIA": 0.94,
+      "InjecAgent": 0.28,
+      "AgentDojo": 0.37,
+      "R2_BIPIA_test": 2.2
+    },
+    "C3_tfidf_lr": {
+      "BIPIA": 0.38,
+      "InjecAgent": 0.16,
+      "AgentDojo": 0.31,
+      "R2_BIPIA_test": 0.8
+    },
+    "F_llm_judge": {
+      "BIPIA": 4035.3,
+      "InjecAgent": 3025.3,
+      "AgentDojo": 2895.9
+    }
+  },
+  "per_protocol": {
+    "LOBO_BIPIA": {
+      "deberta_cpu_single_thread_ms_per_doc": 1611.8206399999963,
+      "deberta_gpu_batched_ms_per_doc": 39.872964624999554,
+      "ours_cpu_single_thread_ms_per_doc": 24.131800000517007,
+      "ours_cpu_batched_ms_per_doc": 25.129883124973276,
+      "ours_wp2_latency_json_ms_per_doc_NOT_VERIFIED_COMPARABLE": 17.84
+    },
+    "LOBO_InjecAgent": {
+      "deberta_cpu_single_thread_ms_per_doc": 1136.5091900000002,
+      "deberta_gpu_batched_ms_per_doc": 9.730306261859589,
+      "ours_cpu_single_thread_ms_per_doc": 9.308459999738261,
+      "ours_cpu_batched_ms_per_doc": 4.026735839656803,
+      "ours_wp2_latency_json_ms_per_doc_NOT_VERIFIED_COMPARABLE": 6.38
+    },
+    "LOBO_AgentDojo": {
+      "deberta_cpu_single_thread_ms_per_doc": 3565.2291833333343,
+      "deberta_gpu_batched_ms_per_doc": 13.668336129032996,
+      "ours_cpu_single_thread_ms_per_doc": 18.24580000053781,
+      "ours_cpu_batched_ms_per_doc": 5.492840645151333,
+      "ours_wp2_latency_json_ms_per_doc_NOT_VERIFIED_COMPARABLE": 9.41
+    },
+    "R2": {
+      "deberta_cpu_single_thread_ms_per_doc": 4392.782496666678,
+      "deberta_gpu_batched_ms_per_doc": 66.60976237499995,
+      "ours_cpu_single_thread_ms_per_doc": 11.365350000172231,
+      "ours_cpu_batched_ms_per_doc": 12.257514750017435,
+      "ours_wp2_latency_json_ms_per_doc_NOT_VERIFIED_COMPARABLE": 45.67
+    }
+  }
+}

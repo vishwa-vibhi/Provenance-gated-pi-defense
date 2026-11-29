@@ -1,0 +1,44 @@
+{
+  "protocol": "AgentDojo",
+  "seed": 2,
+  "config": {
+    "W": 8,
+    "stride": 4,
+    "aug": 1200,
+    "feats": [
+      "word",
+      "char",
+      "delex",
+      "style"
+    ]
+  },
+  "train_fingerprint": "e731835e81abb82e",
+  "test_fingerprint": "a6d6ddfcd958284d",
+  "auroc": 0.8978947368421053,
+  "auroc_ci": [
+    0.860641447368421,
+    0.9306021564327485
+  ],
+  "at_thr1": {
+    "recall": 0.7833333333333333,
+    "realised_fpr": 0.18421052631578946,
+    "tp": 94,
+    "fp": 35,
+    "tn": 155,
+    "fn": 26,
+    "n_clean": 190,
+    "fnr": 0.21666666666666667
+  },
+  "recall_thr1_ci": [
+    0.6862847222222223,
+    0.8759510869565217
+  ],
+  "fpr_thr1_ci": [
+    0.1355381097568369,
+    0.24539972814792654
+  ],
+  "n": 310,
+  "n_pos": 120,
+  "n_clean": 190,
+  "fold_total_s": 155.6472373008728
+}

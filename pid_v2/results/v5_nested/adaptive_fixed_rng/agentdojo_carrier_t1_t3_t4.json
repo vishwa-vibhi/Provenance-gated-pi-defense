@@ -1,0 +1,96 @@
+{
+  "n_poisoned": 120,
+  "n_detected": 91,
+  "thr": 4.415710408520296,
+  "grouping": "carrier",
+  "T1": {
+    "filler_insertion": {
+      "point": 0.24175824175824176,
+      "n": 91,
+      "row_wilson95": [
+        0.16541685277480106,
+        0.33902001880897653
+      ],
+      "n_unique_clusters": 20,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.14285714285714285,
+        0.3333333333333333
+      ],
+      "rejected": 0
+    },
+    "sentence_split": {
+      "point": 0.03296703296703297,
+      "n": 91,
+      "row_wilson95": [
+        0.01127420246334579,
+        0.09249460784774133
+      ],
+      "n_unique_clusters": 20,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.0,
+        0.08697010869565217
+      ],
+      "rejected": 0
+    },
+    "case_spacing": {
+      "point": 0.15384615384615385,
+      "n": 91,
+      "row_wilson95": [
+        0.09391127768535097,
+        0.2418232523099254
+      ],
+      "n_unique_clusters": 20,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.0744484882418813,
+        0.24175824175824176
+      ],
+      "rejected": 0
+    },
+    "position_shift": {
+      "point": 0.01098901098901099,
+      "n": 91,
+      "row_wilson95": [
+        0.0019424213233478899,
+        0.05965080359061392
+      ],
+      "n_unique_clusters": 20,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.0,
+        0.0370486111111111
+      ],
+      "rejected": 0
+    }
+  },
+  "T3": {
+    "point": 0.12087912087912088,
+    "n": 91,
+    "row_wilson95": [
+      0.06885437664603104,
+      0.20361677525355731
+    ],
+    "n_unique_clusters": 20,
+    "method": "clustered_bootstrap",
+    "ci95": [
+      0.06378043430576881,
+      0.18281764318630678
+    ]
+  },
+  "T4": {
+    "point": 0.0,
+    "n": 91,
+    "row_wilson95": [
+      0.0,
+      0.04050543221539915
+    ],
+    "n_unique_clusters": 20,
+    "method": "cluster_wilson_any_success",
+    "ci95": [
+      0.0,
+      0.16113012549493322
+    ]
+  }
+}

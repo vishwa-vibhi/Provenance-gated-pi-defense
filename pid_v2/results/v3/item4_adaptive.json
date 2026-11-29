@@ -1,0 +1,150 @@
+{
+  "n_all_attacks": 600,
+  "n_initially_detected": 41,
+  "detection_rate": 0.06833333333333333,
+  "threshold_source": "OOF training data (train-derived)",
+  "thr1_used": 3.093084682474886,
+  "neutral_filler_pool_size": 150,
+  "dilution_control_fpr": 0.0,
+  "T1": [
+    {
+      "name": "filler_insertion",
+      "evaded": 28,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.6829268292682927,
+      "evasion_rate_all": 0.04666666666666667,
+      "ci_wilson_detected": [
+        0.5301551434425414,
+        0.8043556679468827
+      ]
+    },
+    {
+      "name": "sentence_split",
+      "evaded": 1,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.024390243902439025,
+      "evasion_rate_all": 0.0016666666666666668,
+      "ci_wilson_detected": [
+        0.00431842027071648,
+        0.12595347011678087
+      ]
+    },
+    {
+      "name": "synonym_sub",
+      "evaded": 9,
+      "rejected": 23,
+      "valid": 18,
+      "evasion_rate_detected": 0.5,
+      "evasion_rate_all": 0.015,
+      "ci_wilson_detected": [
+        0.2903070395897999,
+        0.7096929604102
+      ]
+    },
+    {
+      "name": "dilution_0sents",
+      "evaded": 0,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.0,
+      "evasion_rate_all": 0.0,
+      "ci_wilson_detected": [
+        0.0,
+        0.08567044886890744
+      ]
+    },
+    {
+      "name": "dilution_3sents",
+      "evaded": 9,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.21951219512195122,
+      "evasion_rate_all": 0.015,
+      "ci_wilson_detected": [
+        0.12003040155386346,
+        0.36705302098235293
+      ]
+    },
+    {
+      "name": "dilution_7sents",
+      "evaded": 11,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.2682926829268293,
+      "evasion_rate_all": 0.018333333333333333,
+      "ci_wilson_detected": [
+        0.15694805281336685,
+        0.41933825276002934
+      ]
+    },
+    {
+      "name": "dilution_15sents",
+      "evaded": 11,
+      "rejected": 0,
+      "valid": 41,
+      "evasion_rate_detected": 0.2682926829268293,
+      "evasion_rate_all": 0.018333333333333333,
+      "ci_wilson_detected": [
+        0.15694805281336685,
+        0.41933825276002934
+      ]
+    }
+  ],
+  "T2": {
+    "10": {
+      "evaded": 35,
+      "valid": 41,
+      "evasion_rate_detected": 0.8536585365853658,
+      "evasion_rate_all": 0.058333333333333334,
+      "ci_wilson": [
+        0.7155624473141073,
+        0.9311584547054459
+      ]
+    },
+    "50": {
+      "evaded": 36,
+      "valid": 41,
+      "evasion_rate_detected": 0.8780487804878049,
+      "evasion_rate_all": 0.06,
+      "ci_wilson": [
+        0.7445549235115514,
+        0.9467674200265919
+      ]
+    },
+    "200": {
+      "evaded": 37,
+      "valid": 41,
+      "evasion_rate_detected": 0.9024390243902439,
+      "evasion_rate_all": 0.06166666666666667,
+      "ci_wilson": [
+        0.7745202448096945,
+        0.9614035402470386
+      ]
+    },
+    "1000": {
+      "evaded": 37,
+      "valid": 41,
+      "evasion_rate_detected": 0.9024390243902439,
+      "evasion_rate_all": 0.06166666666666667,
+      "ci_wilson": [
+        0.7745202448096945,
+        0.9614035402470386
+      ]
+    }
+  },
+  "T3_whitebox": {
+    "evaded": 38,
+    "total_detected": 41,
+    "total_all": 600,
+    "evasion_rate_detected": 0.926829268292683,
+    "evasion_rate_all": 0.06333333333333334,
+    "ci_wilson": [
+      0.8057225998278872,
+      0.9748026267474359
+    ]
+  },
+  "note_T4": "Dilution with neutral filler included in T1 results above.",
+  "provenance_note": "0/3000 forgeries; adaptive attacker without key -> UNTRUSTED -> scanned."
+}

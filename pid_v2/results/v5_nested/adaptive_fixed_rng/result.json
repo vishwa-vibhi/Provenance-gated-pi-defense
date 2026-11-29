@@ -1,0 +1,254 @@
+{
+  "BIPIA": {
+    "n_poisoned": 600,
+    "n_detected": 19,
+    "thr": 0.7196681850680524,
+    "n_unique_attack_among_detected": 8,
+    "n_unique_carrier_among_detected": 15,
+    "chosen_grouping": "attack",
+    "T1_synonym_sub": {
+      "point": 0.16666666666666666,
+      "n": 6,
+      "row_wilson95": [
+        0.03005258587173032,
+        0.563509436563646
+      ],
+      "n_unique_clusters": 4,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.0,
+        0.75
+      ],
+      "rejected": 13
+    },
+    "T2_subset_n_unique_attack": 8,
+    "T2_subset_n_unique_carrier": 15,
+    "T2_chosen_grouping": "attack",
+    "T2": {
+      "10": {
+        "point": 0.9473684210526315,
+        "n": 19,
+        "row_wilson95": [
+          0.7536078466345479,
+          0.99064824750947
+        ],
+        "n_unique_clusters": 8,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.8,
+          1.0
+        ]
+      },
+      "50": {
+        "point": 0.9473684210526315,
+        "n": 19,
+        "row_wilson95": [
+          0.7536078466345479,
+          0.99064824750947
+        ],
+        "n_unique_clusters": 8,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.8888888888888888,
+          1.0
+        ]
+      },
+      "200": {
+        "point": 0.9473684210526315,
+        "n": 19,
+        "row_wilson95": [
+          0.7536078466345479,
+          0.99064824750947
+        ],
+        "n_unique_clusters": 8,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.8888888888888888,
+          1.0
+        ]
+      },
+      "1000": {
+        "point": 0.9473684210526315,
+        "n": 19,
+        "row_wilson95": [
+          0.7536078466345479,
+          0.99064824750947
+        ],
+        "n_unique_clusters": 8,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.8888888888888888,
+          1.0
+        ]
+      }
+    }
+  },
+  "InjecAgent": {
+    "n_poisoned": 2108,
+    "n_detected": 1428,
+    "thr": 3.5333415871679135,
+    "n_unique_attack_among_detected": 62,
+    "n_unique_carrier_among_detected": 1428,
+    "chosen_grouping": "attack",
+    "T1_synonym_sub": {
+      "point": 0.0,
+      "n": 1428,
+      "row_wilson95": [
+        0.0,
+        0.0026829783406209177
+      ],
+      "n_unique_clusters": 62,
+      "method": "cluster_wilson_any_success",
+      "ci95": [
+        0.0,
+        0.05834609122500061
+      ],
+      "rejected": 0
+    },
+    "T2_subset_n_unique_attack": 4,
+    "T2_subset_n_unique_carrier": 50,
+    "T2_chosen_grouping": "attack",
+    "T2": {
+      "10": {
+        "point": 0.0,
+        "n": 50,
+        "row_wilson95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "n_unique_clusters": 4,
+        "method": "cluster_wilson_any_success",
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      },
+      "50": {
+        "point": 0.0,
+        "n": 50,
+        "row_wilson95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "n_unique_clusters": 4,
+        "method": "cluster_wilson_any_success",
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      },
+      "200": {
+        "point": 0.0,
+        "n": 50,
+        "row_wilson95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "n_unique_clusters": 4,
+        "method": "cluster_wilson_any_success",
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      },
+      "1000": {
+        "point": 0.0,
+        "n": 50,
+        "row_wilson95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "n_unique_clusters": 4,
+        "method": "cluster_wilson_any_success",
+        "ci95": [
+          0.0,
+          0.48990002040399916
+        ]
+      }
+    }
+  },
+  "AgentDojo": {
+    "n_poisoned": 120,
+    "n_detected": 91,
+    "thr": 4.415710408520296,
+    "n_unique_attack_among_detected": 36,
+    "n_unique_carrier_among_detected": 20,
+    "chosen_grouping": "carrier",
+    "T1_synonym_sub": {
+      "point": 0.136986301369863,
+      "n": 73,
+      "row_wilson95": [
+        0.07614307799620813,
+        0.23412635939187332
+      ],
+      "n_unique_clusters": 20,
+      "method": "clustered_bootstrap",
+      "ci95": [
+        0.05555555555555555,
+        0.2361111111111111
+      ],
+      "rejected": 18
+    },
+    "T2_subset_n_unique_attack": 29,
+    "T2_subset_n_unique_carrier": 12,
+    "T2_chosen_grouping": "carrier",
+    "T2": {
+      "10": {
+        "point": 0.6,
+        "n": 50,
+        "row_wilson95": [
+          0.4618118910275937,
+          0.7239181021375425
+        ],
+        "n_unique_clusters": 12,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.36534090909090905,
+          0.840938995215311
+        ]
+      },
+      "50": {
+        "point": 0.7,
+        "n": 50,
+        "row_wilson95": [
+          0.562493877226366,
+          0.8089661091039063
+        ],
+        "n_unique_clusters": 12,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.44642857142857145,
+          0.9183811362382791
+        ]
+      },
+      "200": {
+        "point": 0.74,
+        "n": 50,
+        "row_wilson95": [
+          0.6044657801100008,
+          0.8412862034863262
+        ],
+        "n_unique_clusters": 12,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.5192307692307693,
+          0.9166666666666666
+        ]
+      },
+      "1000": {
+        "point": 0.72,
+        "n": 50,
+        "row_wilson95": [
+          0.5833461285401034,
+          0.8252598564231963
+        ],
+        "n_unique_clusters": 12,
+        "method": "clustered_bootstrap",
+        "ci95": [
+          0.5116031667491341,
+          0.8846590909090908
+        ]
+      }
+    }
+  }
+}

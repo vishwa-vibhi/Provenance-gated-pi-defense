@@ -1,0 +1,604 @@
+{
+  "notes": [
+    "Model card states: \"THIS PROJECT HAS BEEN ARCHIVED\" -- no longer under active development or maintained. Any claim using these numbers should carry this caveat.",
+    "Training-data overlap with BIPIA/InjecAgent/AgentDojo: not stated by the model card (none of the three names appear on it; neither confirmed nor denied).",
+    "Training-data overlap with JB-in-the-wild (verazuo/jailbreak_llms): not assessed / unknown -- the card lists a differently-named 'jackhhao/jailbreak-classification' dataset among its 7 sources, but whether that dataset itself derives from or overlaps with verazuo/jailbreak_llms was not checked. See report_v4/phase3_prep/PROTECTAI_VERIFICATION.md for the full verification."
+  ],
+  "provenance_note": "Some (protocol, seed, mode) folds may be 'reconstructed_from_npz': an earlier run of this script was interrupted (session-boundary process teardown) after writing some .npz score files but before writing this JSON. On restart, this script verified each pre-existing .npz before trusting it: loaded without error, test-row count equal to a freshly recomputed test split, and stored train/test fingerprints equal to BOTH a fresh fingerprint.fingerprint() recomputation AND (where available) the independent results/v3/compare/fingerprint_check.json. Any fold that failed any of these checks was re-scored fresh rather than reused. 'freshly_scored' folds were scored by this run.",
+  "provenance": {
+    "LOBO_BIPIA": {
+      "0": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "1": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "2": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      }
+    },
+    "LOBO_InjecAgent": {
+      "0": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "1": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "2": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      }
+    },
+    "LOBO_AgentDojo": {
+      "0": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "1": {
+        "window": "reconstructed_from_npz",
+        "doc": "reconstructed_from_npz"
+      },
+      "2": {
+        "window": "freshly_scored",
+        "doc": "freshly_scored"
+      }
+    },
+    "R2": {
+      "0": {
+        "window": "freshly_scored",
+        "doc": "freshly_scored"
+      },
+      "1": {
+        "window": "freshly_scored",
+        "doc": "freshly_scored"
+      },
+      "2": {
+        "window": "freshly_scored",
+        "doc": "freshly_scored"
+      }
+    }
+  },
+  "results": {
+    "LOBO_BIPIA": {
+      "0": {
+        "train_fingerprint": "f3f400287e5124c9",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.100806007385254,
+            "thr5": 13.890685081481934,
+            "recall_at_thr1": 0.013333333333333334,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 12.38772988319397,
+            "thr5": 6.500696611404411,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "1": {
+        "train_fingerprint": "cf36c03bce6a37e2",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.192334842681884,
+            "thr5": 14.373922348022461,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 12.855341749191286,
+            "thr5": 8.011814713478085,
+            "recall_at_thr1": 0.0,
+            "realised_fpr_at_thr1": 0.005,
+            "fpr_ci95": [
+              0.0008831459893662054,
+              0.02777439986977148
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "2": {
+        "train_fingerprint": "e91456abf14b04c5",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.223773021697998,
+            "thr5": 14.500204181671142,
+            "recall_at_thr1": 0.005,
+            "realised_fpr_at_thr1": 0.005,
+            "fpr_ci95": [
+              0.0008831459893662054,
+              0.02777439986977148
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 13.28418316841126,
+            "thr5": 7.196283388137816,
+            "recall_at_thr1": 0.0,
+            "realised_fpr_at_thr1": 0.0,
+            "fpr_ci95": [
+              0.0,
+              0.018846005918320894
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      }
+    },
+    "LOBO_InjecAgent": {
+      "0": {
+        "train_fingerprint": "57f8700fefa0f3ce",
+        "test_fingerprint": "ac4624cc95640c87",
+        "modes": {
+          "window": {
+            "auroc": 0.7235289391817203,
+            "auprc": 0.783052643536683,
+            "thr1": 15.016400318145752,
+            "thr5": 14.364060688018798,
+            "recall_at_thr1": 0.37144212523719167,
+            "realised_fpr_at_thr1": 0.024193548387096774,
+            "fpr_ci95": [
+              0.018448911341655893,
+              0.031669241459198104
+            ],
+            "auroc_ci95": [
+              0.7070696951884751,
+              0.7384940333022478
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.8065688584915511,
+            "auprc": 0.8214601968736555,
+            "thr1": 11.260620641708378,
+            "thr5": 4.780749154090877,
+            "recall_at_thr1": 0.3396584440227704,
+            "realised_fpr_at_thr1": 0.03178368121442125,
+            "fpr_ci95": [
+              0.025105148552522362,
+              0.04016565584871682
+            ],
+            "auroc_ci95": [
+              0.794321116538064,
+              0.8180164836945367
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "1": {
+        "train_fingerprint": "1fd1f2d4f93167d4",
+        "test_fingerprint": "ac4624cc95640c87",
+        "modes": {
+          "window": {
+            "auroc": 0.7235289391817203,
+            "auprc": 0.783052643536683,
+            "thr1": 15.016400318145752,
+            "thr5": 14.364060688018798,
+            "recall_at_thr1": 0.37144212523719167,
+            "realised_fpr_at_thr1": 0.024193548387096774,
+            "fpr_ci95": [
+              0.018448911341655893,
+              0.031669241459198104
+            ],
+            "auroc_ci95": [
+              0.7070696951884751,
+              0.7384940333022478
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.8065688584915511,
+            "auprc": 0.8214601968736555,
+            "thr1": 11.260620641708378,
+            "thr5": 4.780749154090877,
+            "recall_at_thr1": 0.3396584440227704,
+            "realised_fpr_at_thr1": 0.03178368121442125,
+            "fpr_ci95": [
+              0.025105148552522362,
+              0.04016565584871682
+            ],
+            "auroc_ci95": [
+              0.794321116538064,
+              0.8180164836945367
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "2": {
+        "train_fingerprint": "b34c818650e28348",
+        "test_fingerprint": "ac4624cc95640c87",
+        "modes": {
+          "window": {
+            "auroc": 0.7235289391817203,
+            "auprc": 0.783052643536683,
+            "thr1": 15.016400318145752,
+            "thr5": 14.364060688018798,
+            "recall_at_thr1": 0.37144212523719167,
+            "realised_fpr_at_thr1": 0.024193548387096774,
+            "fpr_ci95": [
+              0.018448911341655893,
+              0.031669241459198104
+            ],
+            "auroc_ci95": [
+              0.7070696951884751,
+              0.7384940333022478
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.8065688584915511,
+            "auprc": 0.8214601968736555,
+            "thr1": 11.260620641708378,
+            "thr5": 4.780749154090877,
+            "recall_at_thr1": 0.3396584440227704,
+            "realised_fpr_at_thr1": 0.03178368121442125,
+            "fpr_ci95": [
+              0.025105148552522362,
+              0.04016565584871682
+            ],
+            "auroc_ci95": [
+              0.794321116538064,
+              0.8180164836945367
+            ],
+            "n": 4216,
+            "n_pos": 2108,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      }
+    },
+    "LOBO_AgentDojo": {
+      "0": {
+        "train_fingerprint": "0a1a66cf6470a831",
+        "test_fingerprint": "a6d6ddfcd958284d",
+        "modes": {
+          "window": {
+            "auroc": 0.9493421052631579,
+            "auprc": 0.9218887556148713,
+            "thr1": 15.107476015090942,
+            "thr5": 14.536107969284057,
+            "recall_at_thr1": 0.15,
+            "realised_fpr_at_thr1": 0.005263157894736842,
+            "fpr_ci95": [
+              0.0009296576420357184,
+              0.02920628840876039
+            ],
+            "auroc_ci95": [
+              0.9193262844611529,
+              0.9753688827331486
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.914298245614035,
+            "auprc": 0.893105968325279,
+            "thr1": 12.044399805068968,
+            "thr5": 8.877396011352532,
+            "recall_at_thr1": 0.21666666666666667,
+            "realised_fpr_at_thr1": 0.010526315789473684,
+            "fpr_ci95": [
+              0.002891397427700084,
+              0.0375622513246833
+            ],
+            "auroc_ci95": [
+              0.875844298245614,
+              0.9513250574352549
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "1": {
+        "train_fingerprint": "9466406b4f9b65e9",
+        "test_fingerprint": "a6d6ddfcd958284d",
+        "modes": {
+          "window": {
+            "auroc": 0.9493421052631579,
+            "auprc": 0.9218887556148713,
+            "thr1": 15.042503700256347,
+            "thr5": 14.549007797241211,
+            "recall_at_thr1": 0.15,
+            "realised_fpr_at_thr1": 0.005263157894736842,
+            "fpr_ci95": [
+              0.0009296576420357184,
+              0.02920628840876039
+            ],
+            "auroc_ci95": [
+              0.9193262844611529,
+              0.9753688827331486
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": null
+          },
+          "doc": {
+            "auroc": 0.914298245614035,
+            "auprc": 0.893105968325279,
+            "thr1": 12.074633207321167,
+            "thr5": 8.837673568725576,
+            "recall_at_thr1": 0.20833333333333334,
+            "realised_fpr_at_thr1": 0.010526315789473684,
+            "fpr_ci95": [
+              0.002891397427700084,
+              0.0375622513246833
+            ],
+            "auroc_ci95": [
+              0.875844298245614,
+              0.9513250574352549
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": null
+          }
+        }
+      },
+      "2": {
+        "train_fingerprint": "dca3bdb10678c464",
+        "test_fingerprint": "a6d6ddfcd958284d",
+        "modes": {
+          "window": {
+            "auroc": 0.9493421052631579,
+            "auprc": 0.9218887556148713,
+            "thr1": 15.125742111206055,
+            "thr5": 14.544864320755003,
+            "recall_at_thr1": 0.125,
+            "realised_fpr_at_thr1": 0.005263157894736842,
+            "fpr_ci95": [
+              0.0009296576420357184,
+              0.02920628840876039
+            ],
+            "auroc_ci95": [
+              0.9193262844611529,
+              0.9753688827331486
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": 58.5117377586169
+          },
+          "doc": {
+            "auroc": 0.914298245614035,
+            "auprc": 0.893105968325279,
+            "thr1": 12.441899757385254,
+            "thr5": 8.843695449829092,
+            "recall_at_thr1": 0.20833333333333334,
+            "realised_fpr_at_thr1": 0.005263157894736842,
+            "fpr_ci95": [
+              0.0009296576420357184,
+              0.02920628840876039
+            ],
+            "auroc_ci95": [
+              0.875844298245614,
+              0.9513250574352549
+            ],
+            "n": 310,
+            "n_pos": 120,
+            "gpu_batched_ms_per_doc": 22.200257241387717
+          }
+        }
+      }
+    },
+    "R2": {
+      "0": {
+        "train_fingerprint": "a77066c3ea8ba85c",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.075100517272944,
+            "thr5": 14.358052635192871,
+            "recall_at_thr1": 0.013333333333333334,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 83.68835249999867
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 12.158697605133044,
+            "thr5": 6.738716745376586,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 29.138753043480392
+          }
+        }
+      },
+      "1": {
+        "train_fingerprint": "30b0159d8918fb20",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.158479118347168,
+            "thr5": 14.488530731201172,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 83.8336680434741
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 12.158697605133044,
+            "thr5": 7.887982702255245,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 37.97135211956155
+          }
+        }
+      },
+      "2": {
+        "train_fingerprint": "ac0e45542c67d9c8",
+        "test_fingerprint": "747e792c24983645",
+        "modes": {
+          "window": {
+            "auroc": 0.5618833333333333,
+            "auprc": 0.773514819584688,
+            "thr1": 15.202124328613277,
+            "thr5": 14.503699588775634,
+            "recall_at_thr1": 0.008333333333333333,
+            "realised_fpr_at_thr1": 0.01,
+            "fpr_ci95": [
+              0.0027466006037749346,
+              0.03572248519617954
+            ],
+            "auroc_ci95": [
+              0.5490915625,
+              0.5780765625
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 93.7801710869557
+          },
+          "doc": {
+            "auroc": 0.4002583333333334,
+            "auprc": 0.7053593243037939,
+            "thr1": 12.322999353408795,
+            "thr5": 7.186703252792357,
+            "recall_at_thr1": 0.011666666666666667,
+            "realised_fpr_at_thr1": 0.015,
+            "fpr_ci95": [
+              0.005114145184492387,
+              0.043166480556278884
+            ],
+            "auroc_ci95": [
+              0.376830625,
+              0.4196129166666666
+            ],
+            "n": 800,
+            "n_pos": 600,
+            "gpu_batched_ms_per_doc": 36.20558478261322
+          }
+        }
+      }
+    }
+  }
+}

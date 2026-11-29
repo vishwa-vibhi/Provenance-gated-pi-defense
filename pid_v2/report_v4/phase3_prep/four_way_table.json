@@ -1,0 +1,37 @@
+{
+  "note": "All AUROC values are means over 3 seeds. TF-IDF and DeBERTa-small/ours use the by_seed-vs-non-by_seed protocols noted elsewhere (TF-IDF: not by_seed, identical across seeds; DeBERTa-small/ours/ProtectAI's own threshold-fitting train split: by_seed, genuinely varies -- ProtectAI's AUROC itself is seed-invariant regardless, since it is zero-shot and AUROC depends only on the fixed test fold, not on which training seed was used to fit the deployable threshold). TF-IDF has no R2 result (its sweep's HELD_OUTS = [BIPIA, InjecAgent, AgentDojo] only) -- marked n/a, not estimated.",
+  "rows": [
+    {
+      "protocol": "BIPIA",
+      "tfidf_fixed": 0.6660083333333333,
+      "protectai_window": 0.5618833333333333,
+      "protectai_doc": 0.4002583333333334,
+      "deberta_small": 0.8569749999999999,
+      "ours_fair": 0.7965249999999999
+    },
+    {
+      "protocol": "InjecAgent",
+      "tfidf_fixed": 0.8387031512733637,
+      "protectai_window": 0.7235289391817203,
+      "protectai_doc": 0.8065688584915511,
+      "deberta_small": 0.9643639423082693,
+      "ours_fair": 0.9434512075320426
+    },
+    {
+      "protocol": "AgentDojo",
+      "tfidf_fixed": 0.9195614035087719,
+      "protectai_window": 0.9493421052631579,
+      "protectai_doc": 0.914298245614035,
+      "deberta_small": 0.9351315789473684,
+      "ours_fair": 0.9056652046783625
+    },
+    {
+      "protocol": "R2",
+      "tfidf_fixed": null,
+      "protectai_window": 0.5618833333333333,
+      "protectai_doc": 0.4002583333333334,
+      "deberta_small": 0.9834347222222223,
+      "ours_fair": 0.9712500000000001
+    }
+  ]
+}

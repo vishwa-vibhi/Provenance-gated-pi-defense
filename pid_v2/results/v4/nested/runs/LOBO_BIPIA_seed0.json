@@ -1,0 +1,44 @@
+{
+  "protocol": "BIPIA",
+  "seed": 0,
+  "config": {
+    "W": 12,
+    "stride": 6,
+    "aug": 0,
+    "feats": [
+      "word",
+      "char",
+      "delex",
+      "style"
+    ]
+  },
+  "train_fingerprint": "f41ee8ba8bae4cd8",
+  "test_fingerprint": "747e792c24983645",
+  "auroc": 0.6976875,
+  "auroc_ci": [
+    0.6722785416666667,
+    0.7246445833333333
+  ],
+  "at_thr1": {
+    "recall": 0.03166666666666667,
+    "realised_fpr": 0.01,
+    "tp": 19,
+    "fp": 2,
+    "tn": 198,
+    "fn": 581,
+    "n_clean": 200,
+    "fnr": 0.9683333333333334
+  },
+  "recall_thr1_ci": [
+    0.016666666666666666,
+    0.05
+  ],
+  "fpr_thr1_ci": [
+    0.0027466006037749346,
+    0.03572248519617954
+  ],
+  "n": 800,
+  "n_pos": 600,
+  "n_clean": 200,
+  "fold_total_s": 81.65119743347168
+}

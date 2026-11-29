@@ -1,0 +1,37 @@
+{
+  "A_v2_ours": {
+    "BIPIA": 17.84,
+    "InjecAgent": 6.38,
+    "AgentDojo": 9.41,
+    "R2_BIPIA_test": 45.67
+  },
+  "B_v1_orig": {
+    "BIPIA": 1.42,
+    "InjecAgent": 0.45,
+    "AgentDojo": 0.83,
+    "R2_BIPIA_test": 2.97
+  },
+  "C1_doc_length": {
+    "BIPIA": 0.02,
+    "InjecAgent": 0.01,
+    "AgentDojo": 0.01,
+    "R2_BIPIA_test": 0.05
+  },
+  "C2_regex": {
+    "BIPIA": 0.94,
+    "InjecAgent": 0.28,
+    "AgentDojo": 0.37,
+    "R2_BIPIA_test": 2.2
+  },
+  "C3_tfidf_lr": {
+    "BIPIA": 0.38,
+    "InjecAgent": 0.16,
+    "AgentDojo": 0.31,
+    "R2_BIPIA_test": 0.8
+  },
+  "F_llm_judge": {
+    "BIPIA": 4035.3,
+    "InjecAgent": 3025.3,
+    "AgentDojo": 2895.9
+  }
+}

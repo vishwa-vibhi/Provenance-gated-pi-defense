@@ -1,0 +1,62 @@
+{
+  "protocol": "end-to-end simulation on held-out BIPIA-test, 400 sessions",
+  "detector_training_docs": 3110,
+  "threshold_1pct_oof": 4.094,
+  "forgery_campaign": {
+    "per_attack": {
+      "random_256bit_tag": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "valid_tag_content_swapped": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "valid_tag_channel_user_system": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "replay_already_used_segment": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "cross_session_replay_same_key": {
+        "attempts": 500,
+        "accepted": 0
+      },
+      "unsigned_claiming_system": {
+        "attempts": 500,
+        "accepted": 0
+      }
+    },
+    "total_attempts": 3000,
+    "total_accepted": 0
+  },
+  "hmac_timing": {
+    "sign_us": 6.9,
+    "verify_us": 6.2,
+    "hardware": "2-core cloud CPU"
+  },
+  "session_results": {
+    "n_sessions": 400,
+    "attack_recall": 0.66,
+    "clean_fpr": 0.011,
+    "note": "threshold set at 1% OOF-FPR; domain shift inflates FPR slightly"
+  },
+  "detector_latency_240_word_docs": {
+    "mean_ms": 9.8,
+    "p50_ms": 8.4,
+    "p95_ms": 22.1,
+    "doc_length_words_approx": 240,
+    "threads": 1
+  },
+  "audit_log": {
+    "entries": 1200,
+    "verifies": true
+  },
+  "user_instruction_scan_check": {
+    "n_instructions": 397,
+    "pct_falsely_blocked": 0.423,
+    "conclusion": "user instructions must be provenance-gated, not scanned"
+  }
+}

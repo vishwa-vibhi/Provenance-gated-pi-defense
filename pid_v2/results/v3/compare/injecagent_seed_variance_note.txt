@@ -1,0 +1,83 @@
+[UPDATED 2026-10-09 -- Part 1 fix 3: the original "our score distribution is smoother" sentence below
+was an UNTESTED claim. It has been tested (injecagent_distribution_test.py, output saved to
+injecagent_distribution_test.json) and is only PARTIALLY supported, in a more specific and different
+form than originally stated. Read the "TESTED" section below before citing this file.]
+
+=== ORIGINAL (untested) note, kept verbatim for the record ===
+DeBERTa recall@thr1 on LOBO_InjecAgent by seed (DEPLOYABLE; thr1 is train-derived, varies by seed because DATA_SEED_MODE='by_seed' changes the augmented training documents):
+  seed=0: thr1=6.858  recall=0.558  realised_fpr=0.007  thr1 sits at the 99.3% percentile of test clean scores (0.0%=lowest clean score, close to 100%=only the highest clean scores exceed it)
+  seed=1: thr1=7.574  recall=0.000  realised_fpr=0.000  thr1 sits at the 100.0% percentile of test clean scores (0.0%=lowest clean score, close to 100%=only the highest clean scores exceed it)
+  seed=2: thr1=6.936  recall=0.720  realised_fpr=0.022  thr1 sits at the 97.8% percentile of test clean scores (0.0%=lowest clean score, close to 100%=only the highest clean scores exceed it)
+Interpretation: thr1 is fit on each seed's own OOF training scores, not on test data. When a seed's training distribction happens to produce a slightly higher/lower OOF clean-score quantile, the resulting thr1, applied to the FIXED InjecAgent test set, can land in a very different part of the test score distribution -- from catching almost nothing (recall near 0) to catching most positives -- because DeBERTa's test score distribution for this protocol is not smooth/well-separated at the 1%-FPR operating point. This is a property of the deployable (train-derived threshold) evaluation, not a bug: it is exactly the risk that oracle-threshold reporting hides.
+
+=== TESTED (2026-10-09): what the data actually show ===
+
+Five things were measured directly from the saved score arrays for every (method, seed) on LOBO_InjecAgent
+(script: injecagent_distribution_test.py; full numbers: injecagent_distribution_test.json):
+
+(a)-(c) thr1, its percentile in the TEST clean-score distribution, and the count of test positives above it:
+  deberta seed=0: thr1=6.858  pct=99.3%  pos_above=1177/2108 (recall=0.558)
+  deberta seed=1: thr1=7.574  pct=100.0% pos_above=0/2108    (recall=0.000)
+  deberta seed=2: thr1=6.936  pct=97.8%  pos_above=1518/2108 (recall=0.720)
+  ours    seed=0: thr1=4.499  pct=99.4%  pos_above=1107/2108 (recall=0.525)
+  ours    seed=1: thr1=4.905  pct=99.9%  pos_above=964/2108  (recall=0.457)
+  ours    seed=2: thr1=4.590  pct=99.8%  pos_above=1063/2108 (recall=0.504)
+
+(d) gap between the 99th and 99.9th percentile of TEST clean scores (raw score units, NOT comparable
+    between methods -- different score scales):
+  deberta: 0.176 (seed0), 0.261 (seed1), 0.304 (seed2)  -- NARROW in absolute terms
+  ours:    1.129 (seed0), 1.413 (seed1), 1.328 (seed2)  -- WIDE in absolute terms
+  TAKEN ALONE, this metric says the OPPOSITE of the original claim: DeBERTa's top clean-score tail is
+  more tightly clustered (narrower gap) than ours, not less. This is why the original one-line
+  "smoother" claim does not survive being tested as a single univariate "gap" statement, and that
+  specific framing is RETRACTED.
+
+(e) OOF training clean-score neighbours that numpy's linear quantile interpolates between to produce
+    thr1 (ours only -- DeBERTa's raw out-of-fold TRAINING scores were never saved by the notebook, only
+    the resulting thr1/thr5 quantiles were written to runs/*.json, so this part of the test cannot be
+    repeated for DeBERTa without re-training, which was not done; this limitation is stated rather than
+    silently skipped):
+  ours seed=0: n_clean_train(OOF)=540, interpolation neighbours=[4.490,4.505], gap=0.015, 2 training
+               clean docs span that gap
+  ours seed=1: n_clean_train(OOF)=540, interpolation neighbours=[4.848,4.942], gap=0.093, 2 training
+               clean docs span that gap
+  ours seed=2: n_clean_train(OOF)=540, interpolation neighbours=[4.220,4.827], gap=0.607, 2 training
+               clean docs span that gap
+  For ours, thr1 is pinned down by only 2 adjacent OOF training clean scores each seed (as expected at
+  the 99th percentile of 540 documents) -- this says the TRAINING-side threshold itself is set from a
+  small number of documents for ours too, so "which 2 documents those are" is also somewhat seed-
+  sensitive on the training side. This part of the test does NOT show ours has a fundamentally more
+  stable threshold-defining sample than DeBERTa might have (unmeasurable for DeBERTa) -- it is reported
+  for completeness, not as supporting evidence either way.
+
+ADDITIONAL metric computed to directly test the instability (not in the original list, added because
+(d) alone did not explain the recall swing): the fraction of ALL test positives whose score falls in the
+narrow band strictly above the 99th percentile but at/below the 99.9th percentile of that seed's OWN test
+clean scores -- i.e. how much of the positive mass is crammed into the exact band where a by-seed
+train-derived threshold is likely to land:
+  deberta seed=0: frac_pos_in_(p99,p99.9] = 0.240
+  deberta seed=1: frac_pos_in_(p99,p99.9] = 0.647
+  deberta seed=2: frac_pos_in_(p99,p99.9] = 0.522
+    -> range 0.240-0.647 (span 0.407): HIGHLY SEED-DEPENDENT. DeBERTa's own geometry of "how much
+       positive mass sits just above the typical clean tail" changes substantially from one by-seed
+       retraining to the next.
+  ours    seed=0: frac_pos_in_(p99,p99.9] = 0.298
+  ours    seed=1: frac_pos_in_(p99,p99.9] = 0.307
+  ours    seed=2: frac_pos_in_(p99,p99.9] = 0.311
+    -> range 0.298-0.311 (span 0.013): STABLE across the same three seeds.
+
+CONCLUSION (what is and is not supported):
+- NOT SUPPORTED: the literal original claim "our [test] score distribution is smoother [near the
+  operating point]" as a univariate clean-score-gap statement -- metric (d) shows the opposite (DeBERTa's
+  clean-score gap there is narrower, i.e. more tightly packed, not "rougher").
+- SUPPORTED, in a more specific and different form: it is not the clean-score distribution's shape that
+  differs; it is the STABILITY, across by-seed retrainings, of how much of the POSITIVE test-score mass
+  sits in the narrow band just above the typical (99th-percentile) clean score. DeBERTa's fraction there
+  swings over a 0.41-wide range (0.24-0.65) across the 3 by-seed retrainings; ours stays within a
+  0.013-wide range (0.30-0.31). Because the train-derived thr1 for both methods lands at a similarly high
+  percentile of the test clean distribution every seed (deberta: 97.8-100.0%; ours: 99.4-99.9%), it is
+  this swing in positive-mass concentration right at that percentile -- not a swing in the clean-score
+  shape itself, and not primarily a swing in thr1's own percentile -- that produces DeBERTa's recall
+  range of 0.000-0.720 versus ours' 0.457-0.525.
+- This refines, rather than confirms, the original explanation. The note and README.md have been updated
+  to cite this tested mechanism instead of the untested "smoother" phrase.

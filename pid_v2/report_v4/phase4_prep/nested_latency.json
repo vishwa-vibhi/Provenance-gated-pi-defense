@@ -1,0 +1,34 @@
+{
+  "method": "OMP/MKL/OPENBLAS_NUM_THREADS=1 (pinned before numpy/sklearn import), one document at a time via time.perf_counter(), n=30 test documents, seed 0 -- identical method to build_ours_v3fair.py::cpu_single_thread_latency, the source of the existing canonical latency table's W8+aug400 row.",
+  "hardware": "same physical machine as every other latency number in this project (model/CPU not recorded in any source file this project has -- same limitation stated already in LATENCY_CANONICAL.md)",
+  "python_version": "3.14.6",
+  "results": {
+    "BIPIA": {
+      "config": {
+        "W": 12,
+        "stride": 6,
+        "aug": 0
+      },
+      "ms_per_doc": 13.229916666750796,
+      "n_docs_timed": 30
+    },
+    "InjecAgent": {
+      "config": {
+        "W": 12,
+        "stride": 6,
+        "aug": 400
+      },
+      "ms_per_doc": 8.678596666626012,
+      "n_docs_timed": 30
+    },
+    "AgentDojo": {
+      "config": {
+        "W": 8,
+        "stride": 4,
+        "aug": 1200
+      },
+      "ms_per_doc": 11.881776666268706,
+      "n_docs_timed": 30
+    }
+  }
+}

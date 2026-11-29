@@ -1,0 +1,1150 @@
+{
+  "config_fixed_in_advance": "word_char_aug400",
+  "config_fixed_in_advance_note": "matches our detector's own configuration, which was itself chosen after seeing LOBO results; not an independent or validation-derived choice",
+  "results": {
+    "word12_aug400": {
+      "BIPIA": {
+        "0": {
+          "config": "word12_aug400",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6391166666666667,
+          "auroc_ci": [
+            0.6219945833333334,
+            0.6616804166666667
+          ],
+          "auprc": 0.822186588675365,
+          "recall_at_thr1": 0.058333333333333334,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word12_aug400",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6391166666666667,
+          "auroc_ci": [
+            0.6219945833333334,
+            0.6616804166666667
+          ],
+          "auprc": 0.822186588675365,
+          "recall_at_thr1": 0.058333333333333334,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word12_aug400",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6391166666666667,
+          "auroc_ci": [
+            0.6219945833333334,
+            0.6616804166666667
+          ],
+          "auprc": 0.822186588675365,
+          "recall_at_thr1": 0.058333333333333334,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word12_aug400",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8748116419243219,
+          "auroc_ci": [
+            0.8661413250416774,
+            0.8838103364700841
+          ],
+          "auprc": 0.8861639286273126,
+          "recall_at_thr1": 0.4596774193548387,
+          "realised_fpr_at_thr1": 0.020872865275142316,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word12_aug400",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8748116419243219,
+          "auroc_ci": [
+            0.8661413250416774,
+            0.8838103364700841
+          ],
+          "auprc": 0.8861639286273126,
+          "recall_at_thr1": 0.4596774193548387,
+          "realised_fpr_at_thr1": 0.020872865275142316,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word12_aug400",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8748116419243219,
+          "auroc_ci": [
+            0.8661413250416774,
+            0.8838103364700841
+          ],
+          "auprc": 0.8861639286273126,
+          "recall_at_thr1": 0.4596774193548387,
+          "realised_fpr_at_thr1": 0.020872865275142316,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word12_aug400",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9314473684210527,
+          "auroc_ci": [
+            0.9041829205366357,
+            0.9577355072463768
+          ],
+          "auprc": 0.8787899100464386,
+          "recall_at_thr1": 0.9583333333333334,
+          "realised_fpr_at_thr1": 0.24736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word12_aug400",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9314473684210527,
+          "auroc_ci": [
+            0.9041829205366357,
+            0.9577355072463768
+          ],
+          "auprc": 0.8787899100464386,
+          "recall_at_thr1": 0.9583333333333334,
+          "realised_fpr_at_thr1": 0.24736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word12_aug400",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9314473684210527,
+          "auroc_ci": [
+            0.9041829205366357,
+            0.9577355072463768
+          ],
+          "auprc": 0.8787899100464386,
+          "recall_at_thr1": 0.9583333333333334,
+          "realised_fpr_at_thr1": 0.24736842105263157,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "word12_aug1200": {
+      "BIPIA": {
+        "0": {
+          "config": "word12_aug1200",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6571,
+          "auroc_ci": [
+            0.6381704166666666,
+            0.68052
+          ],
+          "auprc": 0.827885326273492,
+          "recall_at_thr1": 0.18,
+          "realised_fpr_at_thr1": 0.1,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word12_aug1200",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6571,
+          "auroc_ci": [
+            0.6381704166666666,
+            0.68052
+          ],
+          "auprc": 0.827885326273492,
+          "recall_at_thr1": 0.18,
+          "realised_fpr_at_thr1": 0.1,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word12_aug1200",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6571,
+          "auroc_ci": [
+            0.6381704166666666,
+            0.68052
+          ],
+          "auprc": 0.827885326273492,
+          "recall_at_thr1": 0.18,
+          "realised_fpr_at_thr1": 0.1,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word12_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8568541635911266,
+          "auroc_ci": [
+            0.8478003512416781,
+            0.8664729601518026
+          ],
+          "auprc": 0.8591176354396245,
+          "recall_at_thr1": 0.34297912713472484,
+          "realised_fpr_at_thr1": 0.019924098671726755,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word12_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8568541635911266,
+          "auroc_ci": [
+            0.8478003512416781,
+            0.8664729601518026
+          ],
+          "auprc": 0.8591176354396245,
+          "recall_at_thr1": 0.34297912713472484,
+          "realised_fpr_at_thr1": 0.019924098671726755,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word12_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8568541635911266,
+          "auroc_ci": [
+            0.8478003512416781,
+            0.8664729601518026
+          ],
+          "auprc": 0.8591176354396245,
+          "recall_at_thr1": 0.34297912713472484,
+          "realised_fpr_at_thr1": 0.019924098671726755,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word12_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9168859649122808,
+          "auroc_ci": [
+            0.8824057017543859,
+            0.9454978583582703
+          ],
+          "auprc": 0.8286869248379956,
+          "recall_at_thr1": 0.9083333333333333,
+          "realised_fpr_at_thr1": 0.23157894736842105,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word12_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9168859649122808,
+          "auroc_ci": [
+            0.8824057017543859,
+            0.9454978583582703
+          ],
+          "auprc": 0.8286869248379956,
+          "recall_at_thr1": 0.9083333333333333,
+          "realised_fpr_at_thr1": 0.23157894736842105,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word12_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9168859649122808,
+          "auroc_ci": [
+            0.8824057017543859,
+            0.9454978583582703
+          ],
+          "auprc": 0.8286869248379956,
+          "recall_at_thr1": 0.9083333333333333,
+          "realised_fpr_at_thr1": 0.23157894736842105,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "word13_aug400": {
+      "BIPIA": {
+        "0": {
+          "config": "word13_aug400",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6211249999999999,
+          "auroc_ci": [
+            0.6048545833333333,
+            0.6412514583333333
+          ],
+          "auprc": 0.8184639100772508,
+          "recall_at_thr1": 0.07166666666666667,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word13_aug400",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6211249999999999,
+          "auroc_ci": [
+            0.6048545833333333,
+            0.6412514583333333
+          ],
+          "auprc": 0.8184639100772508,
+          "recall_at_thr1": 0.07166666666666667,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word13_aug400",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6211249999999999,
+          "auroc_ci": [
+            0.6048545833333333,
+            0.6412514583333333
+          ],
+          "auprc": 0.8184639100772508,
+          "recall_at_thr1": 0.07166666666666667,
+          "realised_fpr_at_thr1": 0.03,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word13_aug400",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8714468510670474,
+          "auroc_ci": [
+            0.8623002155428493,
+            0.8805440566613497
+          ],
+          "auprc": 0.886061987130204,
+          "recall_at_thr1": 0.49383301707779886,
+          "realised_fpr_at_thr1": 0.020398481973434534,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word13_aug400",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8714468510670474,
+          "auroc_ci": [
+            0.8623002155428493,
+            0.8805440566613497
+          ],
+          "auprc": 0.886061987130204,
+          "recall_at_thr1": 0.49383301707779886,
+          "realised_fpr_at_thr1": 0.020398481973434534,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word13_aug400",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8714468510670474,
+          "auroc_ci": [
+            0.8623002155428493,
+            0.8805440566613497
+          ],
+          "auprc": 0.886061987130204,
+          "recall_at_thr1": 0.49383301707779886,
+          "realised_fpr_at_thr1": 0.020398481973434534,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word13_aug400",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9336403508771931,
+          "auroc_ci": [
+            0.9061467969165338,
+            0.9593449656750571
+          ],
+          "auprc": 0.8839279798367663,
+          "recall_at_thr1": 0.9666666666666667,
+          "realised_fpr_at_thr1": 0.24210526315789474,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word13_aug400",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9336403508771931,
+          "auroc_ci": [
+            0.9061467969165338,
+            0.9593449656750571
+          ],
+          "auprc": 0.8839279798367663,
+          "recall_at_thr1": 0.9666666666666667,
+          "realised_fpr_at_thr1": 0.24210526315789474,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word13_aug400",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9336403508771931,
+          "auroc_ci": [
+            0.9061467969165338,
+            0.9593449656750571
+          ],
+          "auprc": 0.8839279798367663,
+          "recall_at_thr1": 0.9666666666666667,
+          "realised_fpr_at_thr1": 0.24210526315789474,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "word13_aug1200": {
+      "BIPIA": {
+        "0": {
+          "config": "word13_aug1200",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6398666666666666,
+          "auroc_ci": [
+            0.6225125,
+            0.6627695833333334
+          ],
+          "auprc": 0.8238482355588075,
+          "recall_at_thr1": 0.235,
+          "realised_fpr_at_thr1": 0.13,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word13_aug1200",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6398666666666666,
+          "auroc_ci": [
+            0.6225125,
+            0.6627695833333334
+          ],
+          "auprc": 0.8238482355588075,
+          "recall_at_thr1": 0.235,
+          "realised_fpr_at_thr1": 0.13,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word13_aug1200",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6398666666666666,
+          "auroc_ci": [
+            0.6225125,
+            0.6627695833333334
+          ],
+          "auprc": 0.8238482355588075,
+          "recall_at_thr1": 0.235,
+          "realised_fpr_at_thr1": 0.13,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word13_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8543994325403541,
+          "auroc_ci": [
+            0.8450668412373212,
+            0.8638176738835339
+          ],
+          "auprc": 0.8560173138105487,
+          "recall_at_thr1": 0.31404174573055027,
+          "realised_fpr_at_thr1": 0.016603415559772294,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word13_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8543994325403541,
+          "auroc_ci": [
+            0.8450668412373212,
+            0.8638176738835339
+          ],
+          "auprc": 0.8560173138105487,
+          "recall_at_thr1": 0.31404174573055027,
+          "realised_fpr_at_thr1": 0.016603415559772294,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word13_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8543994325403541,
+          "auroc_ci": [
+            0.8450668412373212,
+            0.8638176738835339
+          ],
+          "auprc": 0.8560173138105487,
+          "recall_at_thr1": 0.31404174573055027,
+          "realised_fpr_at_thr1": 0.016603415559772294,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word13_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9220614035087719,
+          "auroc_ci": [
+            0.8895619256474521,
+            0.9498397435897435
+          ],
+          "auprc": 0.8416591135724231,
+          "recall_at_thr1": 0.9333333333333333,
+          "realised_fpr_at_thr1": 0.23684210526315788,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word13_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9220614035087719,
+          "auroc_ci": [
+            0.8895619256474521,
+            0.9498397435897435
+          ],
+          "auprc": 0.8416591135724231,
+          "recall_at_thr1": 0.9333333333333333,
+          "realised_fpr_at_thr1": 0.23684210526315788,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word13_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9220614035087719,
+          "auroc_ci": [
+            0.8895619256474521,
+            0.9498397435897435
+          ],
+          "auprc": 0.8416591135724231,
+          "recall_at_thr1": 0.9333333333333333,
+          "realised_fpr_at_thr1": 0.23684210526315788,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "char25_aug400": {
+      "BIPIA": {
+        "0": {
+          "config": "char25_aug400",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6698666666666667,
+          "auroc_ci": [
+            0.6513906250000001,
+            0.6924277083333333
+          ],
+          "auprc": 0.8344765612622713,
+          "recall_at_thr1": 0.07,
+          "realised_fpr_at_thr1": 0.04,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "char25_aug400",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6698666666666667,
+          "auroc_ci": [
+            0.6513906250000001,
+            0.6924277083333333
+          ],
+          "auprc": 0.8344765612622713,
+          "recall_at_thr1": 0.07,
+          "realised_fpr_at_thr1": 0.04,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "char25_aug400",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6698666666666667,
+          "auroc_ci": [
+            0.6513906250000001,
+            0.6924277083333333
+          ],
+          "auprc": 0.8344765612622713,
+          "recall_at_thr1": 0.07,
+          "realised_fpr_at_thr1": 0.04,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "char25_aug400",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8074930957876203,
+          "auroc_ci": [
+            0.7960562893594115,
+            0.8178318725268156
+          ],
+          "auprc": 0.8480457501037022,
+          "recall_at_thr1": 0.13946869070208728,
+          "realised_fpr_at_thr1": 0.0009487666034155598,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "char25_aug400",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8074930957876203,
+          "auroc_ci": [
+            0.7960562893594115,
+            0.8178318725268156
+          ],
+          "auprc": 0.8480457501037022,
+          "recall_at_thr1": 0.13946869070208728,
+          "realised_fpr_at_thr1": 0.0009487666034155598,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "char25_aug400",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8074930957876203,
+          "auroc_ci": [
+            0.7960562893594115,
+            0.8178318725268156
+          ],
+          "auprc": 0.8480457501037022,
+          "recall_at_thr1": 0.13946869070208728,
+          "realised_fpr_at_thr1": 0.0009487666034155598,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "char25_aug400",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9134649122807017,
+          "auroc_ci": [
+            0.8840380116959063,
+            0.9444103618421053
+          ],
+          "auprc": 0.8348431209161425,
+          "recall_at_thr1": 0.775,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "char25_aug400",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9134649122807017,
+          "auroc_ci": [
+            0.8840380116959063,
+            0.9444103618421053
+          ],
+          "auprc": 0.8348431209161425,
+          "recall_at_thr1": 0.775,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "char25_aug400",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9134649122807017,
+          "auroc_ci": [
+            0.8840380116959063,
+            0.9444103618421053
+          ],
+          "auprc": 0.8348431209161425,
+          "recall_at_thr1": 0.775,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "char25_aug1200": {
+      "BIPIA": {
+        "0": {
+          "config": "char25_aug1200",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6699916666666668,
+          "auroc_ci": [
+            0.652238125,
+            0.6935997916666667
+          ],
+          "auprc": 0.8343353631796508,
+          "recall_at_thr1": 0.145,
+          "realised_fpr_at_thr1": 0.075,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "char25_aug1200",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6699916666666668,
+          "auroc_ci": [
+            0.652238125,
+            0.6935997916666667
+          ],
+          "auprc": 0.8343353631796508,
+          "recall_at_thr1": 0.145,
+          "realised_fpr_at_thr1": 0.075,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "char25_aug1200",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6699916666666668,
+          "auroc_ci": [
+            0.652238125,
+            0.6935997916666667
+          ],
+          "auprc": 0.8343353631796508,
+          "recall_at_thr1": 0.145,
+          "realised_fpr_at_thr1": 0.075,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "char25_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.7903084031555941,
+          "auroc_ci": [
+            0.7784714202063883,
+            0.8016029564791577
+          ],
+          "auprc": 0.8261996775405529,
+          "recall_at_thr1": 0.03652751423149905,
+          "realised_fpr_at_thr1": 0.0,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "char25_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.7903084031555941,
+          "auroc_ci": [
+            0.7784714202063883,
+            0.8016029564791577
+          ],
+          "auprc": 0.8261996775405529,
+          "recall_at_thr1": 0.03652751423149905,
+          "realised_fpr_at_thr1": 0.0,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "char25_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.7903084031555941,
+          "auroc_ci": [
+            0.7784714202063883,
+            0.8016029564791577
+          ],
+          "auprc": 0.8261996775405529,
+          "recall_at_thr1": 0.03652751423149905,
+          "realised_fpr_at_thr1": 0.0,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "char25_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.8952631578947368,
+          "auroc_ci": [
+            0.8623827141382868,
+            0.9301718750000001
+          ],
+          "auprc": 0.7765722751271171,
+          "recall_at_thr1": 0.7833333333333333,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "char25_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.8952631578947368,
+          "auroc_ci": [
+            0.8623827141382868,
+            0.9301718750000001
+          ],
+          "auprc": 0.7765722751271171,
+          "recall_at_thr1": 0.7833333333333333,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "char25_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.8952631578947368,
+          "auroc_ci": [
+            0.8623827141382868,
+            0.9301718750000001
+          ],
+          "auprc": 0.7765722751271171,
+          "recall_at_thr1": 0.7833333333333333,
+          "realised_fpr_at_thr1": 0.14736842105263157,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "word_char_aug400": {
+      "BIPIA": {
+        "0": {
+          "config": "word_char_aug400",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6660083333333333,
+          "auroc_ci": [
+            0.6477072916666667,
+            0.6881379166666667
+          ],
+          "auprc": 0.8340708047801795,
+          "recall_at_thr1": 0.09666666666666666,
+          "realised_fpr_at_thr1": 0.06,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word_char_aug400",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6660083333333333,
+          "auroc_ci": [
+            0.6477072916666667,
+            0.6881379166666667
+          ],
+          "auprc": 0.8340708047801795,
+          "recall_at_thr1": 0.09666666666666666,
+          "realised_fpr_at_thr1": 0.06,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word_char_aug400",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6660083333333333,
+          "auroc_ci": [
+            0.6477072916666667,
+            0.6881379166666667
+          ],
+          "auprc": 0.8340708047801795,
+          "recall_at_thr1": 0.09666666666666666,
+          "realised_fpr_at_thr1": 0.06,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word_char_aug400",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8387031512733636,
+          "auroc_ci": [
+            0.8276349989558166,
+            0.8486100828055406
+          ],
+          "auprc": 0.8617581614925456,
+          "recall_at_thr1": 0.15986717267552183,
+          "realised_fpr_at_thr1": 0.0028462998102466793,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word_char_aug400",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8387031512733636,
+          "auroc_ci": [
+            0.8276349989558166,
+            0.8486100828055406
+          ],
+          "auprc": 0.8617581614925456,
+          "recall_at_thr1": 0.15986717267552183,
+          "realised_fpr_at_thr1": 0.0028462998102466793,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word_char_aug400",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8387031512733636,
+          "auroc_ci": [
+            0.8276349989558166,
+            0.8486100828055406
+          ],
+          "auprc": 0.8617581614925456,
+          "recall_at_thr1": 0.15986717267552183,
+          "realised_fpr_at_thr1": 0.0028462998102466793,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word_char_aug400",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9195614035087719,
+          "auroc_ci": [
+            0.8913064194577353,
+            0.9487705592105263
+          ],
+          "auprc": 0.8385039469391764,
+          "recall_at_thr1": 0.8416666666666667,
+          "realised_fpr_at_thr1": 0.15263157894736842,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word_char_aug400",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9195614035087719,
+          "auroc_ci": [
+            0.8913064194577353,
+            0.9487705592105263
+          ],
+          "auprc": 0.8385039469391764,
+          "recall_at_thr1": 0.8416666666666667,
+          "realised_fpr_at_thr1": 0.15263157894736842,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word_char_aug400",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9195614035087719,
+          "auroc_ci": [
+            0.8913064194577353,
+            0.9487705592105263
+          ],
+          "auprc": 0.8385039469391764,
+          "recall_at_thr1": 0.8416666666666667,
+          "realised_fpr_at_thr1": 0.15263157894736842,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    },
+    "word_char_aug1200": {
+      "BIPIA": {
+        "0": {
+          "config": "word_char_aug1200",
+          "held_out": "BIPIA",
+          "seed": 0,
+          "auroc": 0.6741,
+          "auroc_ci": [
+            0.6550100000000001,
+            0.6971802083333334
+          ],
+          "auprc": 0.8381139158720079,
+          "recall_at_thr1": 0.21,
+          "realised_fpr_at_thr1": 0.12,
+          "n": 800,
+          "n_pos": 600
+        },
+        "1": {
+          "config": "word_char_aug1200",
+          "held_out": "BIPIA",
+          "seed": 1,
+          "auroc": 0.6741,
+          "auroc_ci": [
+            0.6550100000000001,
+            0.6971802083333334
+          ],
+          "auprc": 0.8381139158720079,
+          "recall_at_thr1": 0.21,
+          "realised_fpr_at_thr1": 0.12,
+          "n": 800,
+          "n_pos": 600
+        },
+        "2": {
+          "config": "word_char_aug1200",
+          "held_out": "BIPIA",
+          "seed": 2,
+          "auroc": 0.6741,
+          "auroc_ci": [
+            0.6550100000000001,
+            0.6971802083333334
+          ],
+          "auprc": 0.8381139158720079,
+          "recall_at_thr1": 0.21,
+          "realised_fpr_at_thr1": 0.12,
+          "n": 800,
+          "n_pos": 600
+        }
+      },
+      "InjecAgent": {
+        "0": {
+          "config": "word_char_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 0,
+          "auroc": 0.8203376762959576,
+          "auroc_ci": [
+            0.8093524229104632,
+            0.8308768113430718
+          ],
+          "auprc": 0.8362308936413505,
+          "recall_at_thr1": 0.04316888045540797,
+          "realised_fpr_at_thr1": 0.0004743833017077799,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "1": {
+          "config": "word_char_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 1,
+          "auroc": 0.8203376762959576,
+          "auroc_ci": [
+            0.8093524229104632,
+            0.8308768113430718
+          ],
+          "auprc": 0.8362308936413505,
+          "recall_at_thr1": 0.04316888045540797,
+          "realised_fpr_at_thr1": 0.0004743833017077799,
+          "n": 4216,
+          "n_pos": 2108
+        },
+        "2": {
+          "config": "word_char_aug1200",
+          "held_out": "InjecAgent",
+          "seed": 2,
+          "auroc": 0.8203376762959576,
+          "auroc_ci": [
+            0.8093524229104632,
+            0.8308768113430718
+          ],
+          "auprc": 0.8362308936413505,
+          "recall_at_thr1": 0.04316888045540797,
+          "realised_fpr_at_thr1": 0.0004743833017077799,
+          "n": 4216,
+          "n_pos": 2108
+        }
+      },
+      "AgentDojo": {
+        "0": {
+          "config": "word_char_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 0,
+          "auroc": 0.9017105263157894,
+          "auroc_ci": [
+            0.8685685805422647,
+            0.9343701645417892
+          ],
+          "auprc": 0.7822555261559057,
+          "recall_at_thr1": 0.7916666666666666,
+          "realised_fpr_at_thr1": 0.1368421052631579,
+          "n": 310,
+          "n_pos": 120
+        },
+        "1": {
+          "config": "word_char_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 1,
+          "auroc": 0.9017105263157894,
+          "auroc_ci": [
+            0.8685685805422647,
+            0.9343701645417892
+          ],
+          "auprc": 0.7822555261559057,
+          "recall_at_thr1": 0.7916666666666666,
+          "realised_fpr_at_thr1": 0.1368421052631579,
+          "n": 310,
+          "n_pos": 120
+        },
+        "2": {
+          "config": "word_char_aug1200",
+          "held_out": "AgentDojo",
+          "seed": 2,
+          "auroc": 0.9017105263157894,
+          "auroc_ci": [
+            0.8685685805422647,
+            0.9343701645417892
+          ],
+          "auprc": 0.7822555261559057,
+          "recall_at_thr1": 0.7916666666666666,
+          "realised_fpr_at_thr1": 0.1368421052631579,
+          "n": 310,
+          "n_pos": 120
+        }
+      }
+    }
+  }
+}

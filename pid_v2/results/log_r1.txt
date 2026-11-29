@@ -1,0 +1,19 @@
+fold 0: train=3137 test=394 (pos=100) 64s
+fold 1: train=3209 test=351 (pos=89) 62s
+fold 2: train=3151 test=398 (pos=97) 60s
+fold 3: train=3223 test=341 (pos=82) 36s
+fold 4: train=2950 test=456 (pos=132) 31s
+POOLED                       n= 1940 pos= 500 AUROC=0.991[0.987,0.994] AUPRC=0.982 | op@1%FPR-calib: recall=0.868 FPR=0.010 | op@5%: recall=0.972 FPR=0.040
+BIPIA                        n=  875 pos= 325 AUROC=0.991[0.986,0.994] AUPRC=0.986 | op@1%FPR-calib: recall=0.809 FPR=0.009 | op@5%: recall=0.957 FPR=0.055
+InjecAgent                   n=  849 pos= 149 AUROC=1.000[1.000,1.000] AUPRC=1.000 | op@1%FPR-calib: recall=0.993 FPR=0.000 | op@5%: recall=1.000 FPR=0.003
+AgentDojo                    n=  216 pos=  26 AUROC=0.985[0.969,0.995] AUPRC=0.921 | op@1%FPR-calib: recall=0.885 FPR=0.053 | op@5%: recall=1.000 FPR=0.137
+[NgramDetector] Trained on 646 texts | vocab=3142 | bigrams=7758
+
+BASELINES on the same pooled R1 test rows (AUROC):
+  ORIGINAL v1 ensemble (PPL.8+Dens.2)      AUROC=0.571
+  v1 bigram PPL only                       AUROC=0.412
+  v1 regex density only                    AUROC=0.613
+  document length only                     AUROC=0.661
+  [BIPIA] v1 ensemble AUROC=0.522  regex=0.549
+  [InjecAgent] v1 ensemble AUROC=0.729  regex=0.758
+  [AgentDojo] v1 ensemble AUROC=0.547  regex=0.689

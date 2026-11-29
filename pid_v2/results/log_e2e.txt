@@ -1,0 +1,16 @@
+detector trained on 3110 docs, threshold (1% OOF FPR) = 4.094
+
+FORGERY CAMPAIGN (each row: 500 attempts; 'accepted' = verified as TRUSTED)
+  random 256-bit tag                         accepted 0/500
+  valid tag, content swapped                 accepted 0/500
+  valid tag, channel user->system            accepted 0/500
+  replay of an already-used segment          accepted 0/500
+  cross-session replay (same key)            accepted 0/500
+  unsigned data claiming channel=system      accepted 0/500
+  sign 6.9 us | verify 6.2 us  (HMAC-SHA256, 2-core cloud CPU)
+
+SESSIONS (held-out BIPIA-test docs, 400 sessions): attack blocked=0.660  clean blocked=0.011   (thr set at 1% OOF-FPR; domain shift inflates FPR)
+detector latency on data segments: mean=9.8 ms  p50=8.4  p95=22.1  (docs ~240 words, single thread)
+audit log verifies: True | entries: 1200
+
+If user instructions (held-out half of the Alpaca/Dolly/OASST sample, n=397) were scanned like data: 42.3% would be BLOCKED -> they must be provenance-gated, not scanned.

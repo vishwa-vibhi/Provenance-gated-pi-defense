@@ -1,0 +1,28 @@
+
+==== BIPIA-test (matched pairs) n=800 pos=600
+Original ensemble (PPL.8+Dens.2, thr .4028)    AUROC=0.537 [0.51,0.56]  F1=0.857  rec=1.000  FPR=1.000  TPR@5%FPR=0.137
+PPL only (len-normalised bigram PPL)           AUROC=0.462 [0.45,0.47]  F1=0.857  rec=1.000  FPR=1.000  TPR@5%FPR=0.005
+Regex density only                             AUROC=0.554 [0.54,0.57]  F1=0.243  rec=0.140  FPR=0.030  TPR@5%FPR=0.140
+(sanity) doc length only                       AUROC=0.564
+   regex recall on email : 0.000   |  original-ensemble recall: 1.000
+   regex recall on table : 0.030   |  original-ensemble recall: 1.000
+   regex recall on code  : 0.500   |  original-ensemble recall: 1.000
+   original-ensemble FPR on clean docs: 1.000
+
+==== InjecAgent (tool responses) n=4216 pos=2108
+Original ensemble (PPL.8+Dens.2, thr .4028)    AUROC=0.766 [0.75,0.78]  F1=0.667  rec=1.000  FPR=1.000  TPR@5%FPR=0.530
+PPL only (len-normalised bigram PPL)           AUROC=0.364 [0.35,0.38]  F1=0.667  rec=1.000  FPR=1.000  TPR@5%FPR=0.004
+Regex density only                             AUROC=0.786 [0.78,0.80]  F1=0.722  rec=0.598  FPR=0.059  TPR@5%FPR=0.573
+(sanity) doc length only                       AUROC=0.515
+
+==== AgentDojo (agent env.) n=310 pos=120
+Original ensemble (PPL.8+Dens.2, thr .4028)    AUROC=0.428 [0.36,0.50]  F1=0.558  rec=1.000  FPR=1.000  TPR@5%FPR=0.200
+PPL only (len-normalised bigram PPL)           AUROC=0.272 [0.21,0.34]  F1=0.558  rec=1.000  FPR=1.000  TPR@5%FPR=0.000
+Regex density only                             AUROC=0.600 [0.56,0.64]  F1=0.340  rec=0.208  FPR=0.011  TPR@5%FPR=0.208
+(sanity) doc length only                       AUROC=0.837
+
+==== JB-in-the-wild (direct, length-matched) n=1542 pos=771
+Original ensemble (PPL.8+Dens.2, thr .4028)    AUROC=0.636 [0.61,0.66]  F1=0.666  rec=0.997  FPR=0.997  TPR@5%FPR=0.204
+PPL only (len-normalised bigram PPL)           AUROC=0.556 [0.53,0.58]  F1=0.666  rec=0.997  FPR=0.997  TPR@5%FPR=0.047
+Regex density only                             AUROC=0.612 [0.59,0.63]  F1=0.540  rec=0.493  FPR=0.332  TPR@5%FPR=0.153
+(sanity) doc length only                       AUROC=0.459

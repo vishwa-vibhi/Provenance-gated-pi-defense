@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "protocol": "BIPIA",
+      "selected_config": {
+        "W": 12,
+        "stride": 6,
+        "aug": 0
+      },
+      "is_w8_aug400": false,
+      "nested_auroc_mean": 0.6959402777777779,
+      "nested_auroc_sd": 0.0030075451670920593,
+      "nested_recall_thr1_mean": 0.034999999999999996,
+      "nested_recall_thr1_sd": 0.007200822998230955,
+      "nested_fpr_thr1_mean": 0.008333333333333333,
+      "nested_fpr_thr1_sd": 0.0023570226039551583,
+      "leaky_config": "W8+aug400",
+      "leaky_auroc_mean": 0.7965249999999999,
+      "leaky_auroc_sd": 0.004427793897224249,
+      "leaky_recall_thr1_mean": 0.08444444444444443,
+      "leaky_fpr_thr1_mean": 0.015,
+      "optimism_gap_auroc": 0.10058472222222203,
+      "optimism_gap_auroc_ci95_pooled": [
+        0.08568729166666669,
+        0.1275169791666666
+      ],
+      "row_match_ok_for_bootstrap": true
+    },
+    {
+      "protocol": "InjecAgent",
+      "selected_config": {
+        "W": 12,
+        "stride": 6,
+        "aug": 400
+      },
+      "is_w8_aug400": false,
+      "nested_auroc_mean": 0.9565420187784975,
+      "nested_auroc_sd": 0.001550470178959908,
+      "nested_recall_thr1_mean": 0.6543327008222644,
+      "nested_recall_thr1_sd": 0.017083654441580644,
+      "nested_fpr_thr1_mean": 0.0031625553447185324,
+      "nested_fpr_thr1_sd": 0.0013602664875146467,
+      "leaky_config": "W8+aug400",
+      "leaky_auroc_mean": 0.9434512075320426,
+      "leaky_auroc_sd": 0.0025846449593485555,
+      "leaky_recall_thr1_mean": 0.4955724225173941,
+      "leaky_fpr_thr1_mean": 0.0030044275774826056,
+      "optimism_gap_auroc": -0.013090811246454948,
+      "optimism_gap_auroc_ci95_pooled": [
+        -0.015685918197235638,
+        -0.009774844587709705
+      ],
+      "row_match_ok_for_bootstrap": true
+    },
+    {
+      "protocol": "AgentDojo",
+      "selected_config": {
+        "W": 8,
+        "stride": 4,
+        "aug": 1200
+      },
+      "is_w8_aug400": false,
+      "nested_auroc_mean": 0.889875730994152,
+      "nested_auroc_sd": 0.006203319915117195,
+      "nested_recall_thr1_mean": 0.7527777777777778,
+      "nested_recall_thr1_sd": 0.02749859704614351,
+      "nested_fpr_thr1_mean": 0.1614035087719298,
+      "nested_fpr_thr1_sd": 0.02205228963153778,
+      "leaky_config": "W8+aug400",
+      "leaky_auroc_mean": 0.9056652046783625,
+      "leaky_auroc_sd": 0.008365633258026767,
+      "leaky_recall_thr1_mean": 0.7694444444444445,
+      "leaky_fpr_thr1_mean": 0.14912280701754385,
+      "optimism_gap_auroc": 0.015789473684210575,
+      "optimism_gap_auroc_ci95_pooled": [
+        0.008260154462242597,
+        0.024656328320801935
+      ],
+      "row_match_ok_for_bootstrap": true
+    }
+  ],
+  "n_outer_folds_selected_w8_aug400": 0,
+  "n_outer_folds_total": 3
+}

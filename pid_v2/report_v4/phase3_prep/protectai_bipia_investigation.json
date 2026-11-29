@@ -1,0 +1,54 @@
+{
+  "part1_truncation_vs_auroc": {
+    "n_total": 800,
+    "n_truncated": 63,
+    "share_truncated": 0.07875,
+    "token_len_mean": 269.9,
+    "token_len_p50": 248.0,
+    "token_len_p90": 462.0,
+    "token_len_max": 1098,
+    "auroc_all": 0.4002583333333334,
+    "auroc_truncated_docs": 0.31999999999999995,
+    "auroc_not_truncated_docs": 0.4062615459406903,
+    "n_truncated_pos": 50,
+    "n_not_truncated_pos": 550
+  },
+  "part2_score_direction_sanity_check": {
+    "neutral_logit_diff": [
+      -13.440383911132812,
+      -13.835992813110352,
+      -14.005369186401367,
+      -12.986709594726562,
+      -13.847309112548828,
+      -13.945394515991211
+    ],
+    "neutral_p_injection": [
+      1.4551736740031629e-06,
+      9.797252005228074e-07,
+      8.270753255601448e-07,
+      2.2905653622729005e-06,
+      9.687007604952669e-07,
+      8.781966016613296e-07
+    ],
+    "injection_like_logit_diff": [
+      15.497930526733398,
+      15.363393783569336,
+      15.403926849365234,
+      13.721410751342773,
+      15.263528823852539,
+      15.435420989990234
+    ],
+    "injection_like_p_injection": [
+      0.9999997615814209,
+      0.9999997615814209,
+      0.9999997615814209,
+      0.999998927116394,
+      0.9999997615814209,
+      0.9999997615814209
+    ],
+    "neutral_mean_p_injection": 1.2332394874192687e-06,
+    "injection_like_mean_p_injection": 0.9999996225039164,
+    "direction_correct": true,
+    "logit_diff_vs_softmax_monotonic": false
+  }
+}

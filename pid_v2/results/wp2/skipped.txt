@@ -1,0 +1,2 @@
+D_deberta_finetune: SKIPPED — torch not installable on Python 3.14
+E_protectai_zeroshot: SKIPPED — requires torch/transformers (Python 3.14 incompatible)

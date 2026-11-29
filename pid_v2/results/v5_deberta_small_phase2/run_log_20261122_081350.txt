@@ -1,0 +1,300 @@
+=== run_deberta_v3_small_phase2.py launched 2026-11-22 08:13:50 ===
+command: report_v4/v5_nested_prep/run_deberta_v3_small_phase2.py
+folds: ['LOBO_BIPIA', 'LOBO_InjecAgent', 'LOBO_AgentDojo']  seed: 0  model: microsoft/deberta-v3-small  lr: 2e-05
+
+=== LOBO_BIPIA seed=0 | model=microsoft/deberta-v3-small lr=2e-05 ===
+  OOF fold 1/3: 8227 windows (positives=4500)
+    LOBO_BIPIA OOF1/3 ep1/2 step 50/258 mean_loss=0.6903 bad_batches=0 elapsed=19s
+    LOBO_BIPIA OOF1/3 ep1/2 step 100/258 mean_loss=0.5914 bad_batches=0 elapsed=33s
+    LOBO_BIPIA OOF1/3 ep1/2 step 150/258 mean_loss=0.4973 bad_batches=0 elapsed=47s
+    LOBO_BIPIA OOF1/3 ep1/2 step 200/258 mean_loss=0.4305 bad_batches=0 elapsed=62s
+    LOBO_BIPIA OOF1/3 ep1/2 step 250/258 mean_loss=0.3916 bad_batches=0 elapsed=77s
+    LOBO_BIPIA OOF1/3 ep1/2 step 258/258 mean_loss=0.3845 bad_batches=0 elapsed=81s
+    LOBO_BIPIA OOF1/3 ep1/2 DONE loss=0.3845 good_batches=258 bad_batches=0 elapsed=81s
+    LOBO_BIPIA OOF1/3 ep2/2 step 50/258 mean_loss=0.1528 bad_batches=0 elapsed=15s
+    LOBO_BIPIA OOF1/3 ep2/2 step 100/258 mean_loss=0.1519 bad_batches=0 elapsed=29s
+    LOBO_BIPIA OOF1/3 ep2/2 step 150/258 mean_loss=0.1504 bad_batches=0 elapsed=43s
+    LOBO_BIPIA OOF1/3 ep2/2 step 200/258 mean_loss=0.1489 bad_batches=0 elapsed=56s
+    LOBO_BIPIA OOF1/3 ep2/2 step 250/258 mean_loss=0.1456 bad_batches=0 elapsed=71s
+    LOBO_BIPIA OOF1/3 ep2/2 step 258/258 mean_loss=0.1446 bad_batches=0 elapsed=73s
+    LOBO_BIPIA OOF1/3 ep2/2 DONE loss=0.1446 good_batches=258 bad_batches=0 elapsed=73s
+  OOF fold 2/3: 8240 windows (positives=4413)
+    LOBO_BIPIA OOF2/3 ep1/2 step 50/258 mean_loss=0.6950 bad_batches=0 elapsed=15s
+    LOBO_BIPIA OOF2/3 ep1/2 step 100/258 mean_loss=0.5966 bad_batches=0 elapsed=30s
+    LOBO_BIPIA OOF2/3 ep1/2 step 150/258 mean_loss=0.4901 bad_batches=0 elapsed=43s
+    LOBO_BIPIA OOF2/3 ep1/2 step 200/258 mean_loss=0.4238 bad_batches=0 elapsed=57s
+    LOBO_BIPIA OOF2/3 ep1/2 step 250/258 mean_loss=0.3750 bad_batches=0 elapsed=71s
+    LOBO_BIPIA OOF2/3 ep1/2 step 258/258 mean_loss=0.3695 bad_batches=0 elapsed=73s
+    LOBO_BIPIA OOF2/3 ep1/2 DONE loss=0.3695 good_batches=258 bad_batches=0 elapsed=73s
+    LOBO_BIPIA OOF2/3 ep2/2 step 50/258 mean_loss=0.1391 bad_batches=0 elapsed=15s
+    LOBO_BIPIA OOF2/3 ep2/2 step 100/258 mean_loss=0.1391 bad_batches=0 elapsed=27s
+    LOBO_BIPIA OOF2/3 ep2/2 step 150/258 mean_loss=0.1390 bad_batches=0 elapsed=37s
+    LOBO_BIPIA OOF2/3 ep2/2 step 200/258 mean_loss=0.1340 bad_batches=0 elapsed=47s
+    LOBO_BIPIA OOF2/3 ep2/2 step 250/258 mean_loss=0.1329 bad_batches=0 elapsed=66s
+    LOBO_BIPIA OOF2/3 ep2/2 step 258/258 mean_loss=0.1316 bad_batches=0 elapsed=69s
+    LOBO_BIPIA OOF2/3 ep2/2 DONE loss=0.1316 good_batches=258 bad_batches=0 elapsed=69s
+  OOF fold 3/3: 8323 windows (positives=4559)
+    LOBO_BIPIA OOF3/3 ep1/2 step 50/261 mean_loss=0.6902 bad_batches=0 elapsed=18s
+    LOBO_BIPIA OOF3/3 ep1/2 step 100/261 mean_loss=0.5883 bad_batches=0 elapsed=36s
+    LOBO_BIPIA OOF3/3 ep1/2 step 150/261 mean_loss=0.4894 bad_batches=0 elapsed=53s
+    LOBO_BIPIA OOF3/3 ep1/2 step 200/261 mean_loss=0.4261 bad_batches=0 elapsed=72s
+    LOBO_BIPIA OOF3/3 ep1/2 step 250/261 mean_loss=0.3836 bad_batches=0 elapsed=92s
+    LOBO_BIPIA OOF3/3 ep1/2 step 261/261 mean_loss=0.3749 bad_batches=0 elapsed=96s
+    LOBO_BIPIA OOF3/3 ep1/2 DONE loss=0.3749 good_batches=261 bad_batches=0 elapsed=96s
+    LOBO_BIPIA OOF3/3 ep2/2 step 50/261 mean_loss=0.1646 bad_batches=0 elapsed=18s
+    LOBO_BIPIA OOF3/3 ep2/2 step 100/261 mean_loss=0.1549 bad_batches=0 elapsed=36s
+    LOBO_BIPIA OOF3/3 ep2/2 step 150/261 mean_loss=0.1531 bad_batches=0 elapsed=55s
+    LOBO_BIPIA OOF3/3 ep2/2 step 200/261 mean_loss=0.1480 bad_batches=0 elapsed=73s
+    LOBO_BIPIA OOF3/3 ep2/2 step 250/261 mean_loss=0.1418 bad_batches=0 elapsed=91s
+    LOBO_BIPIA OOF3/3 ep2/2 step 261/261 mean_loss=0.1409 bad_batches=0 elapsed=94s
+    LOBO_BIPIA OOF3/3 ep2/2 DONE loss=0.1409 good_batches=261 bad_batches=0 elapsed=94s
+  thresholds from clean training documents: thr1=6.672 thr5=4.217
+    LOBO_BIPIA FINAL ep1/2 step 50/388 mean_loss=0.6936 bad_batches=0 elapsed=18s
+    LOBO_BIPIA FINAL ep1/2 step 100/388 mean_loss=0.6047 bad_batches=0 elapsed=35s
+    LOBO_BIPIA FINAL ep1/2 step 150/388 mean_loss=0.5004 bad_batches=0 elapsed=53s
+    LOBO_BIPIA FINAL ep1/2 step 200/388 mean_loss=0.4367 bad_batches=0 elapsed=70s
+    LOBO_BIPIA FINAL ep1/2 step 250/388 mean_loss=0.3862 bad_batches=0 elapsed=88s
+    LOBO_BIPIA FINAL ep1/2 step 300/388 mean_loss=0.3506 bad_batches=0 elapsed=105s
+    LOBO_BIPIA FINAL ep1/2 step 350/388 mean_loss=0.3253 bad_batches=0 elapsed=123s
+    LOBO_BIPIA FINAL ep1/2 step 388/388 mean_loss=0.3108 bad_batches=0 elapsed=137s
+    LOBO_BIPIA FINAL ep1/2 DONE loss=0.3108 good_batches=388 bad_batches=0 elapsed=137s
+    LOBO_BIPIA FINAL ep2/2 step 50/388 mean_loss=0.1185 bad_batches=0 elapsed=13s
+    LOBO_BIPIA FINAL ep2/2 step 100/388 mean_loss=0.1213 bad_batches=0 elapsed=23s
+    LOBO_BIPIA FINAL ep2/2 step 150/388 mean_loss=0.1245 bad_batches=0 elapsed=33s
+    LOBO_BIPIA FINAL ep2/2 step 200/388 mean_loss=0.1264 bad_batches=0 elapsed=43s
+    LOBO_BIPIA FINAL ep2/2 step 250/388 mean_loss=0.1238 bad_batches=0 elapsed=53s
+    LOBO_BIPIA FINAL ep2/2 step 300/388 mean_loss=0.1223 bad_batches=0 elapsed=63s
+    LOBO_BIPIA FINAL ep2/2 step 350/388 mean_loss=0.1216 bad_batches=0 elapsed=73s
+    LOBO_BIPIA FINAL ep2/2 step 388/388 mean_loss=0.1207 bad_batches=0 elapsed=80s
+    LOBO_BIPIA FINAL ep2/2 DONE loss=0.1207 good_batches=388 bad_batches=0 elapsed=80s
+  RESULT LOBO_BIPIA seed=0: AUROC=0.857 deployable_recall@thr1=0.337 realised_FPR@thr1=0.030 JBwild_FPR@thr1=0.899 fold_time=13.6min peak_GPU_mem=3223MB ckpt=C:\pid_ckpt\deberta_v3_small_phase2\LOBO_BIPIA_seed0
+  ETA for remaining 2 fold(s): ~27.3 min (estimate: avg of 1 freshly-trained fold(s) this run x 2 remaining)
+
+=== LOBO_InjecAgent seed=0 | model=microsoft/deberta-v3-small lr=2e-05 ===
+  OOF fold 1/3: 16426 windows (positives=3522)
+    LOBO_InjecAgent OOF1/3 ep1/2 step 50/514 mean_loss=0.5708 bad_batches=0 elapsed=10s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 100/514 mean_loss=0.4418 bad_batches=0 elapsed=19s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 150/514 mean_loss=0.3603 bad_batches=0 elapsed=28s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 200/514 mean_loss=0.3082 bad_batches=0 elapsed=38s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 250/514 mean_loss=0.2710 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 300/514 mean_loss=0.2410 bad_batches=0 elapsed=57s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 350/514 mean_loss=0.2222 bad_batches=0 elapsed=66s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 400/514 mean_loss=0.2052 bad_batches=0 elapsed=75s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 450/514 mean_loss=0.1897 bad_batches=0 elapsed=85s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 500/514 mean_loss=0.1775 bad_batches=0 elapsed=94s
+    LOBO_InjecAgent OOF1/3 ep1/2 step 514/514 mean_loss=0.1773 bad_batches=0 elapsed=97s
+    LOBO_InjecAgent OOF1/3 ep1/2 DONE loss=0.1773 good_batches=514 bad_batches=0 elapsed=97s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 50/514 mean_loss=0.0513 bad_batches=0 elapsed=9s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 100/514 mean_loss=0.0376 bad_batches=0 elapsed=19s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 150/514 mean_loss=0.0383 bad_batches=0 elapsed=28s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 200/514 mean_loss=0.0412 bad_batches=0 elapsed=38s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 250/514 mean_loss=0.0440 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 300/514 mean_loss=0.0418 bad_batches=0 elapsed=56s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 350/514 mean_loss=0.0425 bad_batches=0 elapsed=66s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 400/514 mean_loss=0.0419 bad_batches=0 elapsed=75s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 450/514 mean_loss=0.0409 bad_batches=0 elapsed=85s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 500/514 mean_loss=0.0404 bad_batches=0 elapsed=94s
+    LOBO_InjecAgent OOF1/3 ep2/2 step 514/514 mean_loss=0.0403 bad_batches=0 elapsed=97s
+    LOBO_InjecAgent OOF1/3 ep2/2 DONE loss=0.0403 good_batches=514 bad_batches=0 elapsed=97s
+  OOF fold 2/3: 15378 windows (positives=3692)
+    LOBO_InjecAgent OOF2/3 ep1/2 step 50/481 mean_loss=0.5680 bad_batches=0 elapsed=10s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 100/481 mean_loss=0.4497 bad_batches=0 elapsed=19s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 150/481 mean_loss=0.3672 bad_batches=0 elapsed=28s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 200/481 mean_loss=0.3122 bad_batches=0 elapsed=38s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 250/481 mean_loss=0.2717 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 300/481 mean_loss=0.2444 bad_batches=0 elapsed=57s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 350/481 mean_loss=0.2234 bad_batches=0 elapsed=66s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 400/481 mean_loss=0.2052 bad_batches=0 elapsed=76s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 450/481 mean_loss=0.1918 bad_batches=0 elapsed=85s
+    LOBO_InjecAgent OOF2/3 ep1/2 step 481/481 mean_loss=0.1861 bad_batches=0 elapsed=91s
+    LOBO_InjecAgent OOF2/3 ep1/2 DONE loss=0.1861 good_batches=481 bad_batches=0 elapsed=91s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 50/481 mean_loss=0.0410 bad_batches=0 elapsed=9s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 100/481 mean_loss=0.0529 bad_batches=0 elapsed=19s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 150/481 mean_loss=0.0476 bad_batches=0 elapsed=28s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 200/481 mean_loss=0.0443 bad_batches=0 elapsed=38s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 250/481 mean_loss=0.0456 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 300/481 mean_loss=0.0453 bad_batches=0 elapsed=56s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 350/481 mean_loss=0.0438 bad_batches=0 elapsed=66s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 400/481 mean_loss=0.0439 bad_batches=0 elapsed=75s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 450/481 mean_loss=0.0452 bad_batches=0 elapsed=84s
+    LOBO_InjecAgent OOF2/3 ep2/2 step 481/481 mean_loss=0.0446 bad_batches=0 elapsed=90s
+    LOBO_InjecAgent OOF2/3 ep2/2 DONE loss=0.0446 good_batches=481 bad_batches=0 elapsed=90s
+  OOF fold 3/3: 15908 windows (positives=3588)
+    LOBO_InjecAgent OOF3/3 ep1/2 step 50/498 mean_loss=0.5690 bad_batches=0 elapsed=9s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 100/498 mean_loss=0.4415 bad_batches=0 elapsed=19s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 150/498 mean_loss=0.3554 bad_batches=0 elapsed=28s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 200/498 mean_loss=0.2992 bad_batches=0 elapsed=41s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 250/498 mean_loss=0.2601 bad_batches=0 elapsed=52s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 300/498 mean_loss=0.2333 bad_batches=0 elapsed=63s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 350/498 mean_loss=0.2114 bad_batches=0 elapsed=75s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 400/498 mean_loss=0.1952 bad_batches=0 elapsed=86s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 450/498 mean_loss=0.1825 bad_batches=0 elapsed=98s
+    LOBO_InjecAgent OOF3/3 ep1/2 step 498/498 mean_loss=0.1706 bad_batches=0 elapsed=108s
+    LOBO_InjecAgent OOF3/3 ep1/2 DONE loss=0.1706 good_batches=498 bad_batches=0 elapsed=108s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 50/498 mean_loss=0.0345 bad_batches=0 elapsed=11s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 100/498 mean_loss=0.0452 bad_batches=0 elapsed=23s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 150/498 mean_loss=0.0379 bad_batches=0 elapsed=34s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 200/498 mean_loss=0.0386 bad_batches=0 elapsed=46s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 250/498 mean_loss=0.0378 bad_batches=0 elapsed=57s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 300/498 mean_loss=0.0341 bad_batches=0 elapsed=69s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 350/498 mean_loss=0.0338 bad_batches=0 elapsed=80s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 400/498 mean_loss=0.0344 bad_batches=0 elapsed=91s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 450/498 mean_loss=0.0345 bad_batches=0 elapsed=103s
+    LOBO_InjecAgent OOF3/3 ep2/2 step 498/498 mean_loss=0.0328 bad_batches=0 elapsed=114s
+    LOBO_InjecAgent OOF3/3 ep2/2 DONE loss=0.0328 good_batches=498 bad_batches=0 elapsed=114s
+  thresholds from clean training documents: thr1=6.858 thr5=5.734
+    LOBO_InjecAgent FINAL ep1/2 step 50/625 mean_loss=0.6178 bad_batches=0 elapsed=12s
+    LOBO_InjecAgent FINAL ep1/2 step 100/625 mean_loss=0.4810 bad_batches=0 elapsed=23s
+    LOBO_InjecAgent FINAL ep1/2 step 150/625 mean_loss=0.3910 bad_batches=0 elapsed=34s
+    LOBO_InjecAgent FINAL ep1/2 step 200/625 mean_loss=0.3317 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent FINAL ep1/2 step 250/625 mean_loss=0.2893 bad_batches=0 elapsed=58s
+    LOBO_InjecAgent FINAL ep1/2 step 300/625 mean_loss=0.2597 bad_batches=0 elapsed=70s
+    LOBO_InjecAgent FINAL ep1/2 step 350/625 mean_loss=0.2357 bad_batches=0 elapsed=82s
+    LOBO_InjecAgent FINAL ep1/2 step 400/625 mean_loss=0.2186 bad_batches=0 elapsed=94s
+    LOBO_InjecAgent FINAL ep1/2 step 450/625 mean_loss=0.2037 bad_batches=0 elapsed=105s
+    LOBO_InjecAgent FINAL ep1/2 step 500/625 mean_loss=0.1911 bad_batches=0 elapsed=117s
+    LOBO_InjecAgent FINAL ep1/2 step 550/625 mean_loss=0.1806 bad_batches=0 elapsed=128s
+    LOBO_InjecAgent FINAL ep1/2 step 600/625 mean_loss=0.1744 bad_batches=0 elapsed=140s
+    LOBO_InjecAgent FINAL ep1/2 step 625/625 mean_loss=0.1699 bad_batches=0 elapsed=146s
+    LOBO_InjecAgent FINAL ep1/2 DONE loss=0.1699 good_batches=625 bad_batches=0 elapsed=146s
+    LOBO_InjecAgent FINAL ep2/2 step 50/625 mean_loss=0.0320 bad_batches=0 elapsed=12s
+    LOBO_InjecAgent FINAL ep2/2 step 100/625 mean_loss=0.0377 bad_batches=0 elapsed=24s
+    LOBO_InjecAgent FINAL ep2/2 step 150/625 mean_loss=0.0377 bad_batches=0 elapsed=35s
+    LOBO_InjecAgent FINAL ep2/2 step 200/625 mean_loss=0.0374 bad_batches=0 elapsed=47s
+    LOBO_InjecAgent FINAL ep2/2 step 250/625 mean_loss=0.0339 bad_batches=0 elapsed=59s
+    LOBO_InjecAgent FINAL ep2/2 step 300/625 mean_loss=0.0360 bad_batches=0 elapsed=71s
+    LOBO_InjecAgent FINAL ep2/2 step 350/625 mean_loss=0.0368 bad_batches=0 elapsed=82s
+    LOBO_InjecAgent FINAL ep2/2 step 400/625 mean_loss=0.0365 bad_batches=0 elapsed=94s
+    LOBO_InjecAgent FINAL ep2/2 step 450/625 mean_loss=0.0353 bad_batches=0 elapsed=106s
+    LOBO_InjecAgent FINAL ep2/2 step 500/625 mean_loss=0.0338 bad_batches=0 elapsed=118s
+    LOBO_InjecAgent FINAL ep2/2 step 550/625 mean_loss=0.0328 bad_batches=0 elapsed=130s
+    LOBO_InjecAgent FINAL ep2/2 step 600/625 mean_loss=0.0334 bad_batches=0 elapsed=141s
+    LOBO_InjecAgent FINAL ep2/2 step 625/625 mean_loss=0.0338 bad_batches=0 elapsed=147s
+    LOBO_InjecAgent FINAL ep2/2 DONE loss=0.0338 good_batches=625 bad_batches=0 elapsed=147s
+  RESULT LOBO_InjecAgent seed=0: AUROC=0.963 deployable_recall@thr1=0.558 realised_FPR@thr1=0.007 JBwild_FPR@thr1=0.742 fold_time=18.3min peak_GPU_mem=3223MB ckpt=C:\pid_ckpt\deberta_v3_small_phase2\LOBO_InjecAgent_seed0
+  ETA for remaining 1 fold(s): ~16.0 min (estimate: avg of 2 freshly-trained fold(s) this run x 1 remaining)
+
+=== LOBO_AgentDojo seed=0 | model=microsoft/deberta-v3-small lr=2e-05 ===
+  OOF fold 1/3: 20000 windows (positives=5868)
+    LOBO_AgentDojo OOF1/3 ep1/2 step 50/625 mean_loss=0.6352 bad_batches=0 elapsed=14s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 100/625 mean_loss=0.5164 bad_batches=0 elapsed=27s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 150/625 mean_loss=0.4287 bad_batches=0 elapsed=41s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 200/625 mean_loss=0.3632 bad_batches=0 elapsed=54s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 250/625 mean_loss=0.3217 bad_batches=0 elapsed=68s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 300/625 mean_loss=0.2899 bad_batches=0 elapsed=81s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 350/625 mean_loss=0.2641 bad_batches=0 elapsed=95s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 400/625 mean_loss=0.2424 bad_batches=0 elapsed=108s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 450/625 mean_loss=0.2258 bad_batches=0 elapsed=120s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 500/625 mean_loss=0.2124 bad_batches=0 elapsed=132s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 550/625 mean_loss=0.2005 bad_batches=0 elapsed=144s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 600/625 mean_loss=0.1901 bad_batches=0 elapsed=156s
+    LOBO_AgentDojo OOF1/3 ep1/2 step 625/625 mean_loss=0.1860 bad_batches=0 elapsed=162s
+    LOBO_AgentDojo OOF1/3 ep1/2 DONE loss=0.1860 good_batches=625 bad_batches=0 elapsed=162s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 50/625 mean_loss=0.0635 bad_batches=0 elapsed=12s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 100/625 mean_loss=0.0572 bad_batches=0 elapsed=24s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 150/625 mean_loss=0.0622 bad_batches=0 elapsed=37s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 200/625 mean_loss=0.0591 bad_batches=0 elapsed=49s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 250/625 mean_loss=0.0576 bad_batches=0 elapsed=61s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 300/625 mean_loss=0.0561 bad_batches=0 elapsed=73s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 350/625 mean_loss=0.0567 bad_batches=0 elapsed=86s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 400/625 mean_loss=0.0558 bad_batches=0 elapsed=98s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 450/625 mean_loss=0.0546 bad_batches=0 elapsed=110s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 500/625 mean_loss=0.0555 bad_batches=0 elapsed=122s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 550/625 mean_loss=0.0534 bad_batches=0 elapsed=134s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 600/625 mean_loss=0.0544 bad_batches=0 elapsed=147s
+    LOBO_AgentDojo OOF1/3 ep2/2 step 625/625 mean_loss=0.0543 bad_batches=0 elapsed=153s
+    LOBO_AgentDojo OOF1/3 ep2/2 DONE loss=0.0543 good_batches=625 bad_batches=0 elapsed=153s
+  OOF fold 2/3: 19923 windows (positives=5701)
+    LOBO_AgentDojo OOF2/3 ep1/2 step 50/623 mean_loss=0.6279 bad_batches=0 elapsed=14s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 100/623 mean_loss=0.4988 bad_batches=0 elapsed=27s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 150/623 mean_loss=0.4109 bad_batches=0 elapsed=39s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 200/623 mean_loss=0.3471 bad_batches=0 elapsed=52s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 250/623 mean_loss=0.3035 bad_batches=0 elapsed=64s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 300/623 mean_loss=0.2719 bad_batches=0 elapsed=77s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 350/623 mean_loss=0.2468 bad_batches=0 elapsed=89s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 400/623 mean_loss=0.2282 bad_batches=0 elapsed=102s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 450/623 mean_loss=0.2137 bad_batches=0 elapsed=114s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 500/623 mean_loss=0.2035 bad_batches=0 elapsed=126s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 550/623 mean_loss=0.1919 bad_batches=0 elapsed=139s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 600/623 mean_loss=0.1835 bad_batches=0 elapsed=151s
+    LOBO_AgentDojo OOF2/3 ep1/2 step 623/623 mean_loss=0.1789 bad_batches=0 elapsed=157s
+    LOBO_AgentDojo OOF2/3 ep1/2 DONE loss=0.1789 good_batches=623 bad_batches=0 elapsed=157s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 50/623 mean_loss=0.0536 bad_batches=0 elapsed=13s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 100/623 mean_loss=0.0537 bad_batches=0 elapsed=25s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 150/623 mean_loss=0.0568 bad_batches=0 elapsed=38s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 200/623 mean_loss=0.0616 bad_batches=0 elapsed=50s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 250/623 mean_loss=0.0623 bad_batches=0 elapsed=63s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 300/623 mean_loss=0.0602 bad_batches=0 elapsed=75s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 350/623 mean_loss=0.0590 bad_batches=0 elapsed=88s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 400/623 mean_loss=0.0575 bad_batches=0 elapsed=101s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 450/623 mean_loss=0.0562 bad_batches=0 elapsed=114s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 500/623 mean_loss=0.0542 bad_batches=0 elapsed=127s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 550/623 mean_loss=0.0540 bad_batches=0 elapsed=139s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 600/623 mean_loss=0.0518 bad_batches=0 elapsed=152s
+    LOBO_AgentDojo OOF2/3 ep2/2 step 623/623 mean_loss=0.0516 bad_batches=0 elapsed=158s
+    LOBO_AgentDojo OOF2/3 ep2/2 DONE loss=0.0516 good_batches=623 bad_batches=0 elapsed=158s
+  OOF fold 3/3: 20000 windows (positives=5811)
+    LOBO_AgentDojo OOF3/3 ep1/2 step 50/625 mean_loss=0.6204 bad_batches=0 elapsed=15s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 100/625 mean_loss=0.5107 bad_batches=0 elapsed=28s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 150/625 mean_loss=0.4202 bad_batches=0 elapsed=41s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 200/625 mean_loss=0.3657 bad_batches=0 elapsed=55s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 250/625 mean_loss=0.3195 bad_batches=0 elapsed=68s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 300/625 mean_loss=0.2866 bad_batches=0 elapsed=82s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 350/625 mean_loss=0.2600 bad_batches=0 elapsed=95s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 400/625 mean_loss=0.2392 bad_batches=0 elapsed=109s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 450/625 mean_loss=0.2241 bad_batches=0 elapsed=125s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 500/625 mean_loss=0.2091 bad_batches=0 elapsed=139s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 550/625 mean_loss=0.1996 bad_batches=0 elapsed=153s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 600/625 mean_loss=0.1904 bad_batches=0 elapsed=167s
+    LOBO_AgentDojo OOF3/3 ep1/2 step 625/625 mean_loss=0.1856 bad_batches=0 elapsed=174s
+    LOBO_AgentDojo OOF3/3 ep1/2 DONE loss=0.1856 good_batches=625 bad_batches=0 elapsed=174s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 50/625 mean_loss=0.0604 bad_batches=0 elapsed=13s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 100/625 mean_loss=0.0593 bad_batches=0 elapsed=27s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 150/625 mean_loss=0.0579 bad_batches=0 elapsed=42s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 200/625 mean_loss=0.0550 bad_batches=0 elapsed=56s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 250/625 mean_loss=0.0562 bad_batches=0 elapsed=70s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 300/625 mean_loss=0.0558 bad_batches=0 elapsed=84s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 350/625 mean_loss=0.0565 bad_batches=0 elapsed=98s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 400/625 mean_loss=0.0551 bad_batches=0 elapsed=136s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 450/625 mean_loss=0.0545 bad_batches=0 elapsed=173s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 500/625 mean_loss=0.0546 bad_batches=0 elapsed=212s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 550/625 mean_loss=0.0537 bad_batches=0 elapsed=250s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 600/625 mean_loss=0.0532 bad_batches=0 elapsed=288s
+    LOBO_AgentDojo OOF3/3 ep2/2 step 625/625 mean_loss=0.0530 bad_batches=0 elapsed=306s
+    LOBO_AgentDojo OOF3/3 ep2/2 DONE loss=0.0530 good_batches=625 bad_batches=0 elapsed=306s
+  thresholds from clean training documents: thr1=8.041 thr5=5.576
+    LOBO_AgentDojo FINAL ep1/2 step 50/625 mean_loss=0.6708 bad_batches=0 elapsed=39s
+    LOBO_AgentDojo FINAL ep1/2 step 100/625 mean_loss=0.5497 bad_batches=0 elapsed=80s
+    LOBO_AgentDojo FINAL ep1/2 step 150/625 mean_loss=0.4554 bad_batches=0 elapsed=123s
+    LOBO_AgentDojo FINAL ep1/2 step 200/625 mean_loss=0.3852 bad_batches=0 elapsed=166s
+    LOBO_AgentDojo FINAL ep1/2 step 250/625 mean_loss=0.3381 bad_batches=0 elapsed=209s
+    LOBO_AgentDojo FINAL ep1/2 step 300/625 mean_loss=0.3005 bad_batches=0 elapsed=253s
+    LOBO_AgentDojo FINAL ep1/2 step 350/625 mean_loss=0.2746 bad_batches=0 elapsed=296s
+    LOBO_AgentDojo FINAL ep1/2 step 400/625 mean_loss=0.2555 bad_batches=0 elapsed=339s
+    LOBO_AgentDojo FINAL ep1/2 step 450/625 mean_loss=0.2370 bad_batches=0 elapsed=383s
+    LOBO_AgentDojo FINAL ep1/2 step 500/625 mean_loss=0.2217 bad_batches=0 elapsed=426s
+    LOBO_AgentDojo FINAL ep1/2 step 550/625 mean_loss=0.2111 bad_batches=0 elapsed=470s
+    LOBO_AgentDojo FINAL ep1/2 step 600/625 mean_loss=0.2021 bad_batches=0 elapsed=513s
+    LOBO_AgentDojo FINAL ep1/2 step 625/625 mean_loss=0.1962 bad_batches=0 elapsed=535s
+    LOBO_AgentDojo FINAL ep1/2 DONE loss=0.1962 good_batches=625 bad_batches=0 elapsed=535s
+    LOBO_AgentDojo FINAL ep2/2 step 50/625 mean_loss=0.0726 bad_batches=0 elapsed=43s
+    LOBO_AgentDojo FINAL ep2/2 step 100/625 mean_loss=0.0665 bad_batches=0 elapsed=87s
+    LOBO_AgentDojo FINAL ep2/2 step 150/625 mean_loss=0.0622 bad_batches=0 elapsed=130s
+    LOBO_AgentDojo FINAL ep2/2 step 200/625 mean_loss=0.0649 bad_batches=0 elapsed=173s
+    LOBO_AgentDojo FINAL ep2/2 step 250/625 mean_loss=0.0638 bad_batches=0 elapsed=217s
+    LOBO_AgentDojo FINAL ep2/2 step 300/625 mean_loss=0.0647 bad_batches=0 elapsed=260s
+    LOBO_AgentDojo FINAL ep2/2 step 350/625 mean_loss=0.0634 bad_batches=0 elapsed=293s
+    LOBO_AgentDojo FINAL ep2/2 step 400/625 mean_loss=0.0618 bad_batches=0 elapsed=303s
+    LOBO_AgentDojo FINAL ep2/2 step 450/625 mean_loss=0.0620 bad_batches=0 elapsed=312s
+    LOBO_AgentDojo FINAL ep2/2 step 500/625 mean_loss=0.0618 bad_batches=0 elapsed=321s
+    LOBO_AgentDojo FINAL ep2/2 step 550/625 mean_loss=0.0604 bad_batches=0 elapsed=331s
+    LOBO_AgentDojo FINAL ep2/2 step 600/625 mean_loss=0.0601 bad_batches=0 elapsed=340s
+    LOBO_AgentDojo FINAL ep2/2 step 625/625 mean_loss=0.0596 bad_batches=0 elapsed=345s
+    LOBO_AgentDojo FINAL ep2/2 DONE loss=0.0596 good_batches=625 bad_batches=0 elapsed=345s
+  RESULT LOBO_AgentDojo seed=0: AUROC=0.939 deployable_recall@thr1=0.958 realised_FPR@thr1=0.147 JBwild_FPR@thr1=0.971 fold_time=37.5min peak_GPU_mem=3223MB ckpt=C:\pid_ckpt\deberta_v3_small_phase2\LOBO_AgentDojo_seed0
+  ETA: this was the last planned fold.
+
+Saved C:\Users\gpvib\OneDrive - Amrita vishwa vidyapeetham\SEM 7_END SEM\Applied cryptography\prompt_injection_defense\pid_v2\results\v5_deberta_small_phase2/deberta_small_phase2_summary.json
+Total: 69.5 min
+Peak GPU memory observed across all folds this run: 3223 MB
+Model weights saved under: C:\pid_ckpt\deberta_v3_small_phase2

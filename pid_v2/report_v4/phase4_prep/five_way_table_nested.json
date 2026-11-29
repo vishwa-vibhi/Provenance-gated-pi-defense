@@ -1,0 +1,42 @@
+[
+  {
+    "protocol": "BIPIA",
+    "tfidf_fixed": 0.6660083333333333,
+    "protectai_window": 0.5618833333333333,
+    "protectai_doc": 0.4002583333333334,
+    "deberta_small": 0.8569749999999999,
+    "deberta_base": 0.8750236111111112,
+    "ours_primary_nested": 0.6959402777777779,
+    "ours_disclosed_w8aug400": 0.7965249999999999
+  },
+  {
+    "protocol": "InjecAgent",
+    "tfidf_fixed": 0.8387031512733637,
+    "protectai_window": 0.7235289391817203,
+    "protectai_doc": 0.8065688584915511,
+    "deberta_small": 0.9643639423082693,
+    "deberta_base": 0.9715805095374748,
+    "ours_primary_nested": 0.9565420187784975,
+    "ours_disclosed_w8aug400": 0.9434512075320426
+  },
+  {
+    "protocol": "AgentDojo",
+    "tfidf_fixed": 0.9195614035087719,
+    "protectai_window": 0.9493421052631579,
+    "protectai_doc": 0.914298245614035,
+    "deberta_small": 0.9351315789473684,
+    "deberta_base": 0.9462573099415206,
+    "ours_primary_nested": 0.889875730994152,
+    "ours_disclosed_w8aug400": 0.9056652046783625
+  },
+  {
+    "protocol": "R2",
+    "tfidf_fixed": null,
+    "protectai_window": 0.5618833333333333,
+    "protectai_doc": 0.4002583333333334,
+    "deberta_small": 0.9834347222222223,
+    "deberta_base": 0.9917166666666666,
+    "ours_primary_nested": 0.9712500000000001,
+    "ours_disclosed_w8aug400": 0.9712500000000001
+  }
+]

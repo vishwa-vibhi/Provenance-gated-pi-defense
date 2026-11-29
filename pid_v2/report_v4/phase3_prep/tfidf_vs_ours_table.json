@@ -1,0 +1,86 @@
+{
+  "caveat": "TF-IDF sweep uses fold_data() (NOT by_seed -- identical data across its 3 'seeds', sd=0.000 already observed). ours_fair uses the by_seed protocol (genuinely varies seeds). Not apples-to-apples on seed variance; comparable only via the same fingerprinted TEST split.",
+  "rows": [
+    {
+      "protocol": "BIPIA",
+      "fixed_config": "word_char_aug400",
+      "fixed_auroc": 0.6660083333333333,
+      "fixed_auroc_ci95": [
+        0.6477072916666667,
+        0.6881379166666667
+      ],
+      "best_of_8_config": "word_char_aug1200",
+      "best_of_8_auroc": 0.6741,
+      "best_of_8_auroc_ci95": [
+        0.6550100000000001,
+        0.6971802083333334
+      ],
+      "best_of_8_note": "selected on test, upper bound -- not a fair baseline number",
+      "ours_fair_mean_auroc": 0.7965249999999999,
+      "ours_fair_sd_across_seeds": 0.004427793897224248,
+      "ours_fair_envelope_ci95": [
+        0.766231875,
+        0.8280897916666666
+      ],
+      "ours_fair_per_seed_auroc": [
+        0.8026541666666667,
+        0.7945708333333333,
+        0.79235
+      ]
+    },
+    {
+      "protocol": "InjecAgent",
+      "fixed_config": "word_char_aug400",
+      "fixed_auroc": 0.8387031512733636,
+      "fixed_auroc_ci95": [
+        0.8276349989558166,
+        0.8486100828055406
+      ],
+      "best_of_8_config": "word12_aug400",
+      "best_of_8_auroc": 0.8748116419243219,
+      "best_of_8_auroc_ci95": [
+        0.8661413250416774,
+        0.8838103364700841
+      ],
+      "best_of_8_note": "selected on test, upper bound -- not a fair baseline number",
+      "ours_fair_mean_auroc": 0.9434512075320426,
+      "ours_fair_sd_across_seeds": 0.0025846449593485555,
+      "ours_fair_envelope_ci95": [
+        0.9326076409017423,
+        0.9517216282554217
+      ],
+      "ours_fair_per_seed_auroc": [
+        0.939797203388915,
+        0.9453605178069269,
+        0.9451959014002859
+      ]
+    },
+    {
+      "protocol": "AgentDojo",
+      "fixed_config": "word_char_aug400",
+      "fixed_auroc": 0.9195614035087719,
+      "fixed_auroc_ci95": [
+        0.8913064194577353,
+        0.9487705592105263
+      ],
+      "best_of_8_config": "word13_aug400",
+      "best_of_8_auroc": 0.9336403508771931,
+      "best_of_8_auroc_ci95": [
+        0.9061467969165338,
+        0.9593449656750571
+      ],
+      "best_of_8_note": "selected on test, upper bound -- not a fair baseline number",
+      "ours_fair_mean_auroc": 0.9056652046783625,
+      "ours_fair_sd_across_seeds": 0.008365633258026767,
+      "ours_fair_envelope_ci95": [
+        0.851228679337232,
+        0.9429471856725147
+      ],
+      "ours_fair_per_seed_auroc": [
+        0.9093859649122807,
+        0.8940789473684211,
+        0.9135307017543859
+      ]
+    }
+  ]
+}

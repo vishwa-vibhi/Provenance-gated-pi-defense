@@ -1,0 +1,26 @@
+[
+  {
+    "protocol": "BIPIA",
+    "auroc_diff_base_minus_ours": 0.0857,
+    "uncorrected_verdict": "DeBERTa-base higher",
+    "holm_verdict": "DeBERTa-base higher"
+  },
+  {
+    "protocol": "InjecAgent",
+    "auroc_diff_base_minus_ours": 0.0381,
+    "uncorrected_verdict": "DeBERTa-base higher",
+    "holm_verdict": "DeBERTa-base higher"
+  },
+  {
+    "protocol": "AgentDojo",
+    "auroc_diff_base_minus_ours": 0.0404,
+    "uncorrected_verdict": "DeBERTa-base higher",
+    "holm_verdict": "DeBERTa-base higher"
+  },
+  {
+    "protocol": "R2",
+    "auroc_diff_base_minus_ours": 0.0232,
+    "uncorrected_verdict": "DeBERTa-base higher",
+    "holm_verdict": "DeBERTa-base higher"
+  }
+]

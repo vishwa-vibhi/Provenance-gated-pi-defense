@@ -1,0 +1,670 @@
+{
+  "LOBO_AgentDojo": {
+    "0": {
+      "protocol": "LOBO_AgentDojo",
+      "seed": 0,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "0a1a66cf6470a831",
+      "test_fingerprint": "a6d6ddfcd958284d",
+      "auroc": 0.9393640350877194,
+      "auroc_ci": [
+        0.9151089015151515,
+        0.9606864465084279
+      ],
+      "auprc": 0.8715170692838449,
+      "prevalence": 0.3870967741935484,
+      "thr1": 8.040862665176391,
+      "thr5": 5.575776243209836,
+      "at_thr1": {
+        "recall": 0.9583333333333334,
+        "realised_fpr": 0.14736842105263157,
+        "tp": 115,
+        "fp": 28,
+        "tn": 162,
+        "fn": 5,
+        "n_clean": 190
+      },
+      "at_thr5": {
+        "recall": 0.9916666666666667,
+        "realised_fpr": 0.30526315789473685,
+        "tp": 119,
+        "fp": 58,
+        "tn": 132,
+        "fn": 1,
+        "n_clean": 190
+      },
+      "recall_thr1_ci": [
+        0.9246022727272727,
+        0.9899050245098039
+      ],
+      "fpr_thr1_ci": [
+        0.10396825877158991,
+        0.20474566022206261
+      ],
+      "n": 310,
+      "n_pos": 120,
+      "n_clean": 190,
+      "gpu_batched_ms_per_doc": 13.668336129032996,
+      "cpu_single_thread_ms_per_doc": 3565.2291833333343,
+      "train_time_s": 453.70498514175415,
+      "fold_total_s": 2244.727302312851
+    },
+    "1": {
+      "protocol": "LOBO_AgentDojo",
+      "seed": 1,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "9466406b4f9b65e9",
+      "test_fingerprint": "a6d6ddfcd958284d",
+      "auroc": 0.9193201754385966,
+      "auroc_ci": [
+        0.8905954424103737,
+        0.9495719420077973
+      ],
+      "auprc": 0.8405470938614753,
+      "prevalence": 0.3870967741935484,
+      "thr1": 7.786013898849487,
+      "thr5": 5.207646846771229,
+      "at_thr1": {
+        "recall": 0.925,
+        "realised_fpr": 0.16842105263157894,
+        "tp": 111,
+        "fp": 32,
+        "tn": 158,
+        "fn": 9,
+        "n_clean": 190
+      },
+      "at_thr5": {
+        "recall": 0.9916666666666667,
+        "realised_fpr": 0.3263157894736842,
+        "tp": 119,
+        "fp": 62,
+        "tn": 128,
+        "fn": 1,
+        "n_clean": 190
+      },
+      "recall_thr1_ci": [
+        0.8888888888888888,
+        0.9583333333333334
+      ],
+      "fpr_thr1_ci": [
+        0.12189967069977395,
+        0.22808505910022767
+      ],
+      "n": 310,
+      "n_pos": 120,
+      "n_clean": 190,
+      "gpu_batched_ms_per_doc": 9.934766774189953,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 234.34807229042053,
+      "fold_total_s": 1024.0782628059387
+    },
+    "2": {
+      "protocol": "LOBO_AgentDojo",
+      "seed": 2,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "dca3bdb10678c464",
+      "test_fingerprint": "a6d6ddfcd958284d",
+      "auroc": 0.9467105263157894,
+      "auroc_ci": [
+        0.9244523714589503,
+        0.9697130847953216
+      ],
+      "auprc": 0.8987498510116337,
+      "prevalence": 0.3870967741935484,
+      "thr1": 7.569033994674682,
+      "thr5": 4.943550014495843,
+      "at_thr1": {
+        "recall": 0.925,
+        "realised_fpr": 0.15263157894736842,
+        "tp": 111,
+        "fp": 29,
+        "tn": 161,
+        "fn": 9,
+        "n_clean": 190
+      },
+      "at_thr5": {
+        "recall": 0.9916666666666667,
+        "realised_fpr": 0.2789473684210526,
+        "tp": 119,
+        "fp": 53,
+        "tn": 137,
+        "fn": 1,
+        "n_clean": 190
+      },
+      "recall_thr1_ci": [
+        0.8802579365079365,
+        0.9666666666666667
+      ],
+      "fpr_thr1_ci": [
+        0.1084218902620147,
+        0.2106097314332251
+      ],
+      "n": 310,
+      "n_pos": 120,
+      "n_clean": 190,
+      "gpu_batched_ms_per_doc": 10.133450322580522,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 234.8637146949768,
+      "fold_total_s": 1021.3338890075684
+    }
+  },
+  "LOBO_BIPIA": {
+    "0": {
+      "protocol": "LOBO_BIPIA",
+      "seed": 0,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "f3f400287e5124c9",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.8565583333333334,
+      "auroc_ci": [
+        0.8349213541666667,
+        0.8800616666666666
+      ],
+      "auprc": 0.9425045425113038,
+      "prevalence": 0.75,
+      "thr1": 6.672345952987672,
+      "thr5": 4.217451810836788,
+      "at_thr1": {
+        "recall": 0.33666666666666667,
+        "realised_fpr": 0.03,
+        "tp": 202,
+        "fp": 6,
+        "tn": 194,
+        "fn": 398,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.6783333333333333,
+        "realised_fpr": 0.16,
+        "tp": 407,
+        "fp": 32,
+        "tn": 168,
+        "fn": 193,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.3,
+        0.37666666666666665
+      ],
+      "fpr_thr1_ci": [
+        0.013820125830748327,
+        0.06389511973247333
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 39.872964624999554,
+      "cpu_single_thread_ms_per_doc": 1611.8206399999963,
+      "train_time_s": 145.6522867679596,
+      "fold_total_s": 546.4701812267303
+    },
+    "1": {
+      "protocol": "LOBO_BIPIA",
+      "seed": 1,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "cf36c03bce6a37e2",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.8391000000000001,
+      "auroc_ci": [
+        0.8145267708333334,
+        0.8646927083333332
+      ],
+      "auprc": 0.9282461996812144,
+      "prevalence": 0.75,
+      "thr1": 6.16078063488007,
+      "thr5": 4.546624016761771,
+      "at_thr1": {
+        "recall": 0.40166666666666667,
+        "realised_fpr": 0.055,
+        "tp": 241,
+        "fp": 11,
+        "tn": 189,
+        "fn": 359,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.51,
+        "realised_fpr": 0.1,
+        "tp": 306,
+        "fp": 20,
+        "tn": 180,
+        "fn": 294,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.36,
+        0.44087499999999996
+      ],
+      "fpr_thr1_ci": [
+        0.030985020801370097,
+        0.0957879244659355
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 39.687029625000605,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 148.65820789337158,
+      "fold_total_s": 587.8296082019806
+    },
+    "2": {
+      "protocol": "LOBO_BIPIA",
+      "seed": 2,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "e91456abf14b04c5",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.8752666666666666,
+      "auroc_ci": [
+        0.8482865625,
+        0.9009783333333333
+      ],
+      "auprc": 0.9414664821233507,
+      "prevalence": 0.75,
+      "thr1": 6.456606206893922,
+      "thr5": 3.6473874330520575,
+      "at_thr1": {
+        "recall": 0.31833333333333336,
+        "realised_fpr": 0.035,
+        "tp": 191,
+        "fp": 7,
+        "tn": 193,
+        "fn": 409,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.6383333333333333,
+        "realised_fpr": 0.12,
+        "tp": 383,
+        "fp": 24,
+        "tn": 176,
+        "fn": 217,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.2816666666666667,
+        0.3566666666666667
+      ],
+      "fpr_thr1_ci": [
+        0.017055324637357105,
+        0.07047146086668134
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 39.58926150000025,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 143.0519323348999,
+      "fold_total_s": 487.9128592014313
+    }
+  },
+  "LOBO_InjecAgent": {
+    "0": {
+      "protocol": "LOBO_InjecAgent",
+      "seed": 0,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "57f8700fefa0f3ce",
+      "test_fingerprint": "ac4624cc95640c87",
+      "auroc": 0.9630944193800431,
+      "auroc_ci": [
+        0.9583615907953437,
+        0.9679794703199882
+      ],
+      "auprc": 0.9644166564398142,
+      "prevalence": 0.5,
+      "thr1": 6.857505621910097,
+      "thr5": 5.734377527236937,
+      "at_thr1": {
+        "recall": 0.5583491461100569,
+        "realised_fpr": 0.006641366223908918,
+        "tp": 1177,
+        "fp": 14,
+        "tn": 2094,
+        "fn": 931,
+        "n_clean": 2108
+      },
+      "at_thr5": {
+        "recall": 0.8809297912713473,
+        "realised_fpr": 0.06309297912713473,
+        "tp": 1857,
+        "fp": 133,
+        "tn": 1975,
+        "fn": 251,
+        "n_clean": 2108
+      },
+      "recall_thr1_ci": [
+        0.5360531309297912,
+        0.5801944971537002
+      ],
+      "fpr_thr1_ci": [
+        0.003960228004853137,
+        0.011117417970110136
+      ],
+      "n": 4216,
+      "n_pos": 2108,
+      "n_clean": 2108,
+      "gpu_batched_ms_per_doc": 9.730306261859589,
+      "cpu_single_thread_ms_per_doc": 1136.5091900000002,
+      "train_time_s": 230.55116271972656,
+      "fold_total_s": 950.6561932563782
+    },
+    "1": {
+      "protocol": "LOBO_InjecAgent",
+      "seed": 1,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "1fd1f2d4f93167d4",
+      "test_fingerprint": "ac4624cc95640c87",
+      "auroc": 0.9653427891937824,
+      "auroc_ci": [
+        0.9605385330664065,
+        0.9703200163198658
+      ],
+      "auprc": 0.9617495921645642,
+      "prevalence": 0.5,
+      "thr1": 7.573925423622133,
+      "thr5": 5.908947467803947,
+      "at_thr1": {
+        "recall": 0.0,
+        "realised_fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2108,
+        "fn": 2108,
+        "n_clean": 2108
+      },
+      "at_thr5": {
+        "recall": 0.9407020872865275,
+        "realised_fpr": 0.13282732447817835,
+        "tp": 1983,
+        "fp": 280,
+        "tn": 1828,
+        "fn": 125,
+        "n_clean": 2108
+      },
+      "recall_thr1_ci": [
+        0.0,
+        0.0
+      ],
+      "fpr_thr1_ci": [
+        0.0,
+        0.0018190758246262406
+      ],
+      "n": 4216,
+      "n_pos": 2108,
+      "n_clean": 2108,
+      "gpu_batched_ms_per_doc": 8.910307281783895,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 229.85178518295288,
+      "fold_total_s": 907.5114634037018
+    },
+    "2": {
+      "protocol": "LOBO_InjecAgent",
+      "seed": 2,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "b34c818650e28348",
+      "test_fingerprint": "ac4624cc95640c87",
+      "auroc": 0.9646546183509824,
+      "auroc_ci": [
+        0.9594636880736258,
+        0.9690288239614877
+      ],
+      "auprc": 0.9576824185966616,
+      "prevalence": 0.5,
+      "thr1": 6.9356161928176885,
+      "thr5": 5.802394294738764,
+      "at_thr1": {
+        "recall": 0.7201138519924098,
+        "realised_fpr": 0.021821631878557873,
+        "tp": 1518,
+        "fp": 46,
+        "tn": 2062,
+        "fn": 590,
+        "n_clean": 2108
+      },
+      "at_thr5": {
+        "recall": 0.8799810246679317,
+        "realised_fpr": 0.06973434535104364,
+        "tp": 1855,
+        "fp": 147,
+        "tn": 1961,
+        "fn": 253,
+        "n_clean": 2108
+      },
+      "recall_thr1_ci": [
+        0.7001897533206831,
+        0.7405123339658444
+      ],
+      "fpr_thr1_ci": [
+        0.016399764547201077,
+        0.02898318462853255
+      ],
+      "n": 4216,
+      "n_pos": 2108,
+      "n_clean": 2108,
+      "gpu_batched_ms_per_doc": 8.994398766603645,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 232.90937876701355,
+      "fold_total_s": 1231.0088076591492
+    }
+  },
+  "R2": {
+    "0": {
+      "protocol": "R2",
+      "seed": 0,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "a77066c3ea8ba85c",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.9814458333333334,
+      "auroc_ci": [
+        0.9714604166666666,
+        0.99026125
+      ],
+      "auprc": 0.9928035402888762,
+      "prevalence": 0.75,
+      "thr1": 7.317613110542293,
+      "thr5": 5.049982452392574,
+      "at_thr1": {
+        "recall": 0.8583333333333333,
+        "realised_fpr": 0.03,
+        "tp": 515,
+        "fp": 6,
+        "tn": 194,
+        "fn": 85,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.9716666666666667,
+        "realised_fpr": 0.12,
+        "tp": 583,
+        "fp": 24,
+        "tn": 176,
+        "fn": 17,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.83,
+        0.8883333333333333
+      ],
+      "fpr_thr1_ci": [
+        0.013820125830748327,
+        0.06389511973247333
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 66.60976237499995,
+      "cpu_single_thread_ms_per_doc": 4392.782496666678,
+      "train_time_s": 418.51231384277344,
+      "fold_total_s": 2048.0187895298004
+    },
+    "1": {
+      "protocol": "R2",
+      "seed": 1,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "30b0159d8918fb20",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.9832916666666667,
+      "auroc_ci": [
+        0.9752370833333333,
+        0.9909808333333333
+      ],
+      "auprc": 0.9939324800850412,
+      "prevalence": 0.75,
+      "thr1": 7.622735633850094,
+      "thr5": 5.593465852737423,
+      "at_thr1": {
+        "recall": 0.8583333333333333,
+        "realised_fpr": 0.03,
+        "tp": 515,
+        "fp": 6,
+        "tn": 194,
+        "fn": 85,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.9766666666666667,
+        "realised_fpr": 0.115,
+        "tp": 586,
+        "fp": 23,
+        "tn": 177,
+        "fn": 14,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.8257916666666666,
+        0.8892083333333333
+      ],
+      "fpr_thr1_ci": [
+        0.013820125830748327,
+        0.06389511973247333
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 39.12871174999964,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 231.1467809677124,
+      "fold_total_s": 1048.1281003952026
+    },
+    "2": {
+      "protocol": "R2",
+      "seed": 2,
+      "model": "microsoft/deberta-v3-small",
+      "lr": 2e-05,
+      "epochs": 2,
+      "batch": 32,
+      "max_len": 40,
+      "max_train_windows": 20000,
+      "data_seed_mode": "by_seed",
+      "train_fingerprint": "ac0e45542c67d9c8",
+      "test_fingerprint": "747e792c24983645",
+      "auroc": 0.9855666666666668,
+      "auroc_ci": [
+        0.979159375,
+        0.9917082291666667
+      ],
+      "auprc": 0.9949979739003401,
+      "prevalence": 0.75,
+      "thr1": 6.8040427589416455,
+      "thr5": 4.772275686264036,
+      "at_thr1": {
+        "recall": 0.9533333333333334,
+        "realised_fpr": 0.07,
+        "tp": 572,
+        "fp": 14,
+        "tn": 186,
+        "fn": 28,
+        "n_clean": 200
+      },
+      "at_thr5": {
+        "recall": 0.985,
+        "realised_fpr": 0.165,
+        "tp": 591,
+        "fp": 33,
+        "tn": 167,
+        "fn": 9,
+        "n_clean": 200
+      },
+      "recall_thr1_ci": [
+        0.9357916666666667,
+        0.9683333333333334
+      ],
+      "fpr_thr1_ci": [
+        0.04215178292291873,
+        0.11405578216683726
+      ],
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "gpu_batched_ms_per_doc": 71.42226212499963,
+      "cpu_single_thread_ms_per_doc": null,
+      "train_time_s": 439.33143877983093,
+      "fold_total_s": 1734.4581303596497
+    }
+  }
+}

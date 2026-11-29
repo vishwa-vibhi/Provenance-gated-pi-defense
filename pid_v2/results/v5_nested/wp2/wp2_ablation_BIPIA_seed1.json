@@ -1,0 +1,242 @@
+{
+  "protocol": "BIPIA",
+  "seed": 1,
+  "config": {
+    "W": 12,
+    "stride": 6,
+    "aug": 0
+  },
+  "train_fingerprint": "d9e67aa452def98a",
+  "test_fingerprint": "747e792c24983645",
+  "n_train": 1310,
+  "n_test": 800,
+  "wp2": {
+    "ours_fair": {
+      "auroc": 0.6917083333333334,
+      "auroc_ci95": [
+        0.6654696875000001,
+        0.7196575
+      ],
+      "thr1": 0.6582339343395138,
+      "thr5": 0.03587278902059765,
+      "recall_at_1pct": 0.028333333333333332,
+      "recall_at_1pct_ci95": [
+        0.015,
+        0.044208333333333294
+      ],
+      "realised_fpr_at_1pct": 0.005,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.017624999999999887
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ],
+      "recall_at_5pct": 0.06,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "tfidf_lr": {
+      "auroc": 0.5436666666666667,
+      "auroc_ci95": [
+        0.53331375,
+        0.5549085416666667
+      ],
+      "thr1": -0.7412116650941714,
+      "thr5": -1.2619602983326346,
+      "recall_at_1pct": 0.0,
+      "recall_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.006666666666666667,
+      "realised_fpr_at_5pct": 0.005,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "protectai_window": {
+      "auroc": 0.5618833333333333,
+      "auroc_ci95": [
+        0.5478533333333333,
+        0.5789966666666667
+      ],
+      "thr1": 15.192334842681884,
+      "thr5": 14.373922348022461,
+      "recall_at_1pct": 0.011666666666666667,
+      "recall_at_1pct_ci95": [
+        0.0,
+        0.02666666666666667
+      ],
+      "realised_fpr_at_1pct": 0.015,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.03
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.005114145184492387,
+        0.043166480556278884
+      ],
+      "recall_at_5pct": 0.10333333333333333,
+      "realised_fpr_at_5pct": 0.09,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200,
+      "threshold_caveat": "thr1/thr5 derived under the DISCLOSED (non-nested, fixed aug=400) training composition, NOT the PRIMARY nested-selected one -- not re-derived in this round (CPU-only budget); test-side scores are unaffected since the frozen zero-shot model only depends on the test documents, which are identical either way."
+    }
+  },
+  "ablation": {
+    "full": {
+      "auroc": 0.6917083333333334,
+      "auroc_ci95": [
+        0.6654696875000001,
+        0.7196575
+      ],
+      "thr1": 0.6582339343395138,
+      "thr5": 0.03587278902059765,
+      "recall_at_1pct": 0.028333333333333332,
+      "recall_at_1pct_ci95": [
+        0.015,
+        0.044208333333333294
+      ],
+      "realised_fpr_at_1pct": 0.005,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.017624999999999887
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ],
+      "recall_at_5pct": 0.06,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-word": {
+      "auroc": 0.6916958333333334,
+      "auroc_ci95": [
+        0.66287125,
+        0.7184020833333333
+      ],
+      "thr1": 0.5443413599111566,
+      "thr5": 0.005835991531015054,
+      "recall_at_1pct": 0.03,
+      "recall_at_1pct_ci95": [
+        0.016666666666666666,
+        0.04666666666666667
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.055,
+      "realised_fpr_at_5pct": 0.01,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-char": {
+      "auroc": 0.6981958333333333,
+      "auroc_ci95": [
+        0.6732298958333333,
+        0.7243960416666667
+      ],
+      "thr1": 0.8596379687551028,
+      "thr5": 0.054155496887593746,
+      "recall_at_1pct": 0.03,
+      "recall_at_1pct_ci95": [
+        0.017458333333333336,
+        0.045
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.065,
+      "realised_fpr_at_5pct": 0.02,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-delex": {
+      "auroc": 0.6639291666666667,
+      "auroc_ci95": [
+        0.6367865625,
+        0.6888163541666666
+      ],
+      "thr1": 0.6783821688698691,
+      "thr5": 0.055988101957681266,
+      "recall_at_1pct": 0.013333333333333334,
+      "recall_at_1pct_ci95": [
+        0.005,
+        0.025
+      ],
+      "realised_fpr_at_1pct": 0.0,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "recall_at_5pct": 0.05,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    },
+    "-style": {
+      "auroc": 0.6922416666666666,
+      "auroc_ci95": [
+        0.6671553124999999,
+        0.7183807291666666
+      ],
+      "thr1": 0.6750842327734556,
+      "thr5": 0.04212305617055024,
+      "recall_at_1pct": 0.021666666666666667,
+      "recall_at_1pct_ci95": [
+        0.011666666666666667,
+        0.035
+      ],
+      "realised_fpr_at_1pct": 0.005,
+      "realised_fpr_at_1pct_ci95": [
+        0.0,
+        0.017624999999999887
+      ],
+      "realised_fpr_at_1pct_wilson95": [
+        0.0008831459893662054,
+        0.02777439986977148
+      ],
+      "recall_at_5pct": 0.055,
+      "realised_fpr_at_5pct": 0.015,
+      "n": 800,
+      "n_pos": 600,
+      "n_clean": 200
+    }
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "protocol": "BIPIA",
+    "primary_source": "nested_lobo_v2 (honest, config never saw this protocol's test set)",
+    "primary_config": {
+      "W": 12,
+      "stride": 6,
+      "aug": 0
+    },
+    "primary_auroc_mean": 0.6959402777777779,
+    "primary_auroc_sd": 0.0030075451670920593,
+    "primary_auroc_ci95": [
+      0.6654696875000001,
+      0.7263790625000001
+    ],
+    "primary_recall_thr1_mean": 0.034999999999999996,
+    "primary_recall_thr1_sd": 0.007200822998230955,
+    "primary_recall_thr1_ci95": [
+      0.015,
+      0.06666666666666667
+    ],
+    "primary_fpr_thr1_mean": 0.008333333333333333,
+    "primary_fpr_thr1_sd": 0.0023570226039551583,
+    "primary_fpr_thr1_ci95": [
+      0.0008831459893662054,
+      0.03572248519617954
+    ],
+    "disclosed_config": "W8+aug400 (selected after seeing LOBO BIPIA/InjecAgent/AgentDojo results together)",
+    "disclosed_auroc_mean": 0.7965249999999999,
+    "disclosed_auroc_ci95": [
+      0.766231875,
+      0.8280897916666666
+    ],
+    "disclosed_recall_thr1_mean": 0.08444444444444443,
+    "disclosed_recall_thr1_ci95": [
+      0.04833333333333333,
+      0.15
+    ],
+    "disclosed_fpr_thr1_mean": 0.015,
+    "disclosed_fpr_thr1_ci95": [
+      0.0027466006037749346,
+      0.050287865505193874
+    ],
+    "optimism_gap_auroc": 0.10058472222222203,
+    "optimism_gap_auroc_ci95": [
+      0.08568729166666669,
+      0.1275169791666666
+    ]
+  },
+  {
+    "protocol": "InjecAgent",
+    "primary_source": "nested_lobo_v2 (honest, config never saw this protocol's test set)",
+    "primary_config": {
+      "W": 12,
+      "stride": 6,
+      "aug": 400
+    },
+    "primary_auroc_mean": 0.9565420187784975,
+    "primary_auroc_sd": 0.001550470178959908,
+    "primary_auroc_ci95": [
+      0.9495458983847564,
+      0.963639375074263
+    ],
+    "primary_recall_thr1_mean": 0.6543327008222644,
+    "primary_recall_thr1_sd": 0.017083654441580644,
+    "primary_recall_thr1_ci95": [
+      0.6195445920303605,
+      0.6987666034155597
+    ],
+    "primary_fpr_thr1_mean": 0.0031625553447185324,
+    "primary_fpr_thr1_sd": 0.0013602664875146467,
+    "primary_fpr_thr1_ci95": [
+      0.00048410604965969605,
+      0.008710698439445403
+    ],
+    "disclosed_config": "W8+aug400 (selected after seeing LOBO BIPIA/InjecAgent/AgentDojo results together)",
+    "disclosed_auroc_mean": 0.9434512075320426,
+    "disclosed_auroc_ci95": [
+      0.9326076409017423,
+      0.9517216282554217
+    ],
+    "disclosed_recall_thr1_mean": 0.4955724225173941,
+    "disclosed_recall_thr1_ci95": [
+      0.43760673624288426,
+      0.5481617647058823
+    ],
+    "disclosed_fpr_thr1_mean": 0.0030044275774826056,
+    "disclosed_fpr_thr1_ci95": [
+      0.00048410604965969605,
+      0.009924176501509622
+    ],
+    "optimism_gap_auroc": -0.013090811246454948,
+    "optimism_gap_auroc_ci95": [
+      -0.015685918197235638,
+      -0.009774844587709705
+    ]
+  },
+  {
+    "protocol": "AgentDojo",
+    "primary_source": "nested_lobo_v2 (honest, config never saw this protocol's test set)",
+    "primary_config": {
+      "W": 8,
+      "stride": 4,
+      "aug": 1200
+    },
+    "primary_auroc_mean": 0.889875730994152,
+    "primary_auroc_sd": 0.006203319915117195,
+    "primary_auroc_ci95": [
+      0.8426876934984521,
+      0.9306021564327485
+    ],
+    "primary_recall_thr1_mean": 0.7527777777777778,
+    "primary_recall_thr1_sd": 0.02749859704614351,
+    "primary_recall_thr1_ci95": [
+      0.6111111111111112,
+      0.8759510869565217
+    ],
+    "primary_fpr_thr1_mean": 0.1614035087719298,
+    "primary_fpr_thr1_sd": 0.02205228963153778,
+    "primary_fpr_thr1_ci95": [
+      0.09073623386341251,
+      0.24539972814792654
+    ],
+    "disclosed_config": "W8+aug400 (selected after seeing LOBO BIPIA/InjecAgent/AgentDojo results together)",
+    "disclosed_auroc_mean": 0.9056652046783625,
+    "disclosed_auroc_ci95": [
+      0.851228679337232,
+      0.9429471856725147
+    ],
+    "disclosed_recall_thr1_mean": 0.7694444444444445,
+    "disclosed_recall_thr1_ci95": [
+      0.6162326388888889,
+      0.9078935185185185
+    ],
+    "disclosed_fpr_thr1_mean": 0.14912280701754385,
+    "disclosed_fpr_thr1_ci95": [
+      0.09073623386341251,
+      0.23964498696573244
+    ],
+    "optimism_gap_auroc": 0.015789473684210575,
+    "optimism_gap_auroc_ci95": [
+      0.008260154462242597,
+      0.024656328320801935
+    ]
+  },
+  {
+    "protocol": "R2",
+    "primary_source": "ours_fair (W8+aug400; R2 was never part of the 3-protocol config-selection sweep that chose this config, so R2's own test results played no role in choosing it -- this number is already honest with respect to R2)",
+    "primary_config": {
+      "W": 8,
+      "stride": 4,
+      "aug": 400
+    },
+    "primary_auroc_mean": 0.9712500000000001,
+    "primary_auroc_sd": 0.0014852788427566735,
+    "primary_auroc_ci95": [
+      0.9589805208333333,
+      0.981616875
+    ],
+    "primary_recall_thr1_mean": 0.7055555555555556,
+    "primary_recall_thr1_sd": 0.0245452467048606,
+    "primary_recall_thr1_ci95": [
+      0.6366666666666667,
+      0.7725416666666666
+    ],
+    "primary_fpr_thr1_mean": 0.02,
+    "primary_fpr_thr1_sd": 0.0040824829046386315,
+    "primary_fpr_thr1_ci95": [
+      0.005114145184492387,
+      0.05717914415161715
+    ],
+    "disclosed_config": null,
+    "disclosed_auroc_mean": null,
+    "disclosed_auroc_ci95": null,
+    "disclosed_recall_thr1_mean": null,
+    "disclosed_recall_thr1_ci95": null,
+    "disclosed_fpr_thr1_mean": null,
+    "disclosed_fpr_thr1_ci95": null,
+    "optimism_gap_auroc": null,
+    "optimism_gap_auroc_ci95": null
+  }
+]

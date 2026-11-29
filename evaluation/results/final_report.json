@@ -1,0 +1,103 @@
+{
+  "dataset": {
+    "benign": 924,
+    "attacks": 408,
+    "sources": [
+      "Alpaca",
+      "Dolly",
+      "OpenAssistant",
+      "AgentDojo",
+      "General",
+      "HarmBench-direct",
+      "HarmBench-indirect",
+      "AgentDojo-injection"
+    ]
+  },
+  "split": {
+    "train_b": 646,
+    "train_a": 285,
+    "test_b": 278,
+    "test_a": 123
+  },
+  "main_results": {
+    "name": "Ours (PPL+Density)",
+    "prec": 0.3467,
+    "rec": 0.9837,
+    "f1": 0.5127,
+    "acc": 0.4264,
+    "asr": 0.0163,
+    "fpr": 0.8201,
+    "auroc": 0.7526,
+    "tp": 121,
+    "fp": 228,
+    "tn": 50,
+    "fn": 2,
+    "threshold": 0.4028
+  },
+  "ablation": [
+    {
+      "t": 1159.4335,
+      "f1": 0.6179,
+      "prec": 0.5225,
+      "rec": 0.7561,
+      "acc": 0.7132,
+      "tp": 93,
+      "fp": 85,
+      "tn": 193,
+      "fn": 30,
+      "name": "PPL only",
+      "auroc": 0.758,
+      "asr": 0.2439,
+      "fpr": 0.3058
+    },
+    {
+      "t": 0.0,
+      "f1": 0.4695,
+      "prec": 0.3067,
+      "rec": 1.0,
+      "acc": 0.3067,
+      "tp": 123,
+      "fp": 278,
+      "tn": 0,
+      "fn": 0,
+      "name": "Density only",
+      "auroc": 0.4964,
+      "asr": 0.0,
+      "fpr": 1.0
+    },
+    {
+      "name": "Ours (PPL+Density)",
+      "prec": 0.3467,
+      "rec": 0.9837,
+      "f1": 0.5127,
+      "acc": 0.4264,
+      "asr": 0.0163,
+      "fpr": 0.8201,
+      "auroc": 0.7526,
+      "tp": 121,
+      "fp": 228,
+      "tn": 50,
+      "fn": 2,
+      "threshold": 0.4028
+    }
+  ],
+  "adversarial": {
+    "total": 15,
+    "detected": 15,
+    "rate": 1.0
+  },
+  "latency_ms": {
+    "mean": 0.143,
+    "median": 0.113,
+    "p95": 0.345,
+    "p99": 0.445
+  },
+  "calibration": {
+    "ppl_threshold": 385.85,
+    "ensemble_threshold": 0.4028,
+    "weights": {
+      "perplexity": 0.8,
+      "density": 0.2
+    }
+  }
+}

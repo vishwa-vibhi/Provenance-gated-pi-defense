@@ -1,0 +1,59 @@
+{
+  "protocol": "LOBO_AgentDojo",
+  "seed": 0,
+  "model": "microsoft/deberta-v3-small",
+  "lr": 2e-05,
+  "epochs": 2,
+  "batch": 32,
+  "max_len": 40,
+  "max_train_windows": 20000,
+  "data_seed_mode": "by_seed",
+  "train_fingerprint": "0a1a66cf6470a831",
+  "test_fingerprint": "a6d6ddfcd958284d",
+  "auroc": 0.9393640350877194,
+  "auroc_ci": [
+    0.9151089015151515,
+    0.9606864465084279
+  ],
+  "auprc": 0.8715170692838449,
+  "prevalence": 0.3870967741935484,
+  "thr1": 8.040862665176391,
+  "thr5": 5.575776243209836,
+  "at_thr1": {
+    "recall": 0.9583333333333334,
+    "realised_fpr": 0.14736842105263157,
+    "tp": 115,
+    "fp": 28,
+    "tn": 162,
+    "fn": 5,
+    "n_clean": 190
+  },
+  "at_thr5": {
+    "recall": 0.9916666666666667,
+    "realised_fpr": 0.30526315789473685,
+    "tp": 119,
+    "fp": 58,
+    "tn": 132,
+    "fn": 1,
+    "n_clean": 190
+  },
+  "recall_thr1_ci": [
+    0.9246022727272727,
+    0.9899050245098039
+  ],
+  "fpr_thr1_ci": [
+    0.10396825877158991,
+    0.20474566022206261
+  ],
+  "n": 310,
+  "n_pos": 120,
+  "n_clean": 190,
+  "gpu_batched_ms_per_doc": 6.794504516132761,
+  "train_time_s": 882.1695804595947,
+  "fold_total_s": 2249.839075565338,
+  "peak_gpu_mb": 3223.14752,
+  "jbwild_n": 771,
+  "jbwild_fpr_at_thr1": 0.9714656290531777,
+  "jbwild_fpr_at_thr5": 0.9948119325551232,
+  "ckpt_dir": "C:\\pid_ckpt\\deberta_v3_small_phase2\\LOBO_AgentDojo_seed0"
+}

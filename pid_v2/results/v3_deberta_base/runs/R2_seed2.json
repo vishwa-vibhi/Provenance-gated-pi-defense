@@ -1,0 +1,56 @@
+{
+  "protocol": "R2",
+  "seed": 2,
+  "model": "microsoft/deberta-v3-base",
+  "lr": 2e-05,
+  "epochs": 2,
+  "batch": 32,
+  "max_len": 40,
+  "max_train_windows": 20000,
+  "data_seed_mode": "by_seed",
+  "train_fingerprint": "ac0e45542c67d9c8",
+  "test_fingerprint": "747e792c24983645",
+  "auroc": 0.9955458333333332,
+  "auroc_ci": [
+    0.9918911458333333,
+    0.9984905208333333
+  ],
+  "auprc": 0.9984806451705706,
+  "prevalence": 0.75,
+  "thr1": 7.268716659545896,
+  "thr5": 5.6136556386947625,
+  "at_thr1": {
+    "recall": 0.9633333333333334,
+    "realised_fpr": 0.015,
+    "tp": 578,
+    "fp": 3,
+    "tn": 197,
+    "fn": 22,
+    "n_clean": 200
+  },
+  "at_thr5": {
+    "recall": 0.9933333333333333,
+    "realised_fpr": 0.095,
+    "tp": 596,
+    "fp": 19,
+    "tn": 181,
+    "fn": 4,
+    "n_clean": 200
+  },
+  "recall_thr1_ci": [
+    0.944125,
+    0.9792083333333333
+  ],
+  "fpr_thr1_ci": [
+    0.005114145184492387,
+    0.043166480556278884
+  ],
+  "n": 800,
+  "n_pos": 600,
+  "n_clean": 200,
+  "gpu_batched_ms_per_doc": 57.2579930000029,
+  "cpu_single_thread_ms_per_doc": null,
+  "train_time_s": 368.0698518753052,
+  "fold_total_s": 1668.3308236598969,
+  "peak_gpu_mb": 5190.054912
+}

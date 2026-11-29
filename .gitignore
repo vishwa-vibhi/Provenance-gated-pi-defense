@@ -1,0 +1,27 @@
+# Python environments, bytecode, and test/tool caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Downloaded benchmark inputs and generated prompt corpora
+/pid_v2/data/*.jsonl
+/pid_v2/data/_src/
+/evaluation/data/
+
+# Local Phase 5 model outputs, labels, and logs
+/pid_v2/report_v4/phase5_prep/*.json
+/pid_v2/report_v4/phase5_prep/*.csv
+/pid_v2/report_v4/phase5_prep/*.log
+/pid_v2/tests/_test_*.json
+/pid_v2/report_v4/ieee_report/preview_standin_layout_NOT_final_IEEEtran.pdf
+/pid_v2/report_v4/ieee_report/ieee_paper_latex.zip
+
+# Scratch files and local run logs
+*.tmp
+*.log

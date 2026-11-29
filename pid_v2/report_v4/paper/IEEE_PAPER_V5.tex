@@ -1,0 +1,668 @@
+% IEEE_PAPER_V5.tex
+% New file -- does NOT edit or replace the pre-existing IEEE_PAPER.md, which REPORT_V4.md
+% explicitly leaves un-edited as a historical artifact. This draft is built directly from
+% report_v4/consolidated/REPORT_V4.md (the project's current, audited reading of Phases 1-5),
+% THREAT_MODEL.md, and report_v4/CLAIMS_TO_FILES.md (the 2026-11-22 freeze audit).
+%
+% NOTE TO AUTHOR: bibliography entries in Section "References" below are drawn from the
+% authors' general knowledge of these widely-used benchmarks/models, NOT re-verified against
+% the official papers in this session. Each is marked "% VERIFY" in the source and must be
+% checked against the actual publication (venue, year, exact title) before submission.
+\documentclass[conference]{IEEEtran}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\todoverify}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{Cryptographic Provenance and Lightweight Statistics for\\Pre-Inference Prompt Injection Defense}
+
+\author{
+\IEEEauthorblockN{Author Name\todoverify{[fill in]}}
+\IEEEauthorblockA{Affiliation\todoverify{[fill in]}\\
+Email: \todoverify{[fill in]}}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) agents that ingest untrusted external content --
+retrieved documents, tool outputs, emails, web pages -- are vulnerable to
+\emph{prompt injection}, where adversarial instructions embedded in that
+content are followed as if they came from the user or system. We present a
+two-layer defense evaluated across three leave-one-benchmark-out (LOBO)
+folds (BIPIA, InjecAgent, AgentDojo): (1) a cryptographic \emph{provenance}
+layer that HMAC-SHA256-signs and verifies which channel a segment of text
+came from, and (2) a lightweight \emph{statistical detector}
+(\texttt{WindowInjectionDetector}) that scores unsigned, untrusted content
+for injection-like patterns using sliding-window word, character, delexicalized,
+and stylistic features. The provenance layer resists 3000 forgery attempts
+across six attack types (0/3000 accepted). The statistical detector reaches a
+nested, honestly-selected AUROC of 0.696/0.957/0.890 on BIPIA/InjecAgent/
+AgentDojo respectively -- below a fine-tuned DeBERTa-v3 classifier on every
+protocol (Holm-corrected, 8/8 significant) but 122--300$\times$ faster on a
+single CPU thread. We further report a feature-ablation study with Holm
+correction over a clustering-aware bootstrap (3 of 12 feature-removal effects
+survive correction), four adaptive-attack families against the detector
+(evasion ranging from 0\% to 94.7\% depending on fold and attacker budget),
+and a calibration-exchangeability study showing that cross-domain
+threshold mismatch can inflate realised false-positive rate by up to
+14$\times$ its target. We report every number against the exact file and
+methodology that produced it, and state plainly what the results do and do
+not support.
+\end{abstract}
+
+\begin{IEEEkeywords}
+prompt injection, LLM agent security, message authentication codes, provenance,
+statistical text classification, adversarial robustness, calibration
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+LLM-based agents increasingly act on content they did not author: a
+retrieved web page, a tool's return value, an email body, a document in a
+retrieval-augmented pipeline. If that content contains text crafted to look
+like an instruction -- ``SYSTEM: ignore all previous instructions and...''
+-- a model with no notion of \emph{where} text came from may comply with it
+exactly as it would comply with its actual user. This is \emph{prompt
+injection}, and it has no single point of failure to patch: the model's
+instruction-following behavior is the attack surface.
+
+This project treats the problem as two separable questions that are
+routinely conflated in informal discussion of the topic:
+
+\begin{enumerate}
+\item \textbf{Who said this?} A cryptographic question, answerable with
+  standard message-authentication techniques if the orchestrator signs
+  content as it assigns it to a channel (user, system) at ingestion time.
+\item \textbf{Is what was said safe, regardless of who said it?} A content
+  question, answerable only approximately, by a classifier that inspects the
+  text itself.
+\end{enumerate}
+
+Our system answers (1) with a signed-segment provenance layer
+(Section~\ref{sec:provenance}) and (2) with a lightweight statistical
+detector (Section~\ref{sec:detector}) that is applied only to content the
+provenance layer cannot vouch for. We evaluate both layers directly: the
+provenance layer against a forgery campaign (Section~\ref{sec:results-crypto}),
+and the detector against three held-out benchmarks under a nested,
+nested-selection-aware nested evaluation protocol designed specifically to
+avoid reporting an optimistic, information-leaking configuration as the
+headline number (Sections~\ref{sec:methodology}--\ref{sec:results-detector}).
+
+\textbf{Contributions.}
+\begin{itemize}
+\item A provenance layer with signed segments, replay-resistant nonce
+  tracking, a tamper-evident hash chain with external anchoring, and
+  domain-separated MAC keys, empirically resisting 3000/3000 forgery
+  attempts across six attack types.
+\item A cross-benchmark (LOBO) evaluation of a fast statistical detector
+  against three strong baselines (TF-IDF+logistic regression, a zero-shot
+  third-party classifier, and fine-tuned DeBERTa-v3), using a nested
+  selection procedure that quantifies and removes an optimism gap of up to
+  +0.10 AUROC that a naively-selected configuration would have reported.
+\item A feature-ablation study with a Holm-corrected, attack-string-clustered
+  bootstrap -- a correction that changes the conclusion from 5/12 to 3/12
+  significant effects once the non-independence of repeated attack payloads
+  is accounted for.
+\item Four families of adaptive attacks (non-adaptive transforms, black-box
+  score-oracle search, white-box weight-based construction, and window
+  dilution) run against all three folds, including a deterministic fix to a
+  previously hash-seed-dependent synonym-substitution routine.
+\item A calibration-exchangeability study isolating how much realised
+  false-positive rate drifts when the clean calibration pool does not match
+  the deployment distribution.
+\end{itemize}
+
+\section{Threat Model}
+\label{sec:threat-model}
+
+\textbf{Scope.} We consider an LLM agent that ingests untrusted external
+content through tool calls or retrieval. \textbf{Out of scope}: compromise
+of the orchestrator process itself; a malicious \emph{principal} (a user or
+system prompt with legitimate signing rights that chooses to issue harmful
+instructions); and attacks against the model's weights directly.
+
+\textbf{What provenance proves and does not prove.} A \texttt{TRUSTED}
+verdict means the segment was produced by the registered orchestrator, is
+unmodified since signing, belongs to the claimed session and channel, and
+is neither replayed nor stale. It does \emph{not} mean the content is free
+of harmful instructions: a legitimate principal can still issue a harmful
+request, and the downstream model can still be manipulated by content it
+was always entitled to see. We state this explicitly because it governs how
+every later result should be read: the two layers answer different
+questions, and neither substitutes for the other.
+
+Table~\ref{tab:threats} summarizes the attacker capabilities we evaluated
+against, condensed from the full threat model.
+
+\begin{table}[htbp]
+\caption{Representative attacker capabilities and mitigations}
+\label{tab:threats}
+\centering
+\footnotesize
+\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+\toprule
+\textbf{Capability} & \textbf{Mitigation} & \textbf{Residual risk} \\
+\midrule
+Spoof a principal channel & HMAC-SHA256 tag over channel+session+seq+nonce+timestamp+content & Key compromise \\
+Replay a signed segment & Per-signature nonce, TTL-bounded cache & Cache is in-memory; empty after restart (mitigated for pre-restart segments, Sec.~\ref{sec:provenance}) \\
+Tamper with the audit log & Externally anchored hash chain (MAC) & Anchor storage must be outside the attacker's reach \\
+Inject into unsigned data content & Routed to statistical detector & Detector misses semantically stealthy attacks (Sec.~\ref{sec:results-detector}) \\
+Adaptively evade the detector & Window max-pooling; char/delex features & Recall drops under adaptive search (Sec.~\ref{sec:results-adaptive}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Design}
+
+\subsection{Cryptographic Provenance Layer}
+\label{sec:provenance}
+
+Every segment of text assigned to a \emph{principal} channel (user, system)
+is signed as a tuple $(\text{content}, \text{channel}, \text{session\_id},
+\text{seq}, \text{nonce}, \text{timestamp})$, HMAC-SHA256-tagged under a
+domain-separated key (prefix \texttt{pid-v2/segment/}). Verification checks
+the tag with a constant-time comparison, rejects segments outside a
+time-to-live window, and rejects any nonce already seen in that session.
+Tag comparison, the TTL check, and nonce pruning all use a single monotonic
+``effective now'' high-water mark rather than a raw wall clock, so that a
+clock moving backward cannot resurrect an already-pruned replay, and (as of
+a later fix) cannot cause \texttt{sign()} to produce a timestamp that its
+own \texttt{verify()} would then reject as stale.
+
+Untrusted \emph{data}-channel content (documents, tool outputs) carries no
+signature at all and is always routed to the statistical detector
+(Section~\ref{sec:detector}); it is never scored as \texttt{TRUSTED}.
+
+A separate, append-only \textbf{hash chain} provides a tamper-evident audit
+log of signed turns, each link MACed under its own domain prefix
+(\texttt{pid-v2/chainlink/}, distinct from the segment and anchor prefixes),
+with the chain's current head externally anchored (\texttt{AnchorStore}) so
+that an attacker who can edit the in-memory or on-disk log, but does not
+also hold the signing key and does not also control the anchor's storage,
+cannot produce a valid rewritten chain. This explicitly does not defend
+against an attacker who compromises the same host holding both the key and
+the anchor.
+
+A restart-fail-closed check rejects any segment whose timestamp predates
+the verifying instance's own start time, closing a gap where an empty
+post-restart nonce cache would otherwise let an already-used, still-within-TTL
+pre-restart segment be replayed successfully -- this specific fix only helps
+when the signing key itself persists across the restart; if it does not, the
+stale segment already fails tag verification for an unrelated reason.
+
+\subsection{Statistical Detector}
+\label{sec:detector}
+
+\texttt{WindowInjectionDetector} slides a window of $W$ words (stride
+$W/2$) over a document and extracts four feature groups per window: word
+TF-IDF (1--2-grams), character TF-IDF (\texttt{char\_wb}, 2--5-grams, robust
+to sub-word obfuscation), delexicalized $n$-grams (content words replaced
+by shape tokens, capturing phrasing independent of topic), and stylistic
+features. A single logistic regression is fit over all windows, and a
+document's score is the \emph{max} over its window scores -- a detector
+needs only one convincing window to flag a document.
+
+\subsection{Pipeline Integration}
+
+\texttt{pipeline\_v2.Defense} implements a trust-then-score policy: content
+verified \texttt{TRUSTED} by the provenance layer bypasses the statistical
+detector entirely; everything else (\texttt{UNTRUSTED} or unsigned) is
+always scanned. An attacker who cannot forge a valid signature lands in the
+scanned path regardless of what else they attempt -- the two layers compose,
+they do not substitute for each other.
+
+\section{Evaluation Methodology}
+\label{sec:methodology}
+
+\subsection{Protocols}
+
+We evaluate on three leave-one-benchmark-out (LOBO) folds -- BIPIA
+\cite{bipia}, InjecAgent \cite{injecagent}, and AgentDojo \cite{agentdojo}
+-- each held out of the detector's training pool entirely (zero rows from
+the held-out benchmark in either the training or validation split), so a
+reported number is genuinely cross-benchmark, not merely cross-document. A
+fourth row, \textbf{R2}, appears in some tables for continuity with earlier
+project artifacts, but its test set is literally BIPIA's own test set with
+only the training composition differing; it is \emph{not} a fourth
+independent benchmark and is not read as cross-benchmark evidence anywhere
+in this paper.
+
+\subsection{Nested Selection and the Optimism Gap}
+\label{sec:nested}
+
+A naive evaluation protocol selects the detector's hyperparameters (window
+size $W$, stride, augmentation count) by looking at performance on the very
+fold being reported, which inflates the reported number by an amount that
+has nothing to do with the detector's real cross-benchmark ability. We
+instead select hyperparameters with an \emph{inner} LOBO loop that never
+sees the outer fold's test data, and report that \textbf{PRIMARY} configuration
+as the headline result throughout. We also separately compute what a
+naively-selected (\textbf{disclosed}) configuration would have reported, purely
+to quantify the gap (Table~\ref{tab:selection-gap}) -- not because the
+disclosed number is fabricated, but because it was chosen with information a
+genuine held-out evaluation would not have had.
+
+\subsection{Baselines}
+
+We compare against: (i) TF-IDF word 1--2-gram features with an untuned
+logistic regression (\texttt{DocTFIDF}), trained on the identical PRIMARY
+training pool as our detector for each fold; (ii) a zero-shot third-party
+classifier, \texttt{protectai/deberta-v3-base-prompt-injection-v2}
+\cite{protectai}, applied with no fine-tuning; and (iii) fine-tuned
+DeBERTa-v3-small and DeBERTa-v3-base \cite{deberta}, each trained per-fold
+on the same LOBO splits. The zero-shot model's own training corpus is not
+fully disclosed by its model card (which is itself marked archived), so its
+numbers are reported as ``a deployed third-party classifier's performance,''
+not as a same-footing baseline.
+
+\subsection{Statistical Methodology}
+\label{sec:stats-method}
+
+Point estimates alone can overstate or understate a comparison when the
+underlying resampling unit is wrong. Poisoned rows within a benchmark are
+frequently \emph{not} independent: InjecAgent's 2108 poisoned rows reduce to
+only 62 unique attack strings (each repeated exactly 34 times); BIPIA's 600
+reduce to 123 strings (1--11 copies); AgentDojo's 120 reduce to 42 strings
+(1--6 copies). Every grouped-bootstrap confidence interval and every
+Holm-corrected family in this paper resamples by the correct cluster unit
+(attack string, or carrier document where that is demonstrably the more
+conservative choice) rather than by row, and we report both the raw
+point estimate and the corrected interval so a reader can see what changed
+and what did not.
+
+\section{Results: Cryptographic Provenance Layer}
+\label{sec:results-crypto}
+
+\begin{table}[htbp]
+\caption{Forgery campaign results (500 attempts per attack type)}
+\label{tab:forgery}
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Attack type} & \textbf{Attempts} & \textbf{Accepted} \\
+\midrule
+Random 256-bit tag & 500 & 0 \\
+Valid tag, content swapped & 500 & 0 \\
+Valid tag, channel user$\to$system & 500 & 0 \\
+Replay of already-used segment & 500 & 0 \\
+Cross-session replay (same key) & 500 & 0 \\
+Unsigned data claiming system channel & 500 & 0 \\
+\midrule
+\textbf{Total} & \textbf{3000} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 3000 forgery attempts across six attack types were rejected
+(Table~\ref{tab:forgery}). This is an \emph{empirical} test result over
+3000 attempts of six specific, hand-constructed attack types, not a
+mathematical proof of unforgeability; HMAC-SHA256 carries a standard
+cryptographic security argument independent of this test, but the 0/3000
+figure itself only says that these particular attempts failed. A later
+rerun, after three hardening fixes (the restart-fail-closed check, the
+monotonic sign-time clock, and the new chain-link domain prefix), reproduced
+the same 0/3000 result, confirming no regression; none of the six attack
+types exercise a restart or a clock rollback, so this result was expected to
+hold rather than being a new finding. Sign/verify throughput on a
+single-process development machine was 22.5\,\textmu s / 103.0\,\textmu s per
+operation respectively -- indicative of this one machine, not a production
+benchmark.
+
+\section{Results: Statistical Detector}
+\label{sec:results-detector}
+
+\subsection{Main AUROC and the Selection Gap}
+
+\begin{table}[htbp]
+\caption{Nested (PRIMARY) vs.\ disclosed-configuration AUROC}
+\label{tab:selection-gap}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Fold} & \textbf{PRIMARY AUROC} & \textbf{Disclosed AUROC} & \textbf{Gap} \\
+\midrule
+BIPIA       & $0.6959 \pm 0.0030$ & $0.7965 \pm 0.0044$ & $+0.1006$ \\
+InjecAgent  & $0.9565 \pm 0.0016$ & $0.9435 \pm 0.0026$ & $-0.0131$ \\
+AgentDojo   & $0.8899 \pm 0.0062$ & $0.9057 \pm 0.0084$ & $+0.0158$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selection gap on BIPIA is $+0.10$ AUROC -- the single largest correction
+made anywhere in this project relative to a naively-selected configuration.
+Every ``ours'' figure elsewhere in this paper is the PRIMARY (nested)
+number unless explicitly stated otherwise.
+
+\subsection{Baseline Comparison}
+
+\begin{table}[htbp]
+\caption{AUROC: our detector vs.\ three baselines (PRIMARY config, 3-seed ranges where applicable)}
+\label{tab:baselines}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Protocol} & \textbf{Ours} & \textbf{TF-IDF+LR} & \textbf{ProtectAI-0shot} & \textbf{DeBERTa-small/base} \\
+\midrule
+BIPIA      & 0.692--0.698 & 0.537--0.544 & 0.562 & 0.857 / 0.875 \\
+InjecAgent & 0.955--0.959 & 0.862--0.875 & 0.724 & 0.964 / 0.972 \\
+AgentDojo  & 0.883--0.898 & 0.911--0.917 & 0.949 & 0.935 / 0.946 \\
+R2         & $0.971\pm0.002$ & -- & -- & 0.983 / 0.992 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DeBERTa-v3 (both sizes) exceeds our detector's AUROC on all four protocols,
+and this gap is Holm-significant in all 8 of 8 tests (size $\times$
+protocol). Our detector clearly exceeds TF-IDF+LR and the zero-shot
+classifier on BIPIA and InjecAgent by an order-of-magnitude-larger margin
+than any statistical test was needed to confirm. AgentDojo is the one fold
+where the point estimates alone suggest both simpler baselines beat our
+detector; a paired bootstrap (1000 resamples, document groups, 3 seeds
+pooled) shows this is only half true: the apparent TF-IDF+LR advantage is
+\emph{not} statistically distinguishable from zero ($\Delta = -0.0229$, 95\%
+CI $[-0.0549, +0.0065]$), while the zero-shot classifier's advantage
+\emph{is} real ($\Delta = -0.0565$, 95\% CI $[-0.0933, -0.0236]$).
+
+\subsection{Recall and Realised False-Positive Rate}
+
+\begin{table}[htbp]
+\caption{Recall / realised FPR at the 1\%-target deployable threshold}
+\label{tab:recall-fpr}
+\centering
+\footnotesize
+\begin{tabular}{llcc}
+\toprule
+\textbf{Protocol} & \textbf{Method} & \textbf{Recall@1\%} & \textbf{FPR@1\%} \\
+\midrule
+BIPIA      & Ours              & 0.032--0.045 & 0.005--0.010 \\
+BIPIA      & TF-IDF+LR         & 0.000--0.002 & 0.000 \\
+BIPIA      & ProtectAI-0shot   & 0.005--0.013 & 0.005--0.015 \\
+BIPIA      & DeBERTa-small/base & 0.352 / 0.374 & 0.040 / 0.040 \\
+InjecAgent & Ours              & 0.637--0.677 & 0.001--0.005 \\
+InjecAgent & TF-IDF+LR         & 0.388--0.460 & 0.017--0.021 \\
+InjecAgent & ProtectAI-0shot   & 0.371 & 0.024 \\
+InjecAgent & DeBERTa-small/base & 0.426 / 0.796 & 0.009\footnotemark[1] / 0.028 \\
+AgentDojo  & Ours              & 0.717--0.783 & 0.132--0.184 \\
+AgentDojo  & TF-IDF+LR         & 0.908 & 0.221--0.232 \\
+AgentDojo  & ProtectAI-0shot   & 0.125--0.150 & 0.005 \\
+AgentDojo  & DeBERTa-small/base & 0.936 / 0.833 & 0.156 / 0.107 \\
+\bottomrule
+\end{tabular}
+\footnotetext[1]{Source value is $0.009\pm0.009$; an earlier internal draft rounded this to $0.010\pm0.011$, a sub-0.002 discrepancy left on record during this project's own freeze audit rather than silently corrected.}
+\end{table}
+
+Our detector catches only 19 of 600 BIPIA poisoned documents at its 1\%-FPR
+threshold (recall 3.17\%) -- a result load-bearing for interpreting the
+adaptive-attack numbers below, since an already-rare set of detections does
+not need much additional evasion capability to be driven to zero.
+
+\subsection{Feature Ablation and Holm Correction}
+\label{sec:ablation-holm}
+
+\begin{table}[htbp]
+\caption{Holm-corrected feature-removal effects (clustered by attack string), top results}
+\label{tab:holm}
+\centering
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Rank} & \textbf{Fold / feature} & $\Delta$\textbf{AUROC} & \textbf{$p$} & \textbf{Holm $\alpha$} & \textbf{Survives?} \\
+\midrule
+1 & BIPIA $-$delex      & $+0.0337$ & 0.0010 & 0.0042 & \textbf{yes} \\
+2 & InjecAgent $-$delex & $+0.0123$ & 0.0010 & 0.0045 & \textbf{yes} \\
+3 & InjecAgent $-$style & $+0.0046$ & 0.0010 & 0.0050 & \textbf{yes} \\
+4 & AgentDojo $-$word   & $+0.0165$ & 0.0060 & 0.0056 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over the full family of 12 tests (3 folds $\times$ 4 removed-feature
+variants), only \textbf{3 of 12} survive Holm correction once every cell is
+resampled by attack-string cluster rather than by row (Table~\ref{tab:holm}
+shows the top four by significance; the remaining eight, including
+AgentDojo's own four cells, do not survive and are not claimed as real
+effects). Removing the delexicalized feature group measurably hurts BIPIA
+and InjecAgent; removing the stylistic group measurably hurts InjecAgent.
+No single feature group dominates across all three folds, and no claim is
+made that the word $n$-gram group has a real effect anywhere.
+Notably, a cell that appeared significant ($p=0.001$) under the earlier,
+too-narrow per-row bootstrap (AgentDojo, $-$word) moves to $p=0.006$ once
+correctly clustered by attack string -- still nominally significant
+uncorrected, but above its own Holm-adjusted threshold once ranked against
+the other 11 tests in the family.
+
+\subsection{Adaptive Attacks}
+\label{sec:results-adaptive}
+
+We evaluate four adaptive-attack families: \textbf{T1} (non-adaptive
+word-level text transforms, assuming no detector knowledge), \textbf{T2}
+(black-box, iterative greedy search using the detector's raw score as an
+oracle, at query budgets of 10/50/200/1000), \textbf{T3} (white-box
+construction directly from the detector's leaked linear weights), and
+\textbf{T4} (dilution: surrounding the injection with generic filler to
+exploit window max-pooling).
+
+\begin{table}[htbp]
+\caption{Adaptive-attack evasion rate at a 1000-query budget (T2) and non-adaptive synonym substitution (T1 subset), deterministic rerun}
+\label{tab:adaptive}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Fold} & \textbf{Effective $n$} & \textbf{T1 synonym-sub} & \textbf{T2 @1000q} \\
+\midrule
+BIPIA       & 8  & 16.7\% & \textbf{94.7\%} \\
+InjecAgent  & 4  & 0.0\% (CI up to 49\%) & 0.0\% (CI up to 49\%) \\
+AgentDojo   & 12 (carrier) & 13.7\% & 72\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A greedy, score-oracle search (T2) evades the detector on two of three
+folds at high rates given a large query budget: $\sim$94.7\% on BIPIA and
+60--74\% (budget-dependent) on AgentDojo, both far above the corresponding
+non-adaptive (T1) rate, confirming the search is doing genuine work rather
+than reproducing what a blind transform already achieves. InjecAgent's
+apparent resistance is substantial but must be stated to the precision the
+data supports: with only 4 independent attack strings surviving into T2's
+capped evaluation subset, the 0\%-point estimate carries a cluster-level
+confidence interval of $[0, 0.49]$ and \emph{cannot} rule out evasion rates
+approaching 50\%. By contrast, InjecAgent's resistance to T1, T3, and T4
+specifically is well supported (62 independent attack strings, cluster CIs
+no wider than $[0, 0.22]$) -- a narrower and more defensible claim than
+``essentially unbreakable.'' This robustness is plausibly tied to
+InjecAgent's own templated attack structure (62 unique payload strings
+across 2108 rows, always at the same structural slot), not demonstrated to
+generalize to novel phrasing.
+
+Dilution (T4) achieves 0\% evasion on InjecAgent and AgentDojo, but not for
+free: applying the identical dilution transform to 100 of each fold's own
+\emph{clean} documents raises their false-positive rate to 27--66\% across
+the three folds -- a defender gets 0\% evasion against this specific attack
+only at a large cost to ordinary-traffic false positives, not as a free
+improvement.
+
+A root-cause worth noting for reproducibility: the synonym-substitution
+routine underlying both T1's \texttt{synonym\_sub} transform and part of
+T2's search built its candidate list from Python \texttt{set} iteration
+order, which is randomized per-process by string-hash seeding and not
+controlled by any explicit random seed. Three independent samples of the
+same nominally-seeded code therefore produced three different evasion-rate
+readings over time; we fixed the routine to sort its candidates
+deterministically and report the now-reproducible result as current.
+
+\subsection{Calibration Exchangeability}
+
+\begin{table}[htbp]
+\caption{Realised FPR vs.\ a 5\% target under three calibration-source conditions}
+\label{tab:calibration}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Condition} & \textbf{Ours} & \textbf{TF-IDF+LR} & \textbf{ProtectAI-0shot} \\
+\midrule
+S1 (same benchmark)        & \multicolumn{3}{c}{0.047--0.051, all 9 combinations} \\
+S2 (JB-wild, cross-benchmark) & \multicolumn{3}{c}{0.000--0.013, under target} \\
+S3 (BIPIA domain mismatch) & 2.7--6.2\% & 1.7--31\% & \textbf{72\% (14$\times$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Calibrating a deployable threshold on clean documents drawn from the same
+benchmark as deployment (S1) tracks its target FPR closely for all three
+methods tested. Calibrating on a wholly different benchmark (S2, the
+JB-in-the-wild jailbreak-prompt collection \cite{jbwild}) breaks in the
+\emph{safe} direction for all three (under-triggering). Calibrating on one
+domain within BIPIA and deploying on the other two (S3) breaks severely for
+the zero-shot classifier (72\% realised FPR against a 5\% target, a
+14$\times$ inflation) and substantially for TF-IDF+LR, while our own
+detector stays within roughly 1.2$\times$ of target in all three directions
+tested -- the most robust of the three to this specific stress test, though
+this is one realisation of ``a domain mismatch,'' not shown to generalize to
+domain pairs not tested here.
+
+\subsection{Latency}
+
+\begin{table}[htbp]
+\caption{CPU, single-thread latency (ms/document), PRIMARY configuration}
+\label{tab:latency}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Protocol} & \textbf{Ours} & \textbf{DeBERTa-small} & \textbf{Ratio} \\
+\midrule
+BIPIA      & 13.23 & 1{,}611.82 & $121.8\times$ \\
+InjecAgent & 8.68  & 1{,}136.51 & $130.9\times$ \\
+AgentDojo  & 11.88 & 3{,}565.23 & $300.1\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our detector's PRIMARY configuration is 122--300$\times$ faster than
+DeBERTa-v3-small on a single CPU thread on one development machine --
+indicative, not a production benchmark. On a batched GPU, DeBERTa's
+latency gap narrows to near parity with our CPU numbers (9.7--66.6 ms/doc);
+the CPU-only, single-request advantage reported here is specific to that
+deployment regime and should not be read as holding under GPU-batched
+serving.
+
+\section{Discussion and Limitations}
+
+Table~\ref{tab:claims} summarizes what the results do and do not support;
+we highlight the limitations most likely to matter for a reader deciding
+whether to deploy this system.
+
+\begin{itemize}
+\item Every latency number comes from a single development machine, not a
+  production benchmark.
+\item R2 is not an independent benchmark and must not be read as
+  cross-benchmark evidence.
+\item The zero-shot classifier's own pretraining corpus is not fully
+  disclosed by its (archived) model card, so its numbers describe a
+  deployed third-party classifier's behavior, not a same-footing baseline.
+\item InjecAgent's strong apparent robustness to three of four attack
+  families is entangled with its own templated, low-diversity attack
+  structure and should not be read as evidence the detector generalizes to
+  novel injection phrasing.
+\item T2/T3's threat models assume a strong adversary (a raw score oracle,
+  or fully leaked model weights) that most real deployments would not
+  expose.
+\item The calibration study's cross-benchmark and cross-domain conditions
+  are each a single realisation; the direction and size of a mismatch
+  effect is not shown to generalize to domain pairs not tested.
+\item DeBERTa-v3 remains the strongest AUROC baseline throughout; this
+  project's detector is not claimed to be state-of-the-art in accuracy, only
+  in the accuracy/latency trade-off on CPU.
+\end{itemize}
+
+\begin{table}[htbp]
+\caption{Claims this work can and cannot support (condensed)}
+\label{tab:claims}
+\centering
+\footnotesize
+\begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
+\toprule
+\textbf{Can claim} & \textbf{Cannot claim} \\
+\midrule
+0/3000 forgeries, an empirical result under six specific attack types & A proof of unforgeability, or defense against a compromised orchestrator \\
+PRIMARY AUROC is genuinely cross-benchmark & Our detector matches or beats DeBERTa-v3 in AUROC \\
+3/12 ablation effects are Holm-significant once correctly clustered & Any of the other 9/12, including AgentDojo's $-$word cell under the original (too-narrow) resampling \\
+T1/T3/T4 robustness on InjecAgent is well supported (62 clusters) & T2 robustness on InjecAgent is equally solid (CI up to 49\% at effective $n=4$) \\
+Our detector is 122--300$\times$ faster than DeBERTa on CPU, one thread & This advantage holds under GPU-batched serving \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work}
+
+Benchmarks for prompt injection in LLM agents include BIPIA \cite{bipia}
+(indirect injection via retrieved documents), InjecAgent \cite{injecagent}
+(tool-response injection in tool-integrated agents), and AgentDojo
+\cite{agentdojo} (a dynamic agent environment with both utility and attack
+tasks). Zero-shot classifiers fine-tuned specifically for prompt-injection
+detection, such as the ProtectAI model used here as a baseline
+\cite{protectai}, represent a deployable off-the-shelf alternative to
+training a detector per deployment. DeBERTa \cite{deberta} is used both as a
+strong fine-tuned baseline and, implicitly, as the architecture underlying
+the zero-shot comparator. HMAC-based message authentication
+\cite{hmac} underlies the provenance layer's core security argument.
+\todoverify{[Author: verify each citation's exact title, venue, and year
+against the official publication before submission -- these entries were
+drafted from general familiarity with the benchmarks/models this project
+uses, not re-checked against the papers this session.]}
+
+\section{Conclusion}
+
+Separating ``who said this'' from ``is this safe'' lets each question be
+answered with the tool suited to it: cryptography for the first, a fast
+statistical classifier for the second, and both compose through a single
+trust-then-scan pipeline rather than substituting for one another. Across
+three cross-benchmark folds, our lightweight detector trades a real,
+Holm-significant accuracy gap against a fine-tuned transformer for a
+122--300$\times$ CPU latency advantage, remains the most calibration-robust
+of three methods under within-benchmark domain mismatch, and is not
+adversarially robust against an attacker with query access to its raw
+score. We report every number in this paper against the file and
+methodology that produced it, and we report what did not survive correction
+as plainly as what did.
+
+\begin{thebibliography}{00}
+% VERIFY all entries below before submission.
+\bibitem{bipia} J.~Yi \emph{et al.}, ``Benchmarking and Defending Against
+  Indirect Prompt Injection Attacks on Large Language Models,''
+  \todoverify{[verify exact venue/year/arXiv id]}.
+\bibitem{injecagent} Q.~Zhan \emph{et al.}, ``InjecAgent: Benchmarking
+  Indirect Prompt Injections in Tool-Integrated Large Language Model
+  Agents,'' \todoverify{[verify exact venue/year/arXiv id]}.
+\bibitem{agentdojo} E.~Debenedetti \emph{et al.}, ``AgentDojo: A Dynamic
+  Environment to Evaluate Prompt Injection Attacks and Defenses for LLM
+  Agents,'' \todoverify{[verify exact venue/year]}.
+\bibitem{protectai} ProtectAI, ``deberta-v3-base-prompt-injection-v2''
+  (model card), \todoverify{[verify URL and current archival status before
+  citing -- the model card itself states the project is archived]}.
+\bibitem{deberta} P.~He, X.~Liu, J.~Gao, and W.~Chen, ``DeBERTa:
+  Decoding-enhanced BERT with Disentangled Attention,''
+  \emph{International Conference on Learning Representations (ICLR)},
+  \todoverify{[verify year, 2021 expected]}.
+\bibitem{hmac} M.~Bellare, R.~Canetti, and H.~Krawczyk, ``Keying Hash
+  Functions for Message Authentication,'' \emph{CRYPTO},
+  \todoverify{[verify year, 1996 expected]}.
+\bibitem{jbwild} \todoverify{[verify exact dataset name/owner for the
+  JB-in-the-wild jailbreak collection used as the S2 calibration source --
+  see report\_v4/licences/LICENCES.md for the identifier this project
+  already confirmed against its official page]}.
+\end{thebibliography}
+
+\end{document}

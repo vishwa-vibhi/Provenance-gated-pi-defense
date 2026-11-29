@@ -1,0 +1,16 @@
+# Corrected 2026-10 (Phase 1): previously missing matplotlib and nltk, both imported directly by
+# run_v3.py (matplotlib for figures, nltk.corpus.wordnet for adaptive-attack synonym substitution) but
+# absent from this file. Versions below are pinned from the actual environment that produced the
+# current pid_v2/report_v3/ and pid_v2/report_v4/ tables -- see ENVIRONMENT_MANIFEST.md for the full
+# picture (this project used three different environments across its history; this file matches only
+# the one that produced the CURRENT numbers, not the original run_v3.py/DeBERTa-notebook environments).
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.0.6
+matplotlib==3.11.2
+nltk==3.10.3
+pyyaml==6.0.3
+spacy>=3.7        # optional: only needed for the 'syn' ablation feature group (not used by default;
+                   # default feats=word+char+delex+style do not require it). NOT installed in the
+                   # environment that produced the current numbers -- do not assume it is present.

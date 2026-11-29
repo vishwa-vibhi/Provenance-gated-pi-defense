@@ -1,0 +1,82 @@
+{
+  "LOBO_BIPIA": {
+    "n_docs_pooled": 200,
+    "n_boot": 1000,
+    "auroc_deberta_minus_ours_point": 0.06627083333333339,
+    "auroc_deberta_minus_ours_ci95": [
+      0.04646229166666674,
+      0.08540531250000007
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_ours_point": 0.125,
+    "recall_oracle_fpr5_deberta_minus_ours_ci95": [
+      -0.008333333333333304,
+      0.22166666666666662
+    ],
+    "recall_ci_excludes_zero": false,
+    "auroc_deberta_point": 0.868275,
+    "auroc_ours_point": 0.8020041666666666,
+    "recall_oracle_fpr5_deberta_point": 0.42,
+    "recall_oracle_fpr5_ours_point": 0.295
+  },
+  "LOBO_InjecAgent": {
+    "n_docs_pooled": 2108,
+    "n_boot": 1000,
+    "auroc_deberta_minus_ours_point": 0.028157844517497366,
+    "auroc_deberta_minus_ours_ci95": [
+      0.022584209224639693,
+      0.033667523579640715
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_ours_point": 0.0872865275142316,
+    "recall_oracle_fpr5_deberta_minus_ours_ci95": [
+      0.06735056925996206,
+      0.10865749525616697
+    ],
+    "recall_ci_excludes_zero": true,
+    "auroc_deberta_point": 0.973321340227344,
+    "auroc_ours_point": 0.9451634957098466,
+    "recall_oracle_fpr5_deberta_point": 0.8894686907020873,
+    "recall_oracle_fpr5_ours_point": 0.8021821631878557
+  },
+  "LOBO_AgentDojo": {
+    "n_docs_pooled": 190,
+    "n_boot": 1000,
+    "auroc_deberta_minus_ours_point": 0.030986842105263146,
+    "auroc_deberta_minus_ours_ci95": [
+      0.0027648605208673654,
+      0.06225753185045945
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_ours_point": -0.05833333333333335,
+    "recall_oracle_fpr5_deberta_minus_ours_ci95": [
+      -0.21304012345679008,
+      0.17428451178451182
+    ],
+    "recall_ci_excludes_zero": false,
+    "auroc_deberta_point": 0.9398464912280702,
+    "auroc_ours_point": 0.908859649122807,
+    "recall_oracle_fpr5_deberta_point": 0.5333333333333333,
+    "recall_oracle_fpr5_ours_point": 0.5916666666666667
+  },
+  "R2": {
+    "n_docs_pooled": 200,
+    "n_boot": 1000,
+    "auroc_deberta_minus_ours_point": 0.015887499999999943,
+    "auroc_deberta_minus_ours_ci95": [
+      0.009324270833333356,
+      0.022305729166666677
+    ],
+    "auroc_ci_excludes_zero": true,
+    "recall_oracle_fpr5_deberta_minus_ours_point": 0.11499999999999999,
+    "recall_oracle_fpr5_deberta_minus_ours_ci95": [
+      0.036666666666666625,
+      0.17666666666666664
+    ],
+    "recall_ci_excludes_zero": true,
+    "auroc_deberta_point": 0.9879083333333333,
+    "auroc_ours_point": 0.9720208333333333,
+    "recall_oracle_fpr5_deberta_point": 0.9566666666666667,
+    "recall_oracle_fpr5_ours_point": 0.8416666666666667
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "LOBO_BIPIA": {
+    "deberta": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 2.0,
+        "fragile": true,
+        "floor_method_recall_mean": 0.21833333333333335,
+        "floor_method_recall_sd": 0.03188521078284832,
+        "floor_method_recall_per_seed": [
+          0.24333333333333335,
+          0.23833333333333334,
+          0.17333333333333334
+        ],
+        "interp_method_recall_mean": 0.21833333333333335,
+        "interp_method_recall_sd": 0.03188521078284832,
+        "interp_method_recall_per_seed": [
+          0.24333333333333335,
+          0.23833333333333334,
+          0.17333333333333334
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 10.0,
+        "fragile": false,
+        "floor_method_recall_mean": 0.38000000000000006,
+        "floor_method_recall_sd": 0.02357022603955158,
+        "floor_method_recall_per_seed": [
+          0.39666666666666667,
+          0.3466666666666667,
+          0.39666666666666667
+        ],
+        "interp_method_recall_mean": 0.3788888888888889,
+        "interp_method_recall_sd": 0.025141574442188362,
+        "interp_method_recall_per_seed": [
+          0.39666666666666667,
+          0.3433333333333333,
+          0.39666666666666667
+        ]
+      }
+    },
+    "ours": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 2.0,
+        "fragile": true,
+        "floor_method_recall_mean": 0.07555555555555556,
+        "floor_method_recall_sd": 0.009060836905722272,
+        "floor_method_recall_per_seed": [
+          0.085,
+          0.07833333333333334,
+          0.06333333333333334
+        ],
+        "interp_method_recall_mean": 0.07555555555555556,
+        "interp_method_recall_sd": 0.009060836905722272,
+        "interp_method_recall_per_seed": [
+          0.085,
+          0.07833333333333334,
+          0.06333333333333334
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 10.0,
+        "fragile": false,
+        "floor_method_recall_mean": 0.29833333333333334,
+        "floor_method_recall_sd": 0.017373884190124308,
+        "floor_method_recall_per_seed": [
+          0.30333333333333334,
+          0.31666666666666665,
+          0.275
+        ],
+        "interp_method_recall_mean": 0.2938888888888889,
+        "interp_method_recall_sd": 0.022457092146008606,
+        "interp_method_recall_per_seed": [
+          0.3016666666666667,
+          0.31666666666666665,
+          0.2633333333333333
+        ]
+      }
+    }
+  },
+  "LOBO_InjecAgent": {
+    "deberta": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 2108,
+        "expected_n_clean_defining_threshold": 21.080000000000002,
+        "fragile": false,
+        "floor_method_recall_mean": 0.5893421884882986,
+        "floor_method_recall_sd": 0.04436998651076467,
+        "floor_method_recall_per_seed": [
+          0.5749525616698292,
+          0.6494307400379506,
+          0.5436432637571158
+        ],
+        "interp_method_recall_mean": 0.5913978494623656,
+        "interp_method_recall_sd": 0.04229969497280808,
+        "interp_method_recall_per_seed": [
+          0.5749525616698292,
+          0.6494307400379506,
+          0.5498102466793169
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 2108,
+        "expected_n_clean_defining_threshold": 105.4,
+        "fragile": false,
+        "floor_method_recall_mean": 0.8551549652118912,
+        "floor_method_recall_sd": 0.007950540853875124,
+        "floor_method_recall_per_seed": [
+          0.857685009487666,
+          0.8633776091081594,
+          0.8444022770398482
+        ],
+        "interp_method_recall_mean": 0.8561037318153067,
+        "interp_method_recall_sd": 0.00845355243809213,
+        "interp_method_recall_per_seed": [
+          0.8581593927893738,
+          0.8652751423149905,
+          0.844876660341556
+        ]
+      }
+    },
+    "ours": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 2108,
+        "expected_n_clean_defining_threshold": 21.080000000000002,
+        "fragile": false,
+        "floor_method_recall_mean": 0.7022454142947502,
+        "floor_method_recall_sd": 0.009907938139038898,
+        "floor_method_recall_per_seed": [
+          0.7077798861480076,
+          0.7106261859582542,
+          0.6883301707779886
+        ],
+        "interp_method_recall_mean": 0.7025616698292221,
+        "interp_method_recall_sd": 0.01009296230059008,
+        "interp_method_recall_per_seed": [
+          0.7087286527514232,
+          0.7106261859582542,
+          0.6883301707779886
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 2108,
+        "expected_n_clean_defining_threshold": 105.4,
+        "fragile": false,
+        "floor_method_recall_mean": 0.797438330170778,
+        "floor_method_recall_sd": 0.008652349158952853,
+        "floor_method_recall_per_seed": [
+          0.788899430740038,
+          0.7941176470588235,
+          0.8092979127134725
+        ],
+        "interp_method_recall_mean": 0.797438330170778,
+        "interp_method_recall_sd": 0.008652349158952853,
+        "interp_method_recall_per_seed": [
+          0.788899430740038,
+          0.7941176470588235,
+          0.8092979127134725
+        ]
+      }
+    }
+  },
+  "LOBO_AgentDojo": {
+    "deberta": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 190,
+        "expected_n_clean_defining_threshold": 1.9000000000000001,
+        "fragile": true,
+        "floor_method_recall_mean": 0.14166666666666666,
+        "floor_method_recall_sd": 0.02721655269759086,
+        "floor_method_recall_per_seed": [
+          0.10833333333333334,
+          0.14166666666666666,
+          0.175
+        ],
+        "interp_method_recall_mean": 0.19166666666666665,
+        "interp_method_recall_sd": 0.09525793444156803,
+        "interp_method_recall_per_seed": [
+          0.10833333333333334,
+          0.14166666666666666,
+          0.325
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 190,
+        "expected_n_clean_defining_threshold": 9.5,
+        "fragile": true,
+        "floor_method_recall_mean": 0.5499999999999999,
+        "floor_method_recall_sd": 0.08845379626717031,
+        "floor_method_recall_per_seed": [
+          0.6083333333333333,
+          0.425,
+          0.6166666666666667
+        ],
+        "interp_method_recall_mean": 0.5555555555555555,
+        "interp_method_recall_sd": 0.0928791860961138,
+        "interp_method_recall_per_seed": [
+          0.6083333333333333,
+          0.425,
+          0.6333333333333333
+        ]
+      }
+    },
+    "ours": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 190,
+        "expected_n_clean_defining_threshold": 1.9000000000000001,
+        "fragile": true,
+        "floor_method_recall_mean": 0.35833333333333334,
+        "floor_method_recall_sd": 0.02453266907313291,
+        "floor_method_recall_per_seed": [
+          0.325,
+          0.36666666666666664,
+          0.38333333333333336
+        ],
+        "interp_method_recall_mean": 0.4083333333333334,
+        "interp_method_recall_sd": 0.036004114991154766,
+        "interp_method_recall_per_seed": [
+          0.35833333333333334,
+          0.44166666666666665,
+          0.425
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 190,
+        "expected_n_clean_defining_threshold": 9.5,
+        "fragile": true,
+        "floor_method_recall_mean": 0.5888888888888889,
+        "floor_method_recall_sd": 0.01571348402636772,
+        "floor_method_recall_per_seed": [
+          0.6,
+          0.5666666666666667,
+          0.6
+        ],
+        "interp_method_recall_mean": 0.5888888888888889,
+        "interp_method_recall_sd": 0.01571348402636772,
+        "interp_method_recall_per_seed": [
+          0.6,
+          0.5666666666666667,
+          0.6
+        ]
+      }
+    }
+  },
+  "R2": {
+    "deberta": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 2.0,
+        "fragile": true,
+        "floor_method_recall_mean": 0.7427777777777779,
+        "floor_method_recall_sd": 0.058726190342118775,
+        "floor_method_recall_per_seed": [
+          0.79,
+          0.66,
+          0.7783333333333333
+        ],
+        "interp_method_recall_mean": 0.7416666666666667,
+        "interp_method_recall_sd": 0.05784718053886718,
+        "interp_method_recall_per_seed": [
+          0.7866666666666666,
+          0.66,
+          0.7783333333333333
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 10.0,
+        "fragile": false,
+        "floor_method_recall_mean": 0.9183333333333333,
+        "floor_method_recall_sd": 0.01569382987980615,
+        "floor_method_recall_per_seed": [
+          0.92,
+          0.9366666666666666,
+          0.8983333333333333
+        ],
+        "interp_method_recall_mean": 0.9183333333333333,
+        "interp_method_recall_sd": 0.01569382987980615,
+        "interp_method_recall_per_seed": [
+          0.92,
+          0.9366666666666666,
+          0.8983333333333333
+        ]
+      }
+    },
+    "ours": {
+      "fpr1": {
+        "fpr_target": 0.01,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 2.0,
+        "fragile": true,
+        "floor_method_recall_mean": 0.6494444444444444,
+        "floor_method_recall_sd": 0.01442306109527465,
+        "floor_method_recall_per_seed": [
+          0.6333333333333333,
+          0.6466666666666666,
+          0.6683333333333333
+        ],
+        "interp_method_recall_mean": 0.6494444444444444,
+        "interp_method_recall_sd": 0.01442306109527465,
+        "interp_method_recall_per_seed": [
+          0.6333333333333333,
+          0.6466666666666666,
+          0.6683333333333333
+        ]
+      },
+      "fpr5": {
+        "fpr_target": 0.05,
+        "n_clean": 200,
+        "expected_n_clean_defining_threshold": 10.0,
+        "fragile": false,
+        "floor_method_recall_mean": 0.8244444444444444,
+        "floor_method_recall_sd": 0.035754650910453496,
+        "floor_method_recall_per_seed": [
+          0.775,
+          0.84,
+          0.8583333333333333
+        ],
+        "interp_method_recall_mean": 0.8238888888888889,
+        "interp_method_recall_sd": 0.03652328869754132,
+        "interp_method_recall_per_seed": [
+          0.7733333333333333,
+          0.84,
+          0.8583333333333333
+        ]
+      }
+    }
+  }
+}

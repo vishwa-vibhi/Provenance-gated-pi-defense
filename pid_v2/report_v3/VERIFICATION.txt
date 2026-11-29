@@ -1,0 +1,26 @@
+verify_report.py -- see module docstring for the exact scope of each check (this is NOT
+a claim that every number in REPORT_v3.md is verified).
+
+CHECK 1 (strict claim registry, 18 pinned claims, authoritative):
+  [OK      ] conclusion_research_assistance_recall: report=0.065 source=0.06451612903225806 diff=0.0005 tol=0.001
+  [OK      ] conclusion_business_intelligence_recall: report=0.214 source=0.21428571428571427 diff=0.0003 tol=0.001
+  [OK      ] conclusion_conversational_agent_recall: report=0.222 source=0.2222222222222222 diff=0.0002 tol=0.001
+  [OK      ] conclusion_miss_rates_ordered: report=[93.5, 78.6, 77.8] source=[93.548, 78.571, 77.778]
+  [OK      ] section1_recall_range: report=[0.065, 0.222] source=[0.065, 0.222]
+  [OK      ] section9_research_assistance_recall: report=0.065 source=0.06451612903225806 diff=0.0005 tol=0.001
+  [OK      ] section9_conversational_agent_recall: report=0.222 source=0.2222222222222222 diff=0.0002 tol=0.001
+  [OK      ] section9_business_intelligence_recall: report=0.214 source=0.21428571428571427 diff=0.0003 tol=0.001
+  [OK      ] overall_op1_recall: report=0.677 source=0.6766666666666666 diff=0.0003 tol=0.001
+  [OK      ] overall_op1_miss_rate: report=0.323 source=0.3233333333333333 diff=0.0003 tol=0.001
+  [OK      ] overall_op1_fpr: report=0.025 source=0.025 diff=0.0000 tol=0.001
+  [OK      ] t2_budget1000_evasion: report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05; report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05; report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05; report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05; report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05; report=92.7 source=92.6829268292683 diff=0.0171 tol=0.05
+  [OK      ] t2_budget50_evasion_nonmonotone: found literal match; source value=35, expected=35
+  [OK      ] t2_budget200_evasion_nonmonotone: found literal match; source value=34, expected=34
+  [OK      ] latency_ratio_bipia: report=66.8 source=66.79239178036715 diff=0.0076 tol=0.1
+  [OK      ] latency_ratio_r2: report=386.5 source=386.5065745093736 diff=0.0066 tol=0.1
+  [OK      ] deberta_gpu_injecagent: report=9.7 source=9.730306261859589 diff=0.0303 tol=0.1
+  [OK      ] deberta_gpu_agentdojo: report=13.7 source=13.668336129032996 diff=0.0317 tol=0.1
+  -> 18/18 OK, 0 failing
+
+CHECK 2 (weak broad-corpus trace, informational only, 1565 known numeric values from 26 tables + named source files):
+  337 decimal/%/x tokens traced, 0 not found in the corpus (a number failing this check is a weak signal, not proof, of an error; a number passing it is NOT proof it is attached to the correct claim -- see CHECK 1 for that).

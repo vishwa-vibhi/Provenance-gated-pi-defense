@@ -1,0 +1,9 @@
+{
+  "BIPIA__smoke": {
+    "partial": true,
+    "inner_auroc": {
+      "W16 (no aug)": 0.9999789621318373,
+      "W16 + payload-aug 1200": 0.9639249880554228
+    }
+  }
+}
