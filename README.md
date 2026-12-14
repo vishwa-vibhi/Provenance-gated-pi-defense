@@ -1,3 +1,5 @@
+# Applied Cryptography Project
+
 # Cryptographic Provenance and Lightweight Statistics for Pre-Inference Prompt Injection Defense
 
 > **Rewritten 2026-10 (Phase 1 of `pid_v2/CHANGELOG_v4.md`).** The previous version of this file
