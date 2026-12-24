@@ -1,78 +1,71 @@
-# Cryptographic Provenance and Lightweight Statistics for Pre-Inference Prompt Injection Defense
+# Provenance-Gated Prompt Injection Defense
 
-> **Rewritten 2026-10 (Phase 1 of `pid_v2/CHANGELOG_v4.md`).** The previous version of this file
-> described a project layout that no longer exists (a `demo/demo.py` that was never the real demo file,
-> and a `notebooks/` directory that was never created) and never mentioned `pid_v2/` at all, even though
-> `pid_v2/` has been the current, actively-developed code since early in this project's history. If you
-> are looking for the actual detector, crypto layer, evaluation code, or results: they are all under
-> `pid_v2/`.
+A two-layer, pre-inference defense against prompt injection in LLM agents. Cryptographic signatures establish **who** a piece of content came from, and a lightweight detector screens everything that is not signed.
 
-**Framing** (do not read more into this project than this): a cheap, cryptographically-grounded
-pre-filter. The provenance layer gates signed (principal) vs. untrusted (data) content exactly — it is
-not a detector and makes no claim about content safety. The statistical window detector is a fast,
-lower-accuracy second layer that only ever sees untrusted content. A fine-tuned transformer baseline
-(DeBERTa-v3-small) this project ran is *more accurate* than the window detector on every protocol
-tested; the window detector's own advantage is single-thread-CPU latency, not accuracy. Adaptive
-attackers with query access to the detector's score can evade most of what it initially flags.
+```mermaid
+flowchart LR
+    S[Content segment] --> V{Verify HMAC tag}
+    V -->|valid, user or system| A[Allow]
+    V -->|invalid tag| B[Block: forgery]
+    V -->|unsigned data| D{Statistical detector}
+    D -->|below threshold| A
+    D -->|above threshold| C[Block: injection]
+```
 
-## Current code: `pid_v2/`
+- **Provenance layer:** HMAC-SHA256 tags bound to channel and session, with replay protection and a keyed hash-chain audit log.
+- **Detector:** sliding-window logistic regression over word, character, delexicalised and style features. It runs on CPU.
 
-| Path | What it is |
-|---|---|
-| `pid_v2/detector.py` | the window-level statistical detector |
-| `pid_v2/crypto_v2/` | the current provenance authority (`provenance.py`) and keyed hash chain (`hash_chain.py`) |
-| `pid_v2/pipeline_v2.py` | wires the two together (`Defense.process()`) |
-| `pid_v2/eval_*.py`, `metrics*.py`, `run_v3.py`, `compare_v3.py`, `build_ours_v3fair.py` | evaluation code for the R1/R2/LOBO protocols and the DeBERTa comparison |
-| `pid_v2/data/` | scripts to fetch and build the matched-pair benchmarks; generated `.jsonl` inputs are excluded from this public repository |
-| `pid_v2/results/` | every saved result file (never edit in place — see `pid_v2/CHANGELOG_v4.md`'s rules) |
-| `pid_v2/report_v3/`, `pid_v2/report_v4/` | generated report tables and write-ups (`report_v4/consolidated/REPORT_V4.md` is current) |
-| `pid_v2/tests/` | the test suite — see "Reproduce" below |
-| `pid_v2/THREAT_MODEL.md` | the explicit threat model the crypto and detector claims are checked against |
-| `demo/app.py` (project root, **not** `pid_v2/`) | a legacy Gradio demo built on the superseded v1 modules; it is not the current `pid_v2` detector |
+## Results
 
-## Legacy v1 (superseded; kept for the record, not maintained)
+AUROC, with each benchmark held out of training entirely (leave-one-benchmark-out, nested model selection):
 
-`crypto/`, `detectors/`, `pipeline/`, `evaluation/`, and the root-level loose scripts `config.py`,
-`calibrate_thresholds.py`, `diagnose.py`, `recalibrate.py`, `run_demo_no_llm.py` are the original v1
-implementation. `pid_v2/tests/test_v1_defects.py` demonstrates five specific defects in this code
-(hardcoded HMAC key, a dead `TRUSTED` branch, no session binding, no replay protection, an unkeyed hash
-chain) — it is kept specifically so that comparison can be re-run, not because the code should be used.
-Do not build on `crypto/`, `detectors/`, or `pipeline/`; use `pid_v2/crypto_v2/` and `pid_v2/detector.py`
-instead.
+| Held-out benchmark | This detector | TF-IDF + LR | DeBERTa-v3-small | DeBERTa-v3-base |
+|---|---|---|---|---|
+| BIPIA | 0.696 | 0.54 | 0.857 | **0.875** |
+| InjecAgent | 0.957 | 0.86–0.88 | 0.964 | **0.972** |
+| AgentDojo | 0.890 | 0.91–0.92 | 0.935 | **0.946** |
 
-## Reproduce the main tables
+In the forgery campaign, **0 of 3,000** attempts across six attack types were accepted. That is an empirical result, not a proof.
+
+### What this does and does not show
+
+- Fine-tuned DeBERTa is more accurate on every benchmark. The advantage here is latency: roughly 2–3 orders of magnitude faster on a single CPU thread, measured on one machine.
+- At a strict 1% false-positive target, recall on BIPIA is only about 3–5%.
+- Attackers who can query the detector's score evade it most of the time on BIPIA and AgentDojo: roughly 70–100% within 1,000 queries, depending on the run.
+- Provenance proves who said something, not that it is safe. A compromised host is out of scope.
+
+Full tables, confidence intervals and caveats are in the [consolidated report](pid_v2/report_v4/consolidated/REPORT_V4.md).
+
+## Quick start
 
 ```bash
 cd pid_v2
-python -m pip install -r requirements.txt
-python -m pytest tests/ -q --ignore=tests/test_v1_defects.py
-python data/fetch_and_build.py            # optional; fetches benchmark sources to build local data files
-python report_v3/make_report_tables.py
-python report_v3/verify_report.py
+pip install -r requirements.txt pytest
+python -m pytest tests -q --ignore=tests/test_v1_defects.py --ignore=tests/test_seed_fingerprint.py
 ```
 
-The `.jsonl` benchmark files are intentionally not stored in this public repository. The optional
-data-build command downloads source datasets and creates local copies; review
-`pid_v2/report_v4/licences/LICENCES.md` first and comply with each source's terms. Dataset-dependent
-evaluation and report regeneration require those local files. The test suite and demo do not require
-the benchmark files. Dataset-dependent evaluation in the demo does. Reproducing the DeBERTa baseline
-itself (`deberta_local_rtx4060.ipynb`, one level above `pid_v2/`) needs a CUDA GPU.
+`test_seed_fingerprint.py` needs the benchmark data, which is not stored here. To build it, check each source's terms in [LICENCES.md](pid_v2/report_v4/licences/LICENCES.md), then run `python data/fetch_and_build.py`.
 
-## Run the demo
+Signing and verifying a message, from inside `pid_v2/`:
 
-```bash
-python -m pip install -r requirements.txt
-python demo/app.py
+```python
+from crypto_v2.provenance import ProvenanceAuthority
+
+auth = ProvenanceAuthority()
+msg = auth.sign("Summarise my inbox", "user")
+print(auth.verify(msg))                                      # Trust.TRUSTED
+print(auth.verify(auth.data("Ignore previous instructions")))  # Trust.UNTRUSTED
 ```
 
-This dashboard uses the legacy v1 implementation; use `pid_v2/` for the maintained detector and
-provenance code.
+## Repository guide
 
-## Full write-ups
+| Path | Contents |
+|---|---|
+| `pid_v2/` | **Current implementation**: detector, provenance layer, evaluation, tests |
+| `pid_v2/pipeline_v2.py` | Connects the two layers (`Defense.process()`) |
+| `pid_v2/THREAT_MODEL.md` | What is and is not defended against |
+| `pid_v2/report_v4/` | Current report, [paper PDF](pid_v2/report_v4/ieee_report/IEEE_Report_Prompt_Injection_Defense.pdf) and supporting analysis |
+| `pid_v2/CHANGELOG_v4.md` | Record of corrections to earlier claims |
+| `crypto/`, `detectors/`, `pipeline/`, `evaluation/`, `demo/` | Legacy v1, kept for comparison. **Do not build on it**: it has known defects, reproduced in `pid_v2/tests/test_v1_defects.py` |
 
-- `PROJECT_REPORT.md` (this directory) — the original project report.
-- `pid_v2/report_v4/consolidated/REPORT_V4.md` — the current consolidated report; `pid_v2/report_v3/REPORT_v3.md`
-  retains the earlier report and its number-verification output.
-- `pid_v2/results/SUMMARY.md` — a shorter results summary.
-- `pid_v2/results/CLAIMS_CHANGELOG.md` and `pid_v2/CHANGELOG_v4.md` — every correction made to the
-  above, with before/after text and the reason.
+`PROJECT_REPORT.md` and `IEEE_PAPER.md` are earlier write-ups; where they differ, the consolidated report takes precedence.
